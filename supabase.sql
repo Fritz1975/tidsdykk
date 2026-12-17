@@ -323,3 +323,86 @@ end $$;
 
 revoke execute on function public.gt_create, public.gt_join, public.gt_state, public.gt_answer, public.gt_ctl from public, anon;
 grant execute on function public.gt_create, public.gt_join, public.gt_state, public.gt_answer, public.gt_ctl to authenticated;
+-- Graveteam v2: verten er programleder og svarer ikke. Svarene avsløres så snart alle aktive spillere har svart, eller når tiden er ute.
+-- Et spørsmål er stengt når tiden (+1 s) er ute, eller når alle aktive deltakere (ikke verten, ikke borte i 20 s) har svart.
+create or replace function public.gt_shut(r public.rooms)
+returns boolean language sql stable security definer set search_path = '' as $$
+  select r.state <> 'q' or now() > r.deadline + interval '1 second'
+    or (exists(select 1 from public.room_answers a where a.code = r.code and a.round = r.round and a.idx = r.idx)
+        and not exists(select 1 from public.room_players x
+          where x.code = r.code and not x.kicked and x.user_id <> r.host and x.seen >= now() - interval '20 seconds'
+            and not exists(select 1 from public.room_answers a where a.code = r.code and a.round = r.round and a.idx = r.idx and a.user_id = x.user_id)));
+$$;
+revoke execute on function public.gt_shut(public.rooms) from public, anon, authenticated;
+
+create or replace function public.gt_state(p_code text)
+returns json language plpgsql security definer set search_path = '' as $$
+declare r public.rooms; p public.room_players; shut boolean;
+begin
+  select * into r from public.rooms where code = p_code;
+  if r is null then return json_build_object('gone', true); end if;
+  select * into p from public.room_players where code = p_code and user_id = auth.uid();
+  if p.user_id is null then return json_build_object('notin', true, 'state', r.state); end if;
+  if p.kicked then return json_build_object('kicked', true); end if;
+  update public.room_players set seen = now() where code = p_code and user_id = auth.uid();
+  if r.host = auth.uid() then update public.rooms set host_seen = now() where code = p_code; end if;
+  shut := public.gt_shut(r);
+  return json_build_object(
+    'code', r.code, 'state', r.state, 'idx', r.idx, 'round', r.round, 'theme', r.theme, 'lvl', r.lvl, 'label', r.label,
+    'qids', r.qids, 'deadline', r.deadline, 'shut', shut, 'open', r.open, 'now', now(), 'me', auth.uid(), 'host', r.host,
+    'host_name', (select name from public.room_players where code = p_code and user_id = r.host),
+    'host_away', r.host_seen < now() - interval '20 seconds',
+    'players', (select coalesce(json_agg(json_build_object('id', x.user_id, 'name', x.name,
+        'answered', exists(select 1 from public.room_answers a where a.code = x.code and a.round = r.round and a.idx = r.idx and a.user_id = x.user_id),
+        'away', x.seen < now() - interval '20 seconds') order by x.joined_at), '[]')
+      from public.room_players x where x.code = p_code and not x.kicked and x.user_id <> r.host),
+    'answers', (select coalesce(json_agg(json_build_object('u', a.user_id, 'i', a.idx, 'a', a.answer)), '[]')
+      from public.room_answers a where a.code = p_code and a.round = r.round
+        and (a.idx < r.idx or shut or a.user_id = auth.uid())));
+end $$;
+
+create or replace function public.gt_answer(p_code text, p_answer text)
+returns boolean language plpgsql security definer set search_path = '' as $$
+declare r public.rooms;
+begin
+  select * into r from public.rooms where code = p_code;
+  if r is null or r.state <> 'q' then raise exception 'ingen åpne spørsmål'; end if;
+  if r.host = auth.uid() then raise exception 'verten svarer ikke'; end if;
+  if public.gt_shut(r) then raise exception 'tiden er ute'; end if;
+  if not exists(select 1 from public.room_players where code = p_code and user_id = auth.uid() and not kicked) then raise exception 'ikke med i rommet'; end if;
+  insert into public.room_answers(code, round, idx, user_id, answer) values (p_code, r.round, r.idx, auth.uid(), left(trim(p_answer), 80))
+  on conflict do nothing;
+  return true;
+end $$;
+
+create or replace function public.gt_ctl(p_code text, p_action text, p_user uuid default null, p_theme text default null, p_lvl text default null, p_label text default null, p_qids jsonb default null)
+returns void language plpgsql security definer set search_path = '' as $$
+declare r public.rooms;
+begin
+  select * into r from public.rooms where code = p_code for update;
+  if r is null then raise exception 'rommet finnes ikke'; end if;
+  if p_action = 'claim' then
+    if r.host_seen >= now() - interval '20 seconds' then raise exception 'verten er fortsatt til stede'; end if;
+    if not exists(select 1 from public.room_players where code = p_code and user_id = auth.uid() and not kicked) then raise exception 'ikke med i rommet'; end if;
+    update public.rooms set host = auth.uid(), host_seen = now() where code = p_code; return;
+  end if;
+  if r.host <> auth.uid() then raise exception 'bare verten kan gjøre dette'; end if;
+  if p_action = 'settings' and r.state = 'lobby' then
+    if jsonb_array_length(p_qids) not between 1 and 15 then raise exception 'ugyldig antall spørsmål'; end if;
+    update public.rooms set theme = p_theme, lvl = p_lvl, label = left(p_label, 80), qids = p_qids where code = p_code;
+  elsif p_action = 'start' and r.state = 'lobby' then
+    if not exists(select 1 from public.room_players where code = p_code and not kicked and user_id <> r.host) then raise exception 'ingen gravere i rommet'; end if;
+    update public.rooms set state = 'q', idx = 0, open = false, deadline = now() + interval '30.5 seconds' where code = p_code;
+  elsif p_action = 'next' and r.state = 'q' and public.gt_shut(r) then
+    if r.idx + 1 >= jsonb_array_length(r.qids) then update public.rooms set state = 'done' where code = p_code;
+    else update public.rooms set idx = r.idx + 1, deadline = now() + interval '30.5 seconds' where code = p_code; end if;
+  elsif p_action = 'kick' and r.state = 'lobby' and p_user <> r.host then
+    update public.room_players set kicked = true where code = p_code and user_id = p_user;
+  elsif p_action in ('open', 'lock') then
+    update public.rooms set open = (p_action = 'open') where code = p_code;
+  elsif p_action = 'again' and r.state = 'done' then
+    update public.rooms set state = 'lobby', idx = -1, round = r.round + 1, deadline = null where code = p_code;
+  elsif p_action = 'end' then
+    update public.rooms set state = 'closed' where code = p_code;
+  else raise exception 'ugyldig handling nå'; end if;
+end $$;
