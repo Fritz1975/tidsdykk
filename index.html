@@ -371,6 +371,23 @@ nav a.navq{width:34px;height:34px;padding:0!important;margin:0 0 0 4px;border:1.
 @media(max-width:700px){#v-hjem .xhero{margin-top:-100px;height:1000px}#v-hjem .xtext{margin-top:100px}}
 
 .lboard{margin-bottom:22px}.lboard .thead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:6px 16px}.lboard h3{margin:2px 0 0}
+.gthead{margin:26px 0 18px}.gthead h1{margin:10px 0 6px}.gtcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px;margin:16px 0}
+.gtform{display:grid;gap:12px}.gtform label,.gtset label{display:grid;gap:4px;font-weight:600;font-size:14px}.gtform input,.gtset select{font:inherit;font-size:17px;padding:11px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:inherit;min-height:46px}
+.gtcode{font-size:26px!important;letter-spacing:.3em;text-transform:uppercase;font-weight:800;text-align:center}.gtset{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px;margin:8px 0 12px}
+.gtrules{margin:14px 0 30px}.gtrules summary{cursor:pointer;font-weight:700}.gtbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:22px 0 12px}.gtlab{font-weight:700}.mono{letter-spacing:.12em}
+.gtlobby{display:grid;grid-template-columns:minmax(260px,1fr) 2fr;gap:16px}.gtjoin{text-align:center}.gtbig{font:800 54px/1.1 Archivo,system-ui;letter-spacing:.18em;margin:6px 0 10px}.gtqr{width:170px;margin:6px auto;background:#fff;border-radius:10px;padding:6px}.gtqr svg{display:block;width:100%;height:auto}
+.gtpl{list-style:none;padding:0;margin:8px 0;display:grid;gap:6px}.gtpl li{display:flex;align-items:center;gap:10px;padding:6px 10px;border-radius:10px;background:color-mix(in srgb,var(--ink) 6%,transparent)}.gtpl li.me{box-shadow:inset 0 0 0 2px var(--acc)}.gtpl li.away{opacity:.55}.gtpl li>span:nth-child(2){flex:1}
+.lnk{background:none;border:0;color:var(--acc);text-decoration:underline;cursor:pointer;font:inherit;padding:4px}
+.gtq-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}.gtclock{font:800 40px/1 Archivo,system-ui}.gtclock span{font-size:18px}.gtclock.done{opacity:.4}
+.gtprog{height:6px;border-radius:9px;background:color-mix(in srgb,var(--ink) 12%,transparent);overflow:hidden;margin-bottom:14px}.gtprog i{display:block;height:100%;width:100%;background:var(--acc);transition:width .25s linear}
+.gtqt{margin:8px 0 4px}.gtans{display:flex;gap:10px;margin:14px 0 8px}.gtans input{flex:1;min-width:0;font:inherit;font-size:18px;padding:13px 14px;border-radius:12px;border:2px solid var(--acc);background:var(--card);color:inherit}
+.gtwait{padding:14px;border-radius:12px;border:1.5px dashed var(--line);margin:14px 0 8px}.gtme{padding:12px 14px;border-radius:12px;margin:14px 0;font-size:18px;background:color-mix(in srgb,var(--ink) 8%,transparent)}.gtme.gull,.gtme.sjelden{background:color-mix(in srgb,var(--acc) 18%,transparent)}
+.gtres{list-style:none;padding:0;margin:6px 0 10px;display:grid;gap:8px}.gtres li{display:flex;gap:10px;align-items:flex-start}.gtres .sq{flex:none}
+.gtprof{margin:14px 0;border-radius:14px;overflow:hidden}.gtprof svg{display:block}.gtf{transition:transform 1.3s cubic-bezier(.3,.7,.2,1)}.gtn{font:700 12px Archivo,system-ui;fill:#fff;paint-order:stroke;stroke:#000a;stroke-width:3px}.gtn.me{fill:#ffd1e3}
+.gtleg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;padding:8px 10px;margin:0;background:color-mix(in srgb,var(--ink) 6%,transparent)}.gtleg .me{color:var(--acc);font-weight:700}
+.gtctl{margin:16px 0 26px;display:flex;gap:10px;flex-wrap:wrap}.gthostbar{margin:0 0 10px}.gtteam{font-size:19px}.gtfinds{list-style:none;padding:0;display:grid;gap:8px}.gtfinds li{display:flex;gap:10px;align-items:center}.gtfinds svg{width:30px;height:30px}.gtdepth li.me{color:var(--acc);font-weight:700}
+@media (max-width:700px){.gtlobby{grid-template-columns:1fr}.gtset{grid-template-columns:1fr 1fr}.gtset label:first-child{grid-column:1/-1}.gtbig{font-size:46px}.gtclock{font-size:34px}}
+@media (prefers-reduced-motion:reduce){.gtf,.gtprog i{transition:none}}
 .bact{margin:0;font-weight:700}.gobar{position:sticky;bottom:0;z-index:5;padding:14px 0 calc(14px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 30%)}.gobar .btn{width:100%;max-width:420px}.tper{box-shadow:none;border:1.5px solid color-mix(in srgb,currentColor 25%,transparent)}.tper button{font-size:14px;padding:6px 14px}.bempty{padding:14px;border:1.5px dashed color-mix(in srgb,currentColor 35%,transparent);border-radius:10px;margin:10px 0}
 table.board{width:100%;border-collapse:collapse;margin:10px 0}.board th,.board td{padding:7px 8px;text-align:left;border-bottom:1px solid color-mix(in srgb,currentColor 18%,transparent)}
 .board .num{text-align:right;font-variant-numeric:tabular-nums}.board tr.me{background:color-mix(in srgb,var(--acc) 22%,transparent);font-weight:700}.board tr.gap td{text-align:center;border:0}
@@ -429,7 +446,7 @@ nav a.navacc{margin-left:6px;background:var(--acc);color:#fff;opacity:1;font-wei
     <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M2 10h26M2 17h26M2 24h26" stroke="currentColor" stroke-width="1.5" opacity=".45"/><path d="M15 2v17" stroke="#ff5c9a" stroke-width="3" stroke-linecap="round"/><path d="M10 18h10l-2 9h-6z" fill="#ff5c9a"/></svg>
     Tidsdykk</a>
   <nav aria-label="Hovedmeny">
-    <a href="#utforsk">Velg tema</a><a href="#journal">Feltjournal</a><a href="#venner">Venner</a><a href="#konto" class="navacc" id="nav-acc" hidden>Logg inn</a><a href="#regler" class="navq" aria-label="Slik spiller du" title="Slik spiller du">?</a>
+    <a href="#utforsk">Velg tema</a><a href="#lag">Graveteam</a><a href="#journal">Feltjournal</a><a href="#venner">Venner</a><a href="#konto" class="navacc" id="nav-acc" hidden>Logg inn</a><a href="#regler" class="navq" aria-label="Slik spiller du" title="Slik spiller du">?</a>
   </nav>
 </div></header>
 
@@ -445,7 +462,7 @@ nav a.navacc{margin-left:6px;background:var(--acc);color:#fff;opacity:1;font-wei
     <p class="xline">Fem spørsmål. Finn sjeldne svar. Se hvor dypt du graver.</p>
     <div class="xbtns"><button class="btn pri big xgo" id="start-daily">Start dagens utgravning</button><a class="btn xsec" href="#utforsk">Velg tema og nivå</a></div>
     <div class="xbadges" id="h-badges"></div>
-    <p class="small xsub"><span id="h-date"></span> · <a href="#venner">Spill med venner</a></p>
+    <p class="small xsub"><span id="h-date"></span> · <a href="#lag">Graveteam – spill sammen</a></p>
     <p class="small xsub hact" id="h-act" hidden></p>
     <p class="hres" id="h-res" hidden></p>
    </div>
@@ -462,6 +479,7 @@ nav a.navacc{margin-left:6px;background:var(--acc);color:#fff;opacity:1;font-wei
 
 <section id="v-spill" class="view"><div class="wrap"><div id="play"></div></div></section>
 <section id="v-resultat" class="view"><div class="wrap" id="result"></div></section>
+<section id="v-lag" class="view"><div class="wrap" id="lag"></div></section>
 
 
 <section id="v-utforsk" class="view"><div class="wrap">
@@ -11938,10 +11956,10 @@ let S={view:'hjem',run:null},timer=null;
 const SECS=25,PEN=3;   // sekunder per spørsmål, og tidstrekk per feil gjetning
 /* Hver runde har alltid ROUND spørsmål. Mangler nivået publiserte spørsmål, fylles det fra nærmeste nivå i samme tema, så fra samme kategori. */
 const ROUND=5,NEAR={lett:['lett','middels','vanskelig'],middels:['middels','lett','vanskelig'],vanskelig:['vanskelig','middels','lett']};
-function fill(own,pool,seed){const out=[...new Set(pub(own))];
-  for(const id of pub(pool)){if(out.length>=ROUND)break;if(!out.includes(id))out.push(id)}
-  if(out.length<ROUND){const rest=pub(Object.keys(Q)).filter(id=>!out.includes(id)).sort((a,b)=>hash(a+seed)-hash(b+seed));out.push(...rest.slice(0,ROUND-out.length))}
-  return out.slice(0,ROUND)}
+function fill(own,pool,seed,n=ROUND){const out=[...new Set(pub(own))];
+  for(const id of pub(pool)){if(out.length>=n)break;if(!out.includes(id))out.push(id)}
+  if(out.length<n){const rest=pub(Object.keys(Q)).filter(id=>!out.includes(id)).sort((a,b)=>hash(a+seed)-hash(b+seed));out.push(...rest.slice(0,n-out.length))}
+  return out.slice(0,n)}
 const hash=x=>{let h=0;for(const c of x)h=(h*31+c.charCodeAt(0))|0;return h};
 function themeQs(t,l){const c=t.cat,same=NEAR[l].slice(1).flatMap(k=>t.lv[k]),cat=c.themes.filter(x=>x.lv&&x!==t).flatMap(x=>NEAR[l].flatMap(k=>x.lv[k]));
   return fill(t.lv[l],[...same,...cat],t.id+l)}
@@ -11950,9 +11968,11 @@ const runDef=r=>{if(r.kind==='theme'){const[tid,l]=r.key.split(':'),t=THEME[tid]
 function show(v){S.view=v;if((v==='spill'||v==='resultat')&&location.hash!=='#'+v){S.hashSkip='#'+v;location.hash=v}{const W=['utforsk','journal','venner'].includes(v);document.body.classList.toggle('world',W);document.body.dataset.v=v;if(W)ensureMap()}document.body.classList.toggle('soil',v==='spill'||v==='resultat');document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));
   document.querySelectorAll('nav a').forEach(a=>a.toggleAttribute('aria-current',a.hash==='#'+v));
   if(v!=='spill'){if(timer)saveRun();stopTimer()}
+  if(v!=='lag'){clearTimeout(GT.poll);clearInterval(GT.tick)}
   if(S.enter){S.enter=0;const el=$('#v-'+v);el.classList.remove('enter');void el.offsetWidth;el.classList.add('enter')}
-  ({hjem:rHome,utforsk:rUtforsk,journal:rJournal,redaktor:rRedaktor,venner:rVenner,regler:rRegler,spill:rPlay,resultat:rResult})[v]?.();scrollTo(0,0)}
+  ({hjem:rHome,utforsk:rUtforsk,journal:rJournal,redaktor:rRedaktor,venner:rVenner,regler:rRegler,spill:rPlay,resultat:rResult,lag:rLag})[v]?.();scrollTo(0,0)}
 function route(){const h=location.hash.slice(1);
+  if(/^lag(\/|$)/.test(h))return show('lag');
   if(h==='spill'){if(!resume())show('hjem');return}
   if(h==='resultat'){if(S.run?.done)return show('resultat');const res=st.get('res',{})['daily:'+today.d];if(res?.run){S.run=res.run;return show('resultat')}return show('hjem')}if(h==='konto'){show('venner');setTimeout(()=>{$('#profile')?.scrollIntoView({behavior:RM?'auto':'smooth'});$('#ac-mail')?.focus({preventScroll:true})},60);return}show(h==='tema'?'utforsk':['hjem','utforsk','journal','redaktor','venner','regler'].includes(h)?h:'hjem')}
 
@@ -12771,6 +12791,208 @@ function bindAccount(ok){if(!BACKEND)return;const sb=BACKEND.sb,to=location.orig
   $('#ac-out')&&($('#ac-out').onclick=async()=>{await sb.auth.signOut();ok('Du er logget ut. Progresjonen er fortsatt lagret på kontoen.')});
   $('#cf-acc')&&($('#cf-acc').onclick=()=>{const d=S.conflict;PKEYS.forEach(k=>{if(d.progress[k]!=null)st.set(k,d.progress[k])});st.set('profile',{name:d.name,hidden:d.hidden});st.set('sbuid',sbUid);S.conflict=null;rVenner()});
   $('#cf-loc')&&($('#cf-loc').onclick=async()=>{S.conflict=null;st.set('sbuid',sbUid);await BACKEND.push();rVenner()})}
+
+
+/* ---------- GRAVETEAM: flerspiller med felles, serverstyrt klokke ----------
+   Tilstanden ligger i Supabase (gt_*-funksjonene i supabase.sql). Hver enhet henter rommet hvert ~1,2 sekund.
+   Andres svar på et åpent spørsmål kommer aldri fra serveren før sluttiden er passert, så dybden kan ikke røpes underveis.
+   Poengene regnes likt på alle enheter ut fra de innsendte svarene og den felles svarbanken. */
+const GT={code:null,s:null,off:0,poll:0,tick:0,key:'',shown:{},err:0,sent:{}};
+const GTN=[5,8,10],GTSECS=30,GTC=['#e4572e','#2f7fbf','#3d9b5a','#c9a227','#8e5bb5','#d9487f','#1f9a9a','#b5651d','#5b6bd6','#7a8b2a'];
+const gtLink=c=>location.origin+location.pathname+'#lag/'+c;
+const gtLeft=()=>{const s=GT.s;return s?.deadline?Math.max(0,(Date.parse(s.deadline)-(Date.now()+GT.off))/1000):0};
+const gtShut=s=>s.state!=='q'||!!s.shut;   // serveren avgjør når svarene er låst og kan vises
+const gtHost=s=>s&&s.me===s.host;
+const gtQs=(t,l,n)=>{const c=t.cat,pool=[...NEAR[l].slice(1).flatMap(k=>t.lv[k]),...c.themes.filter(x=>x.lv&&x!==t).flatMap(x=>NEAR[l].flatMap(k=>x.lv[k]))];
+  return fill(t.lv[l],pool,t.id+l+Date.now(),n)};
+const gtThemes=()=>{const seen=new Set,out=[];for(const c of CATS)for(const t of c.themes)if(t.lv&&tLv(t).length&&!seen.has(t.id)){seen.add(t.id);out.push(t)}return out};
+
+// Poeng: sjeldenhet blant deltakerne i rommet. Alene om svaret = sjeldent (300), det sjeldneste i svarbanken av de unike = lagets gullsvar (500),
+// under halvparten av laget = mindre vanlig (150), ellers vanlig (50). Svar som ikke står i svarbanken gir 0.
+function gtScore(s){const P=s.players,ids=new Set(P.map(p=>p.id)),N=s.qids.length,R={};
+  P.forEach(p=>R[p.id]={pts:0,rows:[],finds:[]});
+  const last=s.state==='done'?N-1:s.state==='q'?(gtShut(s)?s.idx:s.idx-1):-1,Qs=[];
+  for(let i=0;i<=last;i++){const qo=Q[s.qids[i]];if(!qo)continue;
+    const got=s.answers.filter(a=>a.i===i&&ids.has(a.u)).map(a=>({u:a.u,t:a.a,m:judge(qo,a.a)?.a||null}));
+    const cnt={};got.forEach(g=>{if(g.m)cnt[g.m.name]=(cnt[g.m.name]||0)+1});
+    const uniq=got.filter(g=>g.m&&cnt[g.m.name]===1),gold=uniq.length?uniq.reduce((x,y)=>y.m.pct<x.m.pct?y:x).m:null;
+    const groups={};
+    for(const p of P){const g=got.find(x=>x.u===p.id),m=g?.m,
+        tier=!m?'feil':cnt[m.name]===1?(m===gold?'gull':'sjelden'):cnt[m.name]/P.length<.5?'mindre':'vanlig',pts=TIER[tier].p;
+      const r=R[p.id];r.pts+=pts;r.rows.push({i,t:g?.t||'',m,tier,pts});
+      if(tier==='gull'||tier==='sjelden'){const li=LAYERS.indexOf(layerAt(gtDepth(r.pts,N))),f=FINDS[li][tier==='gull'?1:0];r.finds.push({n:f[0],shape:f[1],c:f[2],i})}
+      if(m){(groups[m.name]=groups[m.name]||{m,tier,who:[]}).who.push(p.id)}}
+    Qs.push({i,qo,groups:Object.values(groups).sort((a,b)=>a.who.length-b.who.length||a.m.pct-b.m.pct),
+      wrong:got.filter(g=>!g.m&&g.t).map(g=>({u:g.u,t:g.t}))})}
+  return{R,Qs,last}}
+const gtDepth=(pts,n)=>pts*ROUND/n;   // dybden skaleres så 5 og 10 spørsmål gir samme jordprofil
+const gtTier=t=>t==='gull'?'Lagets gullsvar':TIER[t].n;
+const gtName=(s,id)=>s.players.find(p=>p.id===id)?.name||'Ukjent';
+
+function gtFig(c,me){return `<ellipse cx="0" cy="1" rx="10" ry="2.6" fill="#0005"/><path d="M8-1 13-17" stroke="#7a5a38" stroke-width="1.8"/><path d="M6 1l4-4 4 2-3 4z" fill="#b9c0c6"/>
+  <path d="M-6 0v-15q6-3 12 0v15z" fill="${c}" stroke="#0006" stroke-width=".8"/><circle cy="-20" r="5.2" fill="#f0c9a2" stroke="#0004" stroke-width=".6"/>
+  <path d="M-9-22.5h18" stroke="#6b4a2a" stroke-width="2" stroke-linecap="round"/><path d="M-5.5-22.5q5.5-9 11 0" fill="#c9a46a" stroke="#6b4a2a" stroke-width=".8"/>${me?'<circle r="15" cy="-10" fill="none" stroke="#ff5c9a" stroke-width="2.2" stroke-dasharray="4 3"/>':''}`}
+
+// Felles jordprofil. Figurene står på dybden fra siste avslørte spørsmål og graver samtidig når et spørsmål lukkes.
+function gtProfile(s,sc){const el=$('#gt-prof');if(!el)return;const P=s.players,N=s.qids.length,W=Math.max(300,el.clientWidth||640),many=P.length>12;
+  const Hh=MOB.matches?300:360,G=46,D=Hh-G-14,y=p=>G+Math.min(p,MAXP)/MAXP*D,key=P.map(p=>p.id).join()+W;
+  if(el.dataset.k!==key){el.dataset.k=key;
+    const bands=LAYERS.map((l,i)=>{const y0=y(l.at),y1=i<LAYERS.length-1?y(LAYERS[i+1].at):Hh;return `<rect x="0" y="${y0}" width="${W}" height="${y1-y0}" fill="${l.c}"/><text x="8" y="${y0+14}" class="dl">${esc(l.n)}</text>`}).join('');
+    const sc2=many?.85:MOB.matches?1.15:1.4,step=(W-90)/Math.max(1,P.length);
+    el.innerHTML=`<svg viewBox="0 0 ${W} ${Hh}" width="100%" role="img" aria-label="Lagets jordprofil: hvor dypt hver deltaker har gravd"><rect width="${W}" height="${G}" fill="#0b1024" opacity=".35"/>${bands}
+      ${P.map((p,i)=>`<g class="gtf" data-u="${p.id}" style="transform:translate(${80+step*(i+.5)}px,${G}px)"><g transform="scale(${sc2})">${gtFig(GTC[i%GTC.length],p.id===s.me)}</g>
+        <text y="${-36*sc2-4}" text-anchor="middle" class="gtn${p.id===s.me?' me':''}">${many?i+1:esc(p.name.slice(0,14))}${p.id===s.me&&!many?' (deg)':''}</text></g>`).join('')}</svg>
+      ${many?`<p class="gtleg">${P.map((p,i)=>`<span${p.id===s.me?' class="me"':''}><b>${i+1}</b> ${esc(p.name)}</span>`).join('')}</p>`:''}`;
+    GT.shown={}}
+  // Flytt figurene til dybden som er avslørt. Ny dybde settes i neste bilde så CSS-overgangen spilles samtidig for alle.
+  setTimeout(()=>el.querySelectorAll('.gtf').forEach(g=>{const u=g.dataset.u,d=gtDepth(sc.R[u]?.pts||0,N),x=g.style.transform.match(/translate\(([\d.]+)px/)[1];
+    if(GT.shown[u]!==d){GT.shown[u]=d;g.style.transform=`translate(${x}px,${y(d)}px)`;g.setAttribute('aria-label',`${gtName(s,u)}: ${depthTxt(d)}`)}}),40)}
+
+function gtRules(){return `<details class="gtrules"><summary>Regler for Graveteam</summary><ul class="small">
+  <li>Alle får samme spørsmål samtidig og har ${GTSECS} sekunder. Klokka styres av serveren, så alle har like lang tid.</li>
+  <li>Du sender ett svar per spørsmål, og det låses med en gang. Feil svar koster ikke tid her.</li>
+  <li>Poeng etter hvor sjeldent svaret er <b>i rommet</b>: alene om svaret gir ${TIER.sjelden.p} p, og det sjeldneste av de unike svarene (etter svarbanken) blir lagets gullsvar med ${TIER.gull.p} p. Svar som under halvparten av laget ga, gir ${TIER.mindre.p} p, ellers ${TIER.vanlig.p} p.</li>
+  <li>Bare svar som står i svarbanken godkjennes, med de samme skrivemåtene og stavehjelpen som ellers. Fart gir ingen poeng.</li>
+  <li>Ingen ser andres svar eller dybde før tiden er ute. Da graver alle seg ned samtidig.</li>
+  <li>Rommet, navnene og svarene slettes automatisk etter 24 timer. Graveteam havner ikke på leaderboardene.</li></ul></details>`}
+
+function gtSetup(pre){const t0=gtThemes(),p=profile();
+  const opts=(sel)=>t0.map(t=>`<option value="${t.id}"${t.id===sel?' selected':''}>${esc(t.cat.n)} › ${esc(t.n)}</option>`).join('');
+  return `<div class="gtset"><label>Tema<select id="gt-t">${opts(pre?.theme)}</select></label>
+    <label>Nivå<select id="gt-l"></select></label>
+    <label>Spørsmål<select id="gt-n">${GTN.map(n=>`<option${n===(pre?.qids?.length||5)?' selected':''}>${n}</option>`).join('')}</select></label></div>`}
+function gtBindSetup(pre,onchange){const T=$('#gt-t'),L=$('#gt-l');
+  const lv=()=>{const t=THEME[T.value],ls=tLv(t),cur=L.value||pre?.lvl;L.innerHTML=ls.map(l=>`<option value="${l}"${l===cur?' selected':''}>${LV[l].n}</option>`).join('')};
+  lv();T.onchange=()=>{lv();onchange?.()};L.onchange=$('#gt-n').onchange=()=>onchange?.()}
+const gtPick=()=>{const t=THEME[$('#gt-t').value],l=$('#gt-l').value,n=+$('#gt-n').value;return{t,l,qids:gtQs(t,l,n),label:`${t.n} · ${LV[l].n}`}};
+
+function rLag(){const el=$('#lag');clearTimeout(GT.poll);
+  const m=location.hash.match(/^#lag\/([A-Za-z0-9]{4,8})/),code=m?m[1].toUpperCase():null;
+  if(!BACKEND){el.innerHTML=`<div class="gthead"><span class="stamp">Graveteam</span><h1>Grav sammen</h1></div><section class="wpanel"><p>${/claude/.test(location.hostname)
+    ?'Graveteam trenger tilkobling til spillets server og virker bare på <a href="https://tidsdykk.no/#lag">tidsdykk.no</a>. Her finnes ingen demo med oppdiktede spillere.'
+    :'Kobler til serveren …'}</p></section>`;if(!/claude/.test(location.hostname))GT.poll=setTimeout(()=>S.view==='lag'&&rLag(),800);return}
+  if(!code){GT.code=null;GT.s=null;return gtStart(el)}
+  if(GT.code!==code){GT.code=code;GT.s=null;GT.key='';GT.shown={}}
+  gtPoll()}
+
+function gtStart(el,joinCode,err){const p=profile();GT.key='';
+  el.innerHTML=`<div class="gthead"><span class="stamp">Graveteam</span><h1>Grav sammen</h1>
+    <p class="lead">Én vert starter et rom. Alle får samme spørsmål samtidig, og arkeologene deres graver seg ned i det samme jordsnittet. Ingen trenger konto.</p></div>
+   ${err?`<p class="rnote" role="alert">${esc(err)}</p>`:''}
+   <div class="gtcols">
+    <section class="wpanel"><h2>Bli med</h2><form id="gt-join" class="gtform">
+      <label>Romkode<input id="gt-code" class="gtcode" required maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCDE" value="${esc(joinCode||'')}"></label>
+      <label>Visningsnavn<input id="gt-name" required maxlength="20" value="${esc(p.name.slice(0,20))}"></label>
+      <button class="btn pri big">Bli med</button><p class="small muted">Bare visningsnavnet ditt vises for de andre.</p></form></section>
+    <section class="wpanel"><h2>Start et rom</h2><form id="gt-new" class="gtform">${gtSetup()}
+      <label>Ditt navn<input id="gt-hname" required maxlength="20" value="${esc(p.name.slice(0,20))}"></label>
+      <button class="btn big">Opprett rom</button><p class="small muted">Du blir vert og styrer når spørsmålene starter.</p></form></section>
+   </div>${gtRules()}`;
+  gtBindSetup();
+  if(joinCode)$('#gt-name').focus();
+  $('#gt-code').oninput=e=>{e.target.value=e.target.value.toUpperCase().replace(/[^A-Z0-9]/g,'')};
+  $('#gt-join').onsubmit=async e=>{e.preventDefault();const c=$('#gt-code').value.trim(),n=$('#gt-name').value.trim();
+    try{const code=await BACKEND.rpc('gt_join',{p_code:c,p_name:n});if(location.hash==='#lag/'+code){GT.code=null;rLag()}else location.hash='#lag/'+code}
+    catch(x){gtStart(el,c,/låst/.test(x.message)?'Spillet har startet og rommet er låst. Be verten åpne det.':/fjernet/.test(x.message)?'Du er fjernet fra dette rommet.':'Fant ikke noe rom med den koden. Sjekk koden og prøv igjen.')}};
+  $('#gt-new').onsubmit=async e=>{e.preventDefault();const k=gtPick();
+    try{const code=await BACKEND.rpc('gt_create',{p_theme:k.t.id,p_lvl:k.l,p_label:k.label,p_qids:k.qids,p_name:$('#gt-hname').value.trim()});location.hash='#lag/'+code}
+    catch(x){toast('Kunne ikke opprette rommet akkurat nå')}}}
+
+async function gtPoll(){clearTimeout(GT.poll);if(S.view!=='lag'||!GT.code)return;
+  try{const s=await BACKEND.rpc('gt_state',{p_code:GT.code});if(S.view!=='lag')return;GT.err=0;
+    if(s.gone)return gtEnd('Fant ikke rommet. Koden kan være feil, eller rommet er slettet.');if(s.state==='closed')return gtEnd('Rommet er avsluttet.');
+    if(s.kicked)return gtEnd('Verten har fjernet deg fra rommet.');
+    if(s.notin)return gtStart($('#lag'),GT.code,s.state==='lobby'?'':'Spillet i dette rommet har allerede startet.');
+    GT.off=Date.parse(s.now)-Date.now();GT.s=s;gtRender()}
+  catch(e){GT.err++;const n=$('#gt-net');if(n)n.hidden=GT.err<2}
+  GT.poll=setTimeout(gtPoll,GT.err?3000:1200)}
+function gtEnd(msg){GT.code=null;$('#lag').innerHTML=`<section class="wpanel" style="margin-top:30px"><h2>${esc(msg)}</h2><p><a class="btn pri" href="#lag">Til Graveteam</a> <a class="btn" href="#hjem">Til forsiden</a></p></section>`}
+async function gtCtl(a,extra={}){try{await BACKEND.rpc('gt_ctl',{p_code:GT.code,p_action:a,...extra});gtPoll()}catch(e){toast('Det gikk ikke: '+(e.message||'prøv igjen'))}}
+
+function gtRender(){const s=GT.s,el=$('#lag'),host=gtHost(s),shut=gtShut(s);
+  const key=[s.state,s.round,s.idx,s.state==='q'?(shut?'s':'o'):'',host?'h':'',s.players.length].join('|');
+  if(key!==GT.key){GT.key=key;
+    const top=`<div class="gtbar"><span class="stamp">Graveteam</span><span class="gtlab">${esc(s.label)}</span><span class="small muted">Rom <b class="mono">${s.code}</b></span></div>
+      <p class="rnote" id="gt-net" hidden role="status">Mistet forbindelsen – prøver igjen. Svaret du allerede har sendt er lagret.</p><div id="gt-away"></div>`;
+    el.innerHTML=top+(s.state==='lobby'?gtLobby(s,host):s.state==='done'?gtDone(s,host):gtQuestion(s,host,shut));
+    gtBind(s,host,shut)}
+  gtLive(s,host,shut)}
+
+function gtLobby(s,host){return `<div class="gtlobby"><section class="wpanel gtjoin"><span class="stlab">Romkode</span><div class="gtbig" aria-label="Romkode ${s.code.split('').join(' ')}">${s.code}</div>
+    <p class="small">Gå til <b>${esc(location.host+location.pathname.replace(/\/$/,''))}</b> → Graveteam, eller skann koden.</p><div id="gt-qr" class="gtqr"></div>
+    <p><button class="btn" id="gt-copy">Kopier invitasjonslenke</button></p></section>
+   <section class="wpanel"><div class="thead"><div><span class="stlab">Lobby</span><h3 id="gt-cnt"></h3></div></div><ul class="gtpl" id="gt-pl"></ul>
+    ${host?`<h3 style="margin-top:20px">Oppsett</h3>${gtSetup(s)}<p class="small muted">Spørsmål, regler og svarbank låses når du starter.</p>
+      <button class="btn pri big" id="gt-go">Start graveteamet</button>`:`<p class="bempty">Venter på at verten starter. Du kan la denne siden stå åpen.</p>`}
+   </section></div>${gtRules()}`}
+
+function gtQuestion(s,host,shut){const qo=Q[s.qids[s.idx]];if(!qo)return '<p class="rnote">Spørsmålet finnes ikke i denne versjonen av spillet. Last siden på nytt.</p>';const N=s.qids.length,mine=s.answers.find(a=>a.u===s.me&&a.i===s.idx);
+  const head=`<div class="gtq-top"><span class="small"><b>Spørsmål ${s.idx+1} av ${N}</b></span><div class="gtclock${shut?' done':''}" role="timer" aria-live="off"><b id="gt-time">${Math.ceil(gtLeft())}</b><span> s</span></div></div>
+    <div class="gtprog"><i id="gt-bar"${shut?' style="width:0"':''}></i></div>`;
+  const q=`<section class="wpanel gtqbox"><div class="tags small muted">${esc(qo.tag)} · ${esc(qo.era)} · ${esc(qo.region)}</div><h2 class="gtqt">${esc(qo.q)}</h2><p class="small muted">Svar med: ${esc(qo.type)}</p>`;
+  if(!shut)return head+q+(mine||GT.sent[s.round+':'+s.idx]?`<p class="gtwait" role="status"><b>Svar registrert</b> – venter på laget.<br><span class="small">Du svarte «${esc(mine?.a||GT.sent[s.round+':'+s.idx])}». Poeng og sjeldenhet vises når tiden er ute.</span></p>`
+      :`<form id="gt-form" class="gtans"><input id="gt-in" autocomplete="off" autocapitalize="sentences" maxlength="80" aria-label="Ditt svar" placeholder="Skriv svaret ditt …" enterkeyhint="send"><button class="btn pri">Grav!</button></form>`)
+    +`<p class="small" id="gt-count" aria-live="polite"></p>${host?'<ul class="gtpl small" id="gt-pl"></ul>':''}</section><div id="gt-prof" class="gtprof"></div>`;
+  const sc=gtScore(s),Rq=sc.Qs.find(x=>x.i===s.idx),me=sc.R[s.me]?.rows.find(r=>r.i===s.idx);
+  return head+q+`<div class="gtme ${me?.tier||'feil'}" role="status">${me?.t?`Du svarte «${esc(me.t)}» – <b>${gtTier(me.tier)}</b>${me.pts?` · +${me.pts} p`:''}`:'Du rakk ikke å svare denne gangen.'}</div>
+    <h3>Godkjente svar i rommet</h3>${Rq.groups.length?`<ul class="gtres">${Rq.groups.map(g=>`<li><span class="sq">${sq(g.tier)}</span><div><b>${esc(g.m.name)}</b> <span class="small muted">· ${g.who.length} av ${s.players.length}${g.tier==='gull'?' · lagets gullsvar':''}</span>
+      ${g.m.why?`<br><span class="small">${esc(g.m.why)}</span>`:''}<br><span class="small muted">${g.who.map(u=>esc(gtName(s,u))).join(', ')}</span></div></li>`).join('')}</ul>`:'<p class="small">Ingen godkjente svar på dette spørsmålet.</p>'}
+    ${Rq.wrong.length?`<h3>Ikke godkjent</h3><ul class="gtres">${Rq.wrong.map((w,k)=>`<li><span class="sq">${sq('feil')}</span><div>«${esc(w.t)}» <span class="small muted">· ${esc(gtName(s,w.u))}</span>${host?` <button class="lnk small" data-ap="${k}">Meld inn til vurdering</button>`:''}</div></li>`).join('')}</ul>`:''}
+    </section><div id="gt-prof" class="gtprof"></div>
+    <div class="gtctl">${host?`<button class="btn pri big" id="gt-next">${s.idx+1<N?'Neste spørsmål':'Se oppsummering'}</button>`:'<p class="small">Verten går videre når laget er klart.</p>'}</div>`}
+
+function gtDone(s,host){const sc=gtScore(s),N=s.qids.length,P=[...s.players].sort((a,b)=>sc.R[b.id].pts-sc.R[a.id].pts);
+  const rare=sc.Qs.flatMap(q=>q.groups.filter(g=>g.who.length===1).map(g=>({...g,q:q.qo}))).sort((a,b)=>a.m.pct-b.m.pct).slice(0,5);
+  const finds=P.flatMap(p=>sc.R[p.id].finds.map(f=>({...f,u:p.id})));
+  const deep=P[0],tot=P.reduce((a,p)=>a+gtDepth(sc.R[p.id].pts,N),0),myPlace=P.findIndex(p=>p.id===s.me)+1;
+  return `<section class="wpanel gtsum"><span class="stamp">Utgravningen er ferdig</span>
+    <p class="gtteam">Laget gravde til sammen <b>${(c=>c<100?c+' cm':(c/100).toLocaleString('nb-NO',{maximumFractionDigits:2})+' m')(Math.round(tot*.12))}</b>. Dypest kom <b>${esc(deep.name)}</b>, ned til ${layerAt(gtDepth(sc.R[deep.id].pts,N)).n.toLowerCase()}, og laget samlet ${finds.length} ${finds.length===1?'funn':'funn'}.</p>
+    <p>Du gravde <b>${depthTxt(gtDepth(sc.R[s.me]?.pts||0,N))}</b> og kom på ${myPlace}. plass av ${P.length}.</p></section>
+   <div id="gt-prof" class="gtprof"></div>
+   <div class="gtcols"><section class="wpanel"><h3>Lagets sjeldneste svar</h3>${rare.length?`<ul class="gtres">${rare.map(g=>`<li><span class="sq">${sq(g.tier)}</span><div><b>${esc(g.m.name)}</b> <span class="small muted">· ${esc(gtName(s,g.who[0]))}</span><br><span class="small">${esc(g.q.q)}</span></div></li>`).join('')}</ul>`:'<p class="small">Ingen var alene om et svar denne gangen.</p>'}</section>
+    <section class="wpanel"><h3>Funn i jorda</h3>${finds.length?`<ul class="gtfinds">${finds.map(f=>`<li>${ico(f)}<span>${esc(f.n)}<br><span class="small muted">${esc(gtName(s,f.u))}</span></span></li>`).join('')}</ul>`:'<p class="small">Sjeldne svar gir funn – kanskje neste runde.</p>'}
+     <h3 style="margin-top:18px">Dybde</h3><ol class="gtdepth small">${P.map(p=>`<li${p.id===s.me?' class="me"':''}>${esc(p.name)} · ${depthTxt(gtDepth(sc.R[p.id].pts,N))}</li>`).join('')}</ol></section></div>
+   <div class="gtctl">${host?'<button class="btn pri big" id="gt-again">Ny runde med samme lag</button> <button class="btn" id="gt-close">Avslutt rommet</button>':'<p class="small">Verten kan starte en ny runde med samme lag.</p>'}</div>
+   <p class="small muted">Rommet og svarene slettes automatisk etter 24 timer. Resultatet havner ikke på leaderboardene.</p>`}
+
+function gtBind(s,host,shut){
+  $('#gt-copy')&&($('#gt-copy').onclick=()=>copy(gtLink(s.code)));
+  const qr=$('#gt-qr');if(qr)gtQR(qr,gtLink(s.code));
+  if(host&&s.state==='lobby'){gtBindSetup(s,()=>{const k=gtPick();gtCtl('settings',{p_theme:k.t.id,p_lvl:k.l,p_label:k.label,p_qids:k.qids})});
+    $('#gt-go').onclick=()=>gtCtl('start')}
+  const f=$('#gt-form');if(f){$('#gt-in').focus();f.onsubmit=async e=>{e.preventDefault();const v=$('#gt-in').value.trim();if(!v)return;
+    GT.sent[s.round+':'+s.idx]=v;GT.key='';gtRender();
+    try{await BACKEND.rpc('gt_answer',{p_code:s.code,p_answer:v})}catch(x){delete GT.sent[s.round+':'+s.idx];GT.key='';gtRender();toast(/tiden/.test(x.message)?'Tiden var ute – svaret kom ikke med':'Svaret ble ikke sendt. Prøv igjen.')}
+    gtPoll()}}
+  $('#gt-next')&&($('#gt-next').onclick=()=>gtCtl('next'));
+  $('#gt-again')&&($('#gt-again').onclick=()=>gtCtl('again'));
+  $('#gt-close')&&($('#gt-close').onclick=()=>gtCtl('end'));
+  document.querySelectorAll('[data-ap]').forEach(b=>b.onclick=()=>{const sc=gtScore(s),w=sc.Qs.find(x=>x.i===s.idx).wrong[+b.dataset.ap],qo=Q[s.qids[s.idx]];
+    const l=st.get('appeals',[]);l.push({q:qo.id,s:qo.q,t:w.t,d:todayKey});st.set('appeals',l);report({type:'godta',q:qo.id,x:w.t});b.outerHTML='<span class="small">Meldt inn – vises under Innmeldte svar i Redaktør</span>'});
+  if(s.state!=='lobby')gtProfile(s,gtScore(s))}
+
+// Det som endrer seg uten ny tegning: spillerliste, svarstatus, klokke og vertsstatus
+function gtLive(s,host,shut){const pl=$('#gt-pl');
+  const setH=(e,h)=>{if(e&&e.dataset.h!==h){e.dataset.h=h;e.innerHTML=h;return true}};
+  if(pl)setH(pl,s.players.map((p,i)=>`<li class="${p.id===s.me?'me':''}${p.away?' away':''}"><svg viewBox="-16 -34 32 38" width="26" height="30" aria-hidden="true">${gtFig(GTC[i%GTC.length])}</svg>
+    <span>${esc(p.name)}${p.id===s.host?' <span class="small muted">(vert)</span>':''}${p.away?' <span class="small muted">· borte</span>':''}</span>
+    ${s.state==='q'?`<span class="small">${p.answered?'✓ har svart':'…'}</span>`:''}${host&&s.state==='lobby'&&p.id!==s.me?`<button class="lnk small" data-kick="${p.id}" aria-label="Fjern ${esc(p.name)}">Fjern</button>`:''}</li>`).join(''));
+  document.querySelectorAll('[data-kick]').forEach(b=>b.onclick=()=>gtCtl('kick',{p_user:b.dataset.kick}));
+  const n=s.players.length,here=s.players.filter(p=>!p.away).length;
+  $('#gt-cnt')&&($('#gt-cnt').textContent=`${n} ${n===1?'graver':'gravere'} i rommet${here<n?` · ${n-here} borte`:' · alle er klare'}`);
+  const c=$('#gt-count');if(c){const a=s.players.filter(p=>p.answered).length;c.textContent=`${a} av ${n} har svart`}
+  const aw=$('#gt-away');if(aw)setH(aw,s.host_away&&!host?`<p class="rnote" role="status">Verten har mistet forbindelsen. <button class="btn" id="gt-claim">Ta over som vert</button></p>`
+    :host&&s.state==='lobby'?`<p class="small gthostbar">Du er vert. <button class="lnk" id="gt-end">Avslutt rommet</button></p>`:host?`<p class="small gthostbar">Du er vert. Rommet er ${s.open?'åpent for nye':'låst for nye'} · <button class="lnk" id="gt-open">${s.open?'Lås rommet':'Åpne for nye'}</button> · <button class="lnk" id="gt-end">Avslutt rommet</button></p>`:'');
+  $('#gt-claim')&&($('#gt-claim').onclick=()=>gtCtl('claim'));
+  $('#gt-open')&&($('#gt-open').onclick=()=>gtCtl(s.open?'lock':'open'));
+  $('#gt-end')&&($('#gt-end').onclick=()=>{if(confirm('Avslutte rommet for alle?'))gtCtl('end')});
+  clearInterval(GT.tick);
+  if(s.state==='q'&&!shut)GT.tick=setInterval(()=>{const l=gtLeft(),t=$('#gt-time'),b=$('#gt-bar');if(t)t.textContent=Math.ceil(l);if(b)b.style.width=(l/GTSECS*100)+'%';
+    if(l<=0){clearInterval(GT.tick);const i=$('#gt-in');if(i){i.disabled=true;i.placeholder='Tiden er ute – svarene låses …';const f2=$('#gt-form button');if(f2)f2.disabled=true}GT.key='';setTimeout(gtPoll,1300)}},250)}
+
+function gtQR(el,url){const draw=()=>{try{const q=qrcode(0,'M');q.addData(url);q.make();el.innerHTML=q.createSvgTag({cellSize:4,margin:2,scalable:true});el.querySelector('svg').setAttribute('aria-label','QR-kode til rommet')}catch{el.hidden=true}};
+  if(window.qrcode)return draw();const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js';sc.onload=draw;sc.onerror=()=>el.hidden=true;document.head.append(sc)}
+
 initBackend().catch(e=>{BACKEND=null;console.warn('Supabase utilgjengelig',e)});
 
 addEventListener('pagehide',saveRun);document.addEventListener('visibilitychange',()=>{if(document.hidden)saveRun()});
