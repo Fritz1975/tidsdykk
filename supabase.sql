@@ -111,3 +111,20 @@ end $$;
 
 revoke execute on function public.submit_result, public.board, public.activity, public.is_admin, public.review_queue, public.review from public, anon;
 grant execute on function public.submit_result, public.board, public.activity, public.is_admin, public.review_queue, public.review to authenticated;
+
+-- Hvor mange andre som har fått godkjent samme svar på samme spørsmål i dag (bare tall, ingen identiteter)
+create or replace function public.answer_count(p_day date, p_idx int, p_answer text)
+returns int language sql stable security definer set search_path = '' as $$
+  select count(*)::int from public.results r
+  where r.day = p_day and r.user_id <> auth.uid() and r.ans -> p_idx ->> 'godkjent' = p_answer
+$$;
+
+-- Dagens dybdefordeling: alle fullførte resultater unntatt avviste, uten navn
+create or replace function public.depths(p_day date)
+returns table(total int, me boolean) language sql stable security definer set search_path = '' as $$
+  select r.total, r.user_id = auth.uid() from public.results r
+  where r.day = p_day and r.status <> 'avvist' limit 5000
+$$;
+
+revoke execute on function public.answer_count, public.depths from public, anon;
+grant execute on function public.answer_count, public.depths to authenticated;

@@ -368,6 +368,20 @@ table.board{width:100%;border-collapse:collapse;margin:10px 0}.board th,.board t
 nav a.navacc{margin-left:6px;background:var(--acc);color:#fff;opacity:1;font-weight:700}nav a.navacc:hover{background:color-mix(in srgb,var(--acc) 85%,#000)}
 #profile .prof input:not([type=checkbox]),#profile .prof textarea{background:#fffaf0;color:#2a2118;border:1.5px solid #8a7a60;border-radius:8px;padding:10px 12px;font-size:16px;min-height:44px}.prof input::placeholder{color:#7a6c58}
 .hact{margin-top:-4px;font-weight:700}
+
+.ladder{position:relative;display:flex;justify-content:space-between;margin:14px 6px 10px;max-width:380px}
+.ladder::before,.ladder::after{content:'';position:absolute;left:8px;right:8px;top:7px;height:3px;border-radius:2px;background:color-mix(in srgb,var(--ink) 18%,transparent)}
+.ladder::after{right:auto;width:calc((100% - 16px)*var(--f));background:#2f7a52}
+.ladder span{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:4px;font-weight:800;font-size:14px;color:color-mix(in srgb,var(--ink) 55%,transparent);font-variant-numeric:tabular-nums}
+.ladder i{width:12px;height:12px;border-radius:50%;background:color-mix(in srgb,var(--ink) 25%,var(--bg))}
+.ladder .on{color:#2f7a52}.ladder .on i{background:#2f7a52}.ladder .cur i{width:18px;height:18px;margin-top:-3px;border:3px solid #2f7a52;background:var(--bg);box-shadow:inset 0 0 0 3px var(--bg),inset 0 0 0 9px #2f7a52}
+.fbn{font-weight:600;margin:8px 0 2px}
+#b-dist{margin:8px 0 14px}.dh{margin:6px 0 10px;color:#f3d27a;font-size:clamp(24px,4vw,34px);line-height:1.05}
+.dist{display:block;border-radius:14px;overflow:hidden}.dist .dl{fill:#fff;opacity:.55;font:600 11px system-ui}
+.dist .dd{fill:#f6dc8c;stroke:#f6dc8c55;stroke-width:3}.dist .dav{stroke:#e9e2cf;stroke-width:2;stroke-dasharray:7 6;opacity:.8}
+.dist .dme{stroke:#e8553f;stroke-width:3;stroke-dasharray:10 6}.dist .dmeh{fill:#e8553f55}.dist .dmec{fill:#fff;stroke:#c8402e;stroke-width:4}
+.dist .dpill{fill:#10162dcc;stroke:#e9e2cf88;stroke-width:1.5}.dist .dpt{font:800 14px system-ui;fill:#f3d27a}
+.dleg{display:flex;align-items:center;gap:8px;font-weight:700;margin:10px 0 0}.lg{width:14px;height:14px;border-radius:50%;display:inline-block}.lg.me{background:#fff;border:4px solid #c8402e;box-sizing:border-box}.lg.ot{background:#f6dc8c;margin-left:12px;box-shadow:0 0 0 3px #f6dc8c44}
 </style>
 </head>
 <body>
@@ -1961,6 +1975,8 @@ function miss(text){const r=S.run,qo=curQ(),t=text.trim(),k=norm(t);r.miss=r.mis
 function drawMiss(){const r=S.run,el=$('#miss');if(!el)return;const m=r.lastMiss,list=r.miss||[];
   el.innerHTML=m?`<p class="misst"><b>«${esc(m.t)}»</b> ${m.again?'har du allerede prøvd – ingen tidstrekk.':`står ikke i fasiten. <b>−${PEN} s</b>`}${m.why?` <span class="muted">Avvist: ${esc(m.why)}.</span>`:''} Prøv igjen!</p>`+
     (list.length>1?`<p class="small muted" style="margin:4px 0 0">Prøvd: ${list.map(esc).join(', ')}</p>`:''):''}
+const LADDER=['vanlig','mindre','sjelden','gull'];
+const ladder=t=>{const i=LADDER.indexOf(t);return `<div class="ladder" style="--f:${Math.max(i,0)/(LADDER.length-1)}" aria-hidden="true">${LADDER.map((k,j)=>`<span class="${j<i?'on':j===i?'on cur':''}"><i></i>${TIER[k].p}</span>`).join('')}</div>`};
 function fbBody(){
   const r=S.run,def=runDef(r),qo=Q[def.qs[r.i]],A=r.ans[r.i],a=qo.a.find(x=>x.name===A.id),last=r.i===def.qs.length-1,l=layerAt(r.pts);r.lastMiss=null;const ms=A.miss||[];
   $('#ring').style.setProperty('--p',0);$('#secs').textContent='✓';
@@ -1968,16 +1984,17 @@ function fbBody(){
   const digl=`<div class="digline">${A.pts?`<span class="hand">+${Math.round(A.pts*.12)} cm</span><span>${DIGTXT[A.tier]}.</span>`:`<span class="hand">0 cm</span><span>Spaden traff en stein.</span>`}
     <span>${A.layer?`Nytt lag: <b>${A.layer}</b> (${l.p}).`:`Fortsatt i ${l.n.toLowerCase()}.`}</span>${A.find?`<span>Funn: <b>${A.find}</b></span>`:''}</div>`;
   $('#qbody').innerHTML=`<div class="fb" aria-live="polite">${a?`
-    <div class="row"><span class="stamp${A.tier==='gull'&&!qo.solemn?' goldst':''}" style="${A.tier==='gull'&&!qo.solemn?'color:var(--gold)':''}">${A.tier==='gull'&&!qo.solemn?'Gullsvar!':'Godkjent'}</span><span class="pts">+${A.pts}</span><span>${sq(A.tier)} <b>${TIER[A.tier].n}</b></span></div>${digl}
+    <div class="row"><span class="stamp${A.tier==='gull'&&!qo.solemn?' goldst':''}" style="${A.tier==='gull'&&!qo.solemn?'color:var(--gold)':''}">${A.tier==='gull'&&!qo.solemn?'Gullsvar!':'Godkjent'}</span><span class="pts">+${A.pts}</span><span>${sq(A.tier)} <b>${TIER[A.tier].n}</b></span></div>${ladder(A.tier)}${digl}
     <p><b>${esc(a.name)}</b>${A.corrected?` <span class="muted">(rettet fra «${esc(A.text)}»)</span>`:A.exact?'':` <span class="muted">(vi tolket «${esc(A.text)}» slik)</span>`} – ${esc(a.why)}.</p>
     ${a.note?`<p class="note"><b>Omdiskutert:</b> ${esc(a.note)}</p>`:''}
-    <p class="small muted">${TIER[A.tier].n} blant demospillerne. Andre godkjente svar: ${others}.</p>`:`
+    <p class="small fbn" id="fb-n">${BACKEND&&r.kind==='daily'&&r.key===today.d?'Teller andre gravere …':`${TIER[A.tier].n} blant demospillerne.`}</p><p class="small muted">Andre godkjente svar: ${others}.</p>`:`
     <div class="row"><span class="stamp" style="color:var(--mut)">Tiden ute</span><span class="pts">0</span></div>${digl}
     <p>${ms.length?`Du prøvde ${ms.map(x=>`«${esc(x)}»`).join(', ')} – ${ms.length===1?'det står':'de står'} ikke i fasiten.`:'Ingen fare.'} ${esc(qo.wrong)}</p>
     <p class="small muted">Godkjente svar var blant annet ${others}.</p>
     `}${ms.length?`<p class="small"><button class="btn" id="appeal">Mener du ${ms.length>1?'et av svarene dine':'svaret ditt'} er riktig? Meld det inn</button></p>`:''}
     <button class="btn pri" id="next">${last?(r.kind==='daily'?'Se dagens utgravning':'Se resultatet'):'Neste spørsmål'}</button></div>`;
   $('#next').onclick=next;$('#next').focus({preventScroll:true});
+  if(a&&BACKEND&&r.kind==='daily'&&r.key===today.d)BACKEND.rpc('answer_count',{p_day:today.d,p_idx:r.i,p_answer:a.name}).then(n=>{const el=$('#fb-n');if(el)el.textContent=n?`${fmt(n)} ${n===1?'annen':'andre'} har hatt dette svaret i dag.`:'Ingen andre har hatt dette svaret i dag ennå.'}).catch(()=>{const el=$('#fb-n');if(el)el.textContent=''});
   const ap=$('#appeal');if(ap)ap.onclick=()=>{const l=st.get('appeals',[]);for(const t of ms){l.push({q:qo.id,s:qo.q,t,d:todayKey});report({type:'godta',q:qo.id,x:t})}st.set('appeals',l);ap.outerHTML='<span class="muted">Takk! Svaret er lagret under Arkiv → Innmeldte svar, så det kan sjekkes og legges inn i fasiten.</span>'};
 }
 function next(){const r=S.run,def=runDef(r);if(r.i<def.qs.length-1){r.i++;r.phase='q';r.left=SECS;rPlay()}else finish()}
@@ -2359,6 +2376,23 @@ function boardHTML(rows,meId){const R=rankBoard(rows),top=R.slice(0,20),mine=R.f
   const row=x=>`<tr class="${x.id===meId?'me':''}"><td class="num">${x.place}.</td><td>${esc(x.name)}${x.id===meId?' <span class="small">(deg)</span>':''}</td><td class="num">${fmt(x.total)}</td><td class="num">${depthTxt(x.total)}</td></tr>`;
   return `<table class="board"><thead><tr><th>#</th><th>Spiller</th><th class="num">Poeng</th><th class="num">Dybde</th></tr></thead><tbody>${top.map(row).join('')}
    ${mine&&!top.includes(mine)?`<tr class="gap"><td colspan="4">…</td></tr>${row(mine)}`:''}</tbody></table>`}
+// «Dypere enn X % i dag»: hver lysprikk er én annen graver i dag, plassert på sin dybde i jordlagene
+function drawDist(rows,mine){const el=$('#b-dist');if(!el||mine==null)return;const others=rows.filter(x=>!x.me).map(x=>x.total);
+  const W=Math.max(300,el.clientWidth||600),H=Math.round(Math.min(420,Math.max(300,W*.62))),G=54,D=H-G-16,y=t=>G+Math.min(t,MAXP)/MAXP*D;
+  const rnd=i=>{let x=Math.sin(i*12.9898+78.233)*43758.5453;return x-Math.floor(x)};
+  const pct=others.length?Math.round(100*others.filter(t=>t<mine).length/others.length):null,avg=others.length?others.reduce((a,b)=>a+b,0)/others.length:null;
+  const bands=LAYERS.map((l,i)=>{const y0=y(l.at),y1=i<LAYERS.length-1?y(LAYERS[i+1].at):H;return `<rect x="0" y="${y0}" width="${W}" height="${y1-y0}" fill="${l.c}"/><text x="10" y="${y0+15}" class="dl">${esc(l.n)}</text>`}).join('');
+  const dots=others.slice(0,1500).map((t,i)=>{const cx=W*(.2+.72*((rnd(i)+rnd(i+.5))/2)),cy=y(t)+(rnd(i+.3)-.5)*6;return `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="3.4" class="dd"/>`}).join('');
+  const stars=[...Array(14)].map((_,i)=>`<circle cx="${(rnd(i+9)*W).toFixed(0)}" cy="${(rnd(i+19)*(G-14)+4).toFixed(0)}" r="${rnd(i+29)<.3?1.4:.8}" fill="#fff" opacity=".7"/>`).join('');
+  const my=y(mine),ay=avg!=null?y(avg):0;
+  el.innerHTML=`<h3 class="dh">${pct==null?'Du er den første som har gravd ferdig i dag':`Dypere enn ${pct} % i dag`}</h3>
+   <svg class="dist" viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${pct==null?'Ingen andre har fullført ennå':`Du gravde ${depthTxt(mine)}, dypere enn ${pct} prosent av ${others.length} andre. Snittet er ${depthTxt(avg)}.`}">
+    <rect width="${W}" height="${G}" fill="#1b2140"/>${stars}${bands}<rect x="0" y="${G-3}" width="${W}" height="4" fill="#e9eef7"/>
+    <rect width="${W}" height="${H}" fill="#0b1024" opacity=".38"/>${dots}
+    ${avg!=null?`<line x1="0" x2="${W}" y1="${ay}" y2="${ay}" class="dav"/><g transform="translate(${W-12},${ay})"><rect x="-108" y="-14" width="108" height="28" rx="14" class="dpill"/><text x="-54" y="5" text-anchor="middle" class="dpt">Snitt ${depthTxt(avg)}</text></g>`:''}
+    <line x1="0" x2="${W}" y1="${my}" y2="${my}" class="dme"/><circle cx="${W*.12}" cy="${my}" r="11" class="dmeh"/><circle cx="${W*.12}" cy="${my}" r="6" class="dmec"/>
+    <g transform="translate(${W*.12+18},${my})"><rect y="-15" width="60" height="30" rx="15" fill="#c8402e" stroke="#fff" stroke-width="2"/><text x="30" y="6" text-anchor="middle" class="dpt" style="fill:#fff">Deg</text></g></svg>
+   <p class="dleg"><span class="lg me"></span>Deg <span class="lg ot"></span>${fmt(others.length)} ${others.length===1?'annen':'andre'}</p>`}
 function rBoard(){const el=$('#board');if(!el)return;const res=st.get('res',{})['daily:'+today.d],s=boardStatus(res),p=profile();
   const you=s==='ikke-spilt'?'Du kommer på lista når du har fullført dagens runde. <a href="#hjem">Start dagens utgravning</a>.'
     :s==='kontroll'?'Dette resultatet blir kontrollert før det kan vises på leaderboardet.'
@@ -2366,10 +2400,10 @@ function rBoard(){const el=$('#board');if(!el)return;const res=st.get('res',{})[
   el.innerHTML=`<section class="wpanel lboard"><div class="thead"><div><span class="stlab">Dagens leaderboard</span><h3>Utgravning nr. ${today.n} · ${dlabel(today.d)}</h3></div>
     <p class="bact" id="b-act">${BACKEND?'Henter antall spillere …':'Antall spillere i dag vises når leaderboardet er koblet til.'}</p></div>
     <p class="${s==='kontroll'?'rnote':'small'}">${you}</p>
-    <div id="b-list">${BACKEND?'<p class="bempty">Henter lista …</p>':'<p class="bempty">Leaderboardet er ikke koblet til en server ennå, så det finnes ingen ekte resultater å vise. Eksempelspillere vises aldri her.</p>'}</div>
+    <div id="b-dist"></div><div id="b-list">${BACKEND?'<p class="bempty">Henter lista …</p>':'<p class="bempty">Leaderboardet er ikke koblet til en server ennå, så det finnes ingen ekte resultater å vise. Eksempelspillere vises aldri her.</p>'}</div>
     <p class="small muted">Regler: bare første fullførte forsøk på dagens runde teller. Lik poengsum gir delt plass. Et resultat på ${fmt(MAXSCORE)} poeng – maks på alle fem spørsmål – kvalifiserer ikke til lista og kontrolleres.</p></section>`;
   if(BACKEND){BACKEND.activity(today.d).then(a=>{$('#b-act').textContent=`${fmt(a.done)} har spilt i dag`+(a.started!=null?` · ${fmt(a.started)} har startet i dag`:'')}).catch(()=>{$('#b-act').textContent='Antall spillere er ikke tilgjengelig akkurat nå.'});
-    BACKEND.board(today.d).then(rows=>{$('#b-list').innerHTML=boardHTML(rows,'me')}).catch(()=>{$('#b-list').innerHTML='<p class="bempty">Lista kunne ikke hentes akkurat nå.</p>'})}}
+    BACKEND.board(today.d).then(rows=>{$('#b-list').innerHTML=boardHTML(rows,'me')});BACKEND.rpc('depths',{p_day:today.d}).then(d=>drawDist(d,res?.total)).catch(()=>{}).catch(()=>{$('#b-list').innerHTML='<p class="bempty">Lista kunne ikke hentes akkurat nå.</p>'})}}
 // Spillerprofil: visningsnavn, personvern, overføring av progresjon. Innlogging kobles på via BACKEND.
 const PKEYS=['res','best','days','bridged','cards','bestStreak','career','golds','rares','coll','log','spade','revealed','profile','seenRules'];
 function rProfile(){const el=$('#profile');if(!el)return;const p=profile();
@@ -2462,7 +2496,7 @@ async function initBackend(){
     me:async()=>({id:'me'}),
     user:()=>session?.user||null,
     board:async day=>(await rpc('board',{p_day:day})).map((x,i)=>({id:x.me?'me':'r'+i,name:x.name,total:x.total})),
-    activity:async day=>{const a=await rpc('activity',{p_day:day});return{done:a.done,started:a.started}},
+    activity:async day=>{const a=await rpc('activity',{p_day:day});return{done:a.done,started:Math.max(a.started,a.done)}},
     submit:async(day,r)=>rpc('submit_result',{p_day:day,p_total:r.total,p_secs:Math.round((Date.now()-r.t0)/1000),p_ans:r.ans.map(a=>({svar:a.text,godkjent:a.id,nivå:a.tier,feil:(a.miss||[]).length}))}),
     started:async day=>{await sb.from('starts').upsert({user_id:sbUid,day},{ignoreDuplicates:true})},
     push:async()=>{const p=profile();await sb.from('profiles').upsert({id:sbUid,name:p.name,hidden:!!p.hidden,progress:progressSnap(),updated_at:new Date().toISOString()})}};
