@@ -404,6 +404,11 @@ nav a.navacc{margin-left:6px;background:var(--acc);color:#fff;opacity:1;font-wei
 .ladder span{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:4px;font-weight:800;font-size:14px;color:color-mix(in srgb,var(--ink) 55%,transparent);font-variant-numeric:tabular-nums}
 .ladder i{width:12px;height:12px;border-radius:50%;background:color-mix(in srgb,var(--ink) 25%,var(--bg))}
 .ladder .on{color:#2f7a52}.ladder .on i{background:#2f7a52}.ladder .cur i{width:18px;height:18px;margin-top:-3px;border:3px solid #2f7a52;background:var(--bg);box-shadow:inset 0 0 0 3px var(--bg),inset 0 0 0 9px #2f7a52}
+.fb.cnt .stamp,.fb.cnt .tierl,.fb.cnt .digline,.fb.cnt>p{opacity:0}
+.fb.cntd .stamp{animation:stampin .4s cubic-bezier(.3,1.6,.5,1)}.fb.cntd .tierl,.fb.cntd .digline,.fb.cntd>p{animation:fadein .45s ease-out both}.fb.cntd .pts{animation:ptspop .45s cubic-bezier(.3,1.6,.5,1)}
+.fb.cnt .ladder .on i{animation:dotpop .3s cubic-bezier(.3,1.6,.5,1)}.fb .pts{font-variant-numeric:tabular-nums;display:inline-block}
+@keyframes stampin{from{opacity:0;transform:scale(1.6) rotate(-10deg)}}@keyframes ptspop{40%{transform:scale(1.18)}}@keyframes dotpop{50%{transform:scale(1.7)}}@keyframes fadein{from{opacity:0}}
+#qpane{transition:opacity .35s,transform .35s}body.digmo #qpane{opacity:0;transform:translateY(-24px);pointer-events:none}
 .fbn{font-weight:600;margin:8px 0 2px}
 #b-dist{margin:8px 0 14px}.dh{margin:6px 0 10px;color:#f3d27a;font-size:clamp(24px,4vw,34px);line-height:1.05}
 .dist{display:block;border-radius:14px;overflow:hidden}.dist .dl{fill:#fff;opacity:.55;font:600 11px system-ui}
@@ -12027,7 +12032,7 @@ function heroSVG(mob,def,res){
   // dagens fem temaer som etiketter festet i profilen (bare temaer – ingen svar)
   const tx=mob?262:1160,tw=mob?132:176;
   def.qs.forEach((id,i)=>{const t=Q[id].tag,txt=`${i+1} · ${t.length>(mob?15:21)?t.slice(0,mob?14:20)+'…':t}`,y=f(G(tx)+(D[i+1]+D[i+2])/2-12);
-    s+=`<g class="xtag" transform="translate(${tx} ${y}) rotate(${i%2?1.5:-1.5})" style="animation-delay:${.15+i*.12}s"><title>${esc(t)}</title><circle cx="6" cy="13" r="3" fill="#c81e63"/><rect x="12" y="1" width="${tw-12}" height="25" rx="3" fill="#f6ecd4" stroke="#17254a" stroke-width=".8"/><text x="20" y="19" class="xtt"${mob?' style="font-size:15px"':''}>${esc(txt)}</text></g>`});
+    s+=`<g transform="translate(${tx} ${y}) rotate(${i%2?1.5:-1.5})"><g class="xtag" style="animation-delay:${.15+i*.12}s"><title>${esc(t)}</title><circle cx="6" cy="13" r="3" fill="#c81e63"/><rect x="12" y="1" width="${tw-12}" height="25" rx="3" fill="#f6ecd4" stroke="#17254a" stroke-width=".8"/><text x="20" y="19" class="xtt"${mob?' style="font-size:15px"':''}>${esc(txt)}</text></g></g>`});
   // overflaten: staker med flagg, snor, jordhaug, bøtte og sikt
   s+=`<path class="spoil" d="M${t1+8} ${f(G(t1+40))}q${mob?22:40}-${mob?20:34} ${mob?44:84} 0z" fill="#6e4a2c"/>
    ${[t0-6,t1+6].map((x,i)=>`<path d="M${x} ${f(G(x))}V${f(G(x)-(mob?34:50))}" stroke="#17254a" stroke-width="2"/><path class="flag" style="animation-delay:${-i*.7}s" d="M${x} ${f(G(x)-(mob?34:50))}l${mob?16:22} 5-${mob?16:22} 6z" fill="#e0307a"/>`).join('')}
@@ -12164,6 +12169,8 @@ function submit(text,timeout,j,corrected,kept){
   r.pts+=TIER[t].p;const now=layerAt(r.pts);let find=null;
   if(t==='sjelden'||t==='gull'){const[n,shape,c]=FINDS[LAYERS.indexOf(now)][t==='gull'?1:0];find={n,shape,c,gold:t==='gull',x:r.finds.length%2?58:94,y:yOf(r.pts)-14};r.finds.push(find)}
   r.ans.push({text:text.trim(),id:j?.a.name??null,exact:j?.exact??false,corrected:!!corrected,kept:!!kept,tier:t,pts:TIER[t].p,timeout:!!timeout&&!j?.a,miss:r.miss||[],layer:now!==before?now.n:null,find:find?.n??null});
+  const mo=MOB.matches&&!RM;S.cnt={delay:mo?1650:150};
+  if(mo){document.activeElement?.blur?.();document.body.classList.add('digmo');clearTimeout(S.dm);S.dm=setTimeout(()=>document.body.classList.remove('digmo'),1600)}
   r.draft='';r.miss=[];r.phase='fb';rPlay();
   const pit=$('#pit');dig(pit);
   setTimeout(()=>{setDig(pit,r.pts);if(find){drawFinds(pit,r.finds,1);dust(pit,find.gold?12:6,find.gold?1.8:1)}
@@ -12188,7 +12195,7 @@ function fbBody(){
   const digl=`<div class="digline">${A.pts?`<span class="hand">+${Math.round(A.pts*.12)} cm</span><span>${DIGTXT[A.tier]}.</span>`:`<span class="hand">0 cm</span><span>Spaden traff en stein.</span>`}
     <span>${A.layer?`Nytt lag: <b>${A.layer}</b> (${l.p}).`:`Fortsatt i ${l.n.toLowerCase()}.`}</span>${A.find?`<span>Funn: <b>${A.find}</b></span>`:''}</div>`;
   $('#qbody').innerHTML=`<div class="fb" aria-live="polite">${a?`
-    <div class="row"><span class="stamp${A.tier==='gull'&&!qo.solemn?' goldst':''}" style="${A.tier==='gull'&&!qo.solemn?'color:var(--gold)':''}">${A.tier==='gull'&&!qo.solemn?'Gullsvar!':'Godkjent'}</span><span class="pts">+${A.pts}</span><span>${sq(A.tier)} <b>${TIER[A.tier].n}</b></span></div>${ladder(A.tier)}${digl}
+    <div class="row"><span class="stamp${A.tier==='gull'&&!qo.solemn?' goldst':''}" style="${A.tier==='gull'&&!qo.solemn?'color:var(--gold)':''}">${A.tier==='gull'&&!qo.solemn?'Gullsvar!':'Godkjent'}</span><span class="pts">+${A.pts}</span><span class="tierl">${sq(A.tier)} <b>${TIER[A.tier].n}</b></span></div>${ladder(A.tier)}${digl}
     <p><b>${esc(a.name)}</b>${A.corrected?` <span class="muted">(rettet fra «${esc(A.text)}»)</span>`:A.exact?'':` <span class="muted">(vi tolket «${esc(A.text)}» slik)</span>`} – ${esc(a.why)}.</p>
     ${a.note?`<p class="note"><b>Omdiskutert:</b> ${esc(a.note)}</p>`:''}
     <p class="small fbn" id="fb-n">${BACKEND&&r.kind==='daily'&&r.key===today.d?'Teller andre gravere …':`${TIER[A.tier].n} blant demospillerne.`}</p><p class="small muted">Andre godkjente svar: ${others}.</p>`:`
@@ -12198,9 +12205,19 @@ function fbBody(){
     `}${ms.length?`<p class="small"><button class="btn" id="appeal">Mener du ${ms.length>1?'et av svarene dine':'svaret ditt'} er riktig? Meld det inn</button></p>`:''}
     <button class="btn pri" id="next">${last?(r.kind==='daily'?'Se dagens utgravning':'Se resultatet'):'Neste spørsmål'}</button></div>`;
   $('#next').onclick=next;$('#next').focus({preventScroll:true});
+  {const c=S.cnt;S.cnt=null;if(c&&a)countUp(A.tier,A.pts,c.delay)}
   if(a&&BACKEND&&r.kind==='daily'&&r.key===today.d)BACKEND.rpc('answer_count',{p_day:today.d,p_idx:r.i,p_answer:a.name}).then(n=>{const el=$('#fb-n');if(el)el.textContent=n?`${fmt(n)} ${n===1?'annen':'andre'} har hatt dette svaret i dag.`:'Ingen andre har hatt dette svaret i dag ennå.'}).catch(()=>{const el=$('#fb-n');if(el)el.textContent=''});
-  const ap=$('#appeal');if(ap)ap.onclick=()=>{const l=st.get('appeals',[]);for(const t of ms){l.push({q:qo.id,s:qo.q,t,d:todayKey});report({type:'godta',q:qo.id,x:t})}st.set('appeals',l);ap.outerHTML='<span class="muted">Takk! Svaret er lagret under Arkiv → Innmeldte svar, så det kan sjekkes og legges inn i fasiten.</span>'};
+  const ap=$('#appeal');if(ap)ap.onclick=()=>{const l=st.get('appeals',[]);for(const t of ms){l.push({q:qo.id,s:qo.q,t,d:todayKey});report({type:'godta',q:qo.id,x:t})}st.set('appeals',l);ap.outerHTML='<span class="muted">Takk! Svaret er lagret under Redaktør → Innmeldte svar, så det kan sjekkes og legges inn i fasiten.</span>'};
 }
+// Poengene teller opp fra 0, og stigen tennes trinn for trinn mens tallet passerer 50, 150, 300 og 500
+function countUp(tier,pts,delay){const fb=$('#qbody .fb');if(!fb||RM||!pts)return;
+  const L=fb.querySelector('.ladder'),P=fb.querySelector('.pts'),sp=[...L.querySelectorAll('span')],i=LADDER.indexOf(tier),D=450+pts*1.5;
+  fb.classList.add('cnt');sp.forEach(s=>s.classList.remove('on','cur'));L.style.setProperty('--f',0);P.textContent='+0';
+  let t0=null;const step=now=>{if(!fb.isConnected)return;if(t0===null)t0=now+delay;const k=Math.min(1,Math.max(0,(now-t0)/D)),v=Math.round(pts*(1-Math.pow(1-k,3)));
+    P.textContent='+'+v;let f=-1;for(let j=0;j<=i;j++)if(v>=TIER[LADDER[j]].p){if(!sp[j].classList.contains('on'))sp[j].classList.add('on');f=j}
+    const a=f<0?0:TIER[LADDER[f]].p,b=TIER[LADDER[Math.min(f+1,i)]].p;L.style.setProperty('--f',(Math.max(f,0)+(f<i&&b>a?(v-a)/(b-a):0))/(LADDER.length-1));
+    if(k<1)requestAnimationFrame(step);else{sp[i].classList.add('cur');fb.classList.replace('cnt','cntd')}};
+  requestAnimationFrame(step)}
 function next(){const r=S.run,def=runDef(r);if(r.i<def.qs.length-1){r.i++;r.phase='q';r.left=SECS;rPlay()}else finish()}
 function finish(){
   const r=S.run,key=r.kind+':'+r.key,res=st.get('res',{});r.done=1;r.total=r.pts;st.set('active',null);
