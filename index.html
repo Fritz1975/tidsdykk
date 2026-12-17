@@ -366,7 +366,8 @@ table.board{width:100%;border-collapse:collapse;margin:10px 0}.board th,.board t
 #profile{margin-top:24px}.prof label{display:block}.prof .field{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}.prof input#pf-name{flex:1 1 180px}
 .pfchk{display:flex!important;gap:8px;align-items:center;min-height:44px}.prof textarea{width:100%;font:inherit;font-size:16px}.pmut{opacity:.75}.rvq li{margin-bottom:10px}
 nav a.navacc{margin-left:6px;background:var(--acc);color:#fff;opacity:1;font-weight:700}nav a.navacc:hover{background:color-mix(in srgb,var(--acc) 85%,#000)}
-.prof input:not([type=checkbox]),.prof textarea{background:#fffaf0;color:#2a2118;border:1.5px solid #8a7a60;border-radius:8px;padding:10px 12px;font-size:16px;min-height:44px}.prof input::placeholder{color:#7a6c58}
+#profile .prof input:not([type=checkbox]),#profile .prof textarea{background:#fffaf0;color:#2a2118;border:1.5px solid #8a7a60;border-radius:8px;padding:10px 12px;font-size:16px;min-height:44px}.prof input::placeholder{color:#7a6c58}
+.hact{margin-top:-4px;font-weight:700}
 </style>
 </head>
 <body>
@@ -406,6 +407,7 @@ nav a.navacc{margin-left:6px;background:var(--acc);color:#fff;opacity:1;font-wei
     <div class="xbtns"><button class="btn pri big xgo" id="start-daily">Start dagens utgravning</button><a class="btn xsec" href="#utforsk">Velg tema og nivå</a></div>
     <div class="xbadges" id="h-badges"></div>
     <p class="small xsub"><span id="h-date"></span> · <a href="#venner">Spill med venner</a></p>
+    <p class="small xsub hact" id="h-act" hidden></p>
    </div>
   </div>
  </div>
@@ -444,7 +446,6 @@ nav a.navacc{margin-left:6px;background:var(--acc);color:#fff;opacity:1;font-wei
 <section id="v-venner" class="view"><div class="wrap">
   <h1 class="mh">Venner</h1>
   <p class="mlead">Lag et graveteam, del koden og se hvem som kom dypest i dag.</p>
-  <div id="board"></div>
   <div id="venner-body"></div>
   <div id="profile"></div>
 </div></section>
@@ -1840,7 +1841,7 @@ function xdust(){const fx=$('#xscene .xfx');if(!fx||RM)return;for(let i=0;i<7;i+
 const STEPS=[['Svar på et åpent spørsmål','Alle spørsmål har mange riktige svar. Et svar som ikke står i fasiten, koster bare 3 sekunder.','<circle cx="24" cy="22" r="17" fill="var(--card)" stroke="var(--ink)" stroke-width="2"/><path d="M14 36l-4 8 10-5" fill="var(--card)" stroke="var(--ink)" stroke-width="2"/><text x="24" y="29" text-anchor="middle" font-weight="800" font-size="20" fill="var(--acc)">?</text>'],
  ['Uvanlige svar gir mer','Poengene avhenger av hvor få andre spillere som ga samme svar.','<rect x="4" y="30" width="9" height="12" fill="var(--t-vanlig)"/><rect x="15" y="22" width="9" height="20" fill="var(--t-mindre)"/><rect x="26" y="13" width="9" height="29" fill="var(--t-sjelden)"/><rect x="37" y="4" width="9" height="38" fill="var(--t-gull)"/>'],
  ['Grav deg dypere','Poengene blir dybde. Sjeldne svar gir funn i feltkassa.','<rect x="2" y="6" width="44" height="9" fill="#5b3d25"/><rect x="2" y="15" width="44" height="11" fill="#86664a"/><rect x="2" y="26" width="44" height="18" fill="#a9824f"/><path d="M24 4v28m-7-7 7 8 7-8" stroke="var(--acc)" stroke-width="3" fill="none" stroke-linecap="round"/>']];
-function rHome(){
+function rHome(){homeAct();
   const def=runDef({kind:'daily',key:today.d}),res=st.get('res',{})['daily:'+today.d],best=st.get('best',0),k=streakInfo(),m=meters(st.get('career',0));
   $('#h-theme').textContent=today.theme;
   $('#h-desc').textContent='Fem lag å grave i: '+[...new Set(def.qs.map(id=>Q[id].tag))].join(' · ')+'.';
@@ -2050,6 +2051,7 @@ function rResult(){
      <p class="small" style="margin:0">Streak: <b>${s.n} ${s.n===1?'dag':'dager'}</b>${s.next?` · neste milepæl ${s.next}`:''} · Karrieredybde: <b>${m.toFixed(1).replace('.',',')} m</b> (${titleOf(m)}) · <a href="#journal">Feltjournal</a></p></div>`})()}
    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px"><button class="btn" id="again">Grav på nytt</button><a class="btn" href="#utforsk">Velg ny utgravning</a><a class="btn" href="#venner">Sammenlign</a></div>
    </div></div>
+   ${r.kind==='daily'&&r.key===today.d?'<div id="board" style="margin-top:28px"></div>':''}
    <h2 style="margin-top:34px">Feltnotater</h2>
    <div class="legend">${Object.entries(TIER).map(([k,t])=>`<span>${sq(k)}${t.n}${t.p?` · ${t.p}`:''}</span>`).join('')}</div>
    <div class="qlist">${def.qs.map((id,i)=>{const qo=Q[id],A=r.ans[i],a=qo.a.find(x=>x.name===A.id),g=gold(qo);return `<div class="card">${sq(A.tier)}<div>
@@ -2066,7 +2068,7 @@ function rResult(){
      <select id="rp-t" aria-label="Hva gjelder det">${Object.entries(RTYPES).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select>
      <input id="rp-x" placeholder="Svaret ditt eller en kort kommentar (valgfritt)" maxlength="200"><button class="btn" id="rp-go">Send til redaksjonen</button></div>
     <p class="small muted" id="rp-ok" style="margin:8px 0 0">Rapportene legges i en redaksjonell kø. Én rapport endrer aldri fasiten automatisk.</p></div>`;
-  buildPit($('#rpit'),r.total,r.finds);matchPit($('#rpit'),r.total);
+  buildPit($('#rpit'),r.total,r.finds);matchPit($('#rpit'),r.total);if(r.kind==='daily'&&r.key===today.d)rBoard();
   const rid=r.kind+':'+r.key+':'+r.t0;if(!st.get('revealed',[]).includes(rid))reveal(r,rid);
   $('#share').onclick=()=>copy(shareText(r));$('#again').onclick=()=>start(r.kind,r.key);
   document.querySelectorAll('[data-vote]').forEach(b=>b.onclick=()=>{report({type:'tommel',q:def.label,x:b.dataset.vote});$('#rp-ok').textContent='Takk for stemmen!'});
@@ -2413,7 +2415,7 @@ function bindReview(){serverReview();document.querySelectorAll('[data-rv]').forE
   if(b.dataset.rv==='no'){const why=document.querySelector(`[data-rr="${CSS.escape(x.id)}"]`).value.trim();if(!why)return toast('Skriv en årsak før du avviser');x.status='avvist';x.reason=why}else x.status='godkjent';
   st.set('review',q);rRedaktor()})}
 
-function rVenner(){rBoard();rProfile();
+function rVenner(){rProfile();
   const g=st.get('group',null),el=$('#venner-body');
   if(!g){el.innerHTML=`<div class="camp"><form class="fform" id="mk"><span class="stlab">Ny leir</span><h3>Lag et graveteam</h3><label for="gname">Navn på teamet</label>
     <div class="field"><input id="gname" required maxlength="40" placeholder="F.eks. Søndagsgraverne"><button class="btn pri">Opprett</button></div><p class="small">Du får en kode du kan dele med vennene dine.</p></form>
@@ -2441,9 +2443,9 @@ function rRegler(){$('#rule-scale').innerHTML=scaleHTML()}
    all tilgang styres av reglene i supabase.sql. Gjester logges inn anonymt, og en konto knyttes til samme bruker-id,
    så gjesteprogresjonen følger med. */
 const SB_URL='https://kmenfavmejuyeconfhmm.supabase.co',SB_KEY='sb_publishable_JI6EmxGC6q4NwyXDgMhPUA_PUCMp-xE';
-const AUTHERR=e=>{const m=(e&&e.message||'')+'';return /already|registered|exists/i.test(m)?'Denne e-posten har allerede en konto. Bruk «Logg inn» i stedet.'
-  :/rate|too many|security purposes/i.test(m)?'For mange e-poster sendt akkurat nå. Prøv igjen om en stund.'
-  :/signups not allowed|not found|Signups/i.test(m)?'Fant ingen konto med denne e-posten. Lagre progresjonen som ny konto i stedet.'
+const AUTHERR=e=>{const m=(e&&e.message||'')+'',sec=m.match(/(\d+)\s*(seconds|sekunder)/);
+  return sec?`Vent ${sec[1]} sekunder før du ber om en ny lenke. Sjekk innboksen (og søppelpost) – lenken kan allerede ha kommet.`
+  :/rate|too many/i.test(m)?'Det er sendt for mange e-poster fra spillet den siste timen. Prøv igjen litt senere.'
   :/invalid.*email|valid email/i.test(m)?'E-postadressen ser ikke riktig ut.':'Noe gikk galt. Prøv igjen.'};
 const progressSnap=()=>{const o={v:1};PKEYS.forEach(k=>o[k]=st.get(k,null));return o};
 let sbUid=null;
@@ -2452,6 +2454,8 @@ async function initBackend(){
   await new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js';s.onload=ok;s.onerror=no;document.head.append(s)});
   const sb=supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,detectSessionInUrl:true}});
   let{data:{session}}=await sb.auth.getSession();
+  // En lagret økt for en bruker som ikke finnes lenger (slettet) gir bare feil: start som ny gjest
+  if(session&&(await sb.auth.getUser()).error){await sb.auth.signOut({scope:'local'});session=null}
   if(!session){const r=await sb.auth.signInAnonymously();if(r.error)throw r.error;session=r.data.session}
   const rpc=async(f,a)=>{const{data,error}=await sb.rpc(f,a);if(error)throw error;return data};
   BACKEND={sb,rpc,
@@ -2464,35 +2468,44 @@ async function initBackend(){
     push:async()=>{const p=profile();await sb.from('profiles').upsert({id:sbUid,name:p.name,hidden:!!p.hidden,progress:progressSnap(),updated_at:new Date().toISOString()})}};
   sb.auth.onAuthStateChange((ev,s)=>{session=s;const id=s?.user?.id||null;if(id&&id!==sbUid){sbUid=id;setTimeout(()=>syncProgress().catch(console.warn),0)}
     if(!s&&ev==='SIGNED_OUT')sb.auth.signInAnonymously();navAcc();if(S.view==='venner')rVenner()});
-  sbUid=session.user.id;navAcc();await syncProgress();
+  sbUid=session.user.id;navAcc();homeAct();await syncProgress();
   // Et resultat spilt før tilkoblingen var klar (eller offline) sendes nå
   const res=st.get('res',{})['daily:'+today.d];if(res&&!st.get('sent:'+today.d))sendDaily(res.run||{total:res.total,ans:[],t0:Date.now()});
   if(S.view==='venner')rVenner();
 }
 // Ved innlogging: hent kontoens progresjon. Ulik progresjon på konto og i nettleseren → spilleren velger.
-async function syncProgress(){const{data,error}=await BACKEND.sb.from('profiles').select('name,hidden,progress').eq('id',sbUid).maybeSingle();if(error)throw error;
-  const local=Object.keys(st.get('res',{})).length>0;S.conflict=null;
-  if(!data||!data.progress){await BACKEND.push();return}
-  const same=JSON.stringify(data.progress.res||{})===JSON.stringify(st.get('res',{}));
-  if(!local||same){PKEYS.forEach(k=>{if(data.progress[k]!=null)st.set(k,data.progress[k])});st.set('profile',{name:data.name,hidden:data.hidden});return}
+async function syncProgress(){S.conflict=null;
+  // Samme bruker som sist på denne enheten: nettleserens progresjon er fasit
+  if(st.get('sbuid',null)===sbUid){await BACKEND.push();return}
+  const{data,error}=await BACKEND.sb.from('profiles').select('name,hidden,progress').eq('id',sbUid).maybeSingle();if(error)throw error;
+  const local=Object.keys(st.get('res',{})).length>0,remote=data?.progress&&Object.keys(data.progress.res||{}).length>0;
+  // Kontoen har ingenting nettleseren mangler (f.eks. samme gjest før denne versjonen): bare lagre
+  const lr=st.get('res',{});if(!remote||Object.keys(data.progress.res).every(k=>k in lr)){st.set('sbuid',sbUid);await BACKEND.push();return}
+  if(!local){PKEYS.forEach(k=>{if(data.progress[k]!=null)st.set(k,data.progress[k])});st.set('profile',{name:data.name,hidden:data.hidden});st.set('sbuid',sbUid);return}
   S.conflict=data;if(S.view==='venner')rVenner()}
-async function sendDaily(r){if(!BACKEND)return;try{const s=await BACKEND.submit(today.d,r);st.set('sent:'+today.d,s||1);await BACKEND.push()}catch(e){console.warn('Kunne ikke sende resultatet',e)}}
+async function sendDaily(r){if(!BACKEND)return;try{const s=await BACKEND.submit(today.d,r);st.set('sent:'+today.d,s||1);if(S.view==='resultat')rBoard();homeAct();await BACKEND.push()}catch(e){console.warn('Kunne ikke sende resultatet',e)}}
+function homeAct(){const el=$('#h-act');if(!el||!BACKEND)return;BACKEND.activity(today.d).then(a=>{el.hidden=false;
+  el.textContent=a.done?`${fmt(a.done)} har spilt dagens utgravning i dag`:'Ingen har fullført dagens utgravning ennå – bli den første.'}).catch(()=>{el.hidden=true})}
 function navAcc(){const a=$('#nav-acc');if(!a)return;a.hidden=!BACKEND;const u=BACKEND?.user();a.textContent=u&&!u.is_anonymous?'Konto':'Logg inn'}
 function accountHTML(){if(!BACKEND)return `<p class="small">Innlogging er ikke tilgjengelig i denne versjonen. Du kan spille uten konto – progresjonen ligger i denne nettleseren.</p>`;
   const u=BACKEND.user();if(S.conflict)return `<div class="rnote" role="status"><b>Kontoen har annen lagret progresjon enn denne nettleseren.</b> Hvilken vil du beholde? Den andre blir erstattet.</div>
     <div class="field"><button class="btn pri" id="cf-acc" type="button">Bruk kontoens progresjon</button><button class="btn" id="cf-loc" type="button">Bruk denne nettleserens</button></div>`;
   if(u&&!u.is_anonymous)return `<p class="small">Innlogget som <b>${esc(u.email||'')}</b>. Streak, karrieredybde, funn, rekorder og tidligere runder lagres på kontoen. E-posten vises aldri for andre.</p>
     <div class="field"><button class="btn" id="ac-out" type="button">Logg ut</button></div>`;
-  return `<p class="small">Du spiller som gjest. Legg inn e-posten din for å lagre progresjonen og spille videre på andre enheter. Du får en innloggingslenke – ingen passord.</p>
-    <label for="ac-mail" class="small">E-post</label><div class="field"><input id="ac-mail" type="email" autocomplete="email" inputmode="email" placeholder="navn@eksempel.no">
-    <button class="btn pri" id="ac-new" type="button">Lagre som ny konto</button><button class="btn" id="ac-in" type="button">Logg inn</button></div>`}
-function bindAccount(ok){if(!BACKEND)return;const sb=BACKEND.sb,to=location.origin+location.pathname+'#venner',mail=()=>$('#ac-mail').value.trim();
-  const go=async(f,msg)=>{if(!/^\S+@\S+\.\S+$/.test(mail()))return ok('E-postadressen ser ikke riktig ut.');ok('Sender …');const{error}=await f();ok(error?AUTHERR(error):msg)};
-  $('#ac-new')&&($('#ac-new').onclick=()=>go(()=>sb.auth.updateUser({email:mail()},{emailRedirectTo:to}),'Sjekk e-posten din og trykk på lenken for å bekrefte kontoen. Progresjonen din blir med.'));
-  $('#ac-in')&&($('#ac-in').onclick=()=>go(()=>sb.auth.signInWithOtp({email:mail(),options:{shouldCreateUser:false,emailRedirectTo:to}}),'Sjekk e-posten din og trykk på innloggingslenken.'));
+  return `<p class="small">Spill videre på mobil og PC og ta vare på streaken din. Skriv e-posten din, så får du en innloggingslenke – ingen passord. Progresjonen du har nå, blir med.</p>
+    <label for="ac-mail" class="small">E-post</label><form class="field" id="ac-form"><input id="ac-mail" type="email" required autocomplete="email" inputmode="email" placeholder="navn@eksempel.no">
+    <button class="btn pri" id="ac-go">Send innloggingslenke</button></form>`}
+function bindAccount(ok){if(!BACKEND)return;const sb=BACKEND.sb,to=location.origin+location.pathname+'#venner';
+  const f=$('#ac-form');if(f)f.onsubmit=async e=>{e.preventDefault();const mail=$('#ac-mail').value.trim(),btn=$('#ac-go');
+    if(!/^\S+@\S+\.\S+$/.test(mail))return ok('E-postadressen ser ikke riktig ut.');btn.disabled=true;ok('Sender …');
+    let{error}=await sb.auth.updateUser({email:mail},{emailRedirectTo:to});
+    if(error&&/already|registered|exists/i.test(error.message+(error.code||'')))({error}=await sb.auth.signInWithOtp({email:mail,options:{shouldCreateUser:false,emailRedirectTo:to}}));
+    if(error){btn.disabled=false;return ok(AUTHERR(error))}
+    ok(`Lenken er sendt til ${mail}. Åpne e-posten fra Supabase (sjekk også søppelpost) og trykk på lenken.`);
+    let n=60;const t=setInterval(()=>{btn.textContent=--n>0?`Send på nytt (${n})`:'Send på nytt';if(n<=0){clearInterval(t);btn.disabled=false}},1000)};
   $('#ac-out')&&($('#ac-out').onclick=async()=>{await sb.auth.signOut();ok('Du er logget ut. Progresjonen er fortsatt lagret på kontoen.')});
-  $('#cf-acc')&&($('#cf-acc').onclick=()=>{const d=S.conflict;PKEYS.forEach(k=>{if(d.progress[k]!=null)st.set(k,d.progress[k])});st.set('profile',{name:d.name,hidden:d.hidden});S.conflict=null;rVenner()});
-  $('#cf-loc')&&($('#cf-loc').onclick=async()=>{S.conflict=null;await BACKEND.push();rVenner()})}
+  $('#cf-acc')&&($('#cf-acc').onclick=()=>{const d=S.conflict;PKEYS.forEach(k=>{if(d.progress[k]!=null)st.set(k,d.progress[k])});st.set('profile',{name:d.name,hidden:d.hidden});st.set('sbuid',sbUid);S.conflict=null;rVenner()});
+  $('#cf-loc')&&($('#cf-loc').onclick=async()=>{S.conflict=null;st.set('sbuid',sbUid);await BACKEND.push();rVenner()})}
 initBackend().catch(e=>{BACKEND=null;console.warn('Supabase utilgjengelig',e)});
 
 addEventListener('hashchange',()=>{if(location.hash)route()});
