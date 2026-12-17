@@ -371,7 +371,7 @@ nav a.navq{width:34px;height:34px;padding:0!important;margin:0 0 0 4px;border:1.
 @media(max-width:700px){#v-hjem .xhero{margin-top:-100px;height:1000px}#v-hjem .xtext{margin-top:100px}}
 
 .lboard{margin-bottom:22px}.lboard .thead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:6px 16px}.lboard h3{margin:2px 0 0}
-.bact{margin:0;font-weight:700}.bempty{padding:14px;border:1.5px dashed color-mix(in srgb,currentColor 35%,transparent);border-radius:10px;margin:10px 0}
+.bact{margin:0;font-weight:700}.tper{box-shadow:none;border:1.5px solid color-mix(in srgb,currentColor 25%,transparent)}.tper button{font-size:14px;padding:6px 14px}.bempty{padding:14px;border:1.5px dashed color-mix(in srgb,currentColor 35%,transparent);border-radius:10px;margin:10px 0}
 table.board{width:100%;border-collapse:collapse;margin:10px 0}.board th,.board td{padding:7px 8px;text-align:left;border-bottom:1px solid color-mix(in srgb,currentColor 18%,transparent)}
 .board .num{text-align:right;font-variant-numeric:tabular-nums}.board tr.me{background:color-mix(in srgb,var(--acc) 22%,transparent);font-weight:700}.board tr.gap td{text-align:center;border:0}
 .rnote{padding:10px 12px;border-radius:10px;background:color-mix(in srgb,#e0b13a 22%,transparent);border-left:4px solid #e0b13a;margin:0 0 12px}
@@ -12186,7 +12186,8 @@ function finish(){
   const r=S.run,key=r.kind+':'+r.key,res=st.get('res',{});r.done=1;r.total=r.pts;st.set('active',null);
   if(!res[key]){res[key]={total:r.pts,run:r};st.set('res',res);if(r.kind==='daily'&&r.pts>st.get('best',0)){st.set('best',r.pts);r.record=1}}
   r.got=journal(r);
-  if(r.kind==='daily'&&res[key].run===r){if(r.total>=MAXSCORE)flagReview(r);sendDaily(r)}else BACKEND?.push().catch(()=>{});
+  if(r.kind==='daily'&&res[key].run===r){if(r.total>=MAXSCORE)flagReview(r);sendDaily(r)}
+  else{if(r.kind==='theme'&&res[key].run===r){const q=st.get('tpend',{});q[r.key]={total:r.total,t0:r.t0};st.set('tpend',q);sendThemes()}BACKEND?.push().catch(()=>{})}
   show('resultat');
 }
 
@@ -12252,7 +12253,7 @@ function rResult(){
      <p class="small" style="margin:0">Streak: <b>${s.n} ${s.n===1?'dag':'dager'}</b>${s.next?` · neste milepæl ${s.next}`:''} · Karrieredybde: <b>${m.toFixed(1).replace('.',',')} m</b> (${titleOf(m)}) · <a href="#journal">Feltjournal</a></p></div>`})()}
    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px"><button class="btn" id="again">${r.kind==='daily'?'Spill på nytt (teller ikke)':'Spill temaet på nytt'}</button><a class="btn" href="#utforsk">Velg ny utgravning</a><a class="btn" href="#venner">Sammenlign</a></div>
    </div></div>
-   ${r.kind==='daily'&&r.key===today.d?'<div id="board" style="margin-top:28px"></div>':''}
+   ${r.kind==='daily'&&r.key===today.d?'<div id="board" style="margin-top:28px"></div>':''}${r.kind==='theme'?`<div id="tboard" data-k="${r.key}" style="margin-top:28px"></div>`:''}
    <h2 style="margin-top:34px">Feltnotater</h2>
    <div class="legend">${Object.entries(TIER).map(([k,t])=>`<span>${sq(k)}${t.n}${t.p?` · ${t.p}`:''}</span>`).join('')}</div>
    <div class="qlist">${def.qs.map((id,i)=>{const qo=Q[id],A=r.ans[i],a=qo.a.find(x=>x.name===A.id),g=gold(qo);return `<div class="card">${sq(A.tier)}<div>
@@ -12269,7 +12270,7 @@ function rResult(){
      <select id="rp-t" aria-label="Hva gjelder det">${Object.entries(RTYPES).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select>
      <input id="rp-x" placeholder="Svaret ditt eller en kort kommentar (valgfritt)" maxlength="200"><button class="btn" id="rp-go">Send til redaksjonen</button></div>
     <p class="small muted" id="rp-ok" style="margin:8px 0 0">Rapportene legges i en redaksjonell kø. Én rapport endrer aldri fasiten automatisk.</p></div>`;
-  buildPit($('#rpit'),r.total,r.finds);matchPit($('#rpit'),r.total);if(r.kind==='daily'&&r.key===today.d)rBoard();
+  buildPit($('#rpit'),r.total,r.finds);matchPit($('#rpit'),r.total);if(r.kind==='daily'&&r.key===today.d)rBoard();if(r.kind==='theme')rTBoard();
   const rid=r.kind+':'+r.key+':'+r.t0;if(!st.get('revealed',[]).includes(rid))reveal(r,rid);
   $('#share').onclick=()=>copy(shareText(r));$('#again').onclick=()=>start(r.kind,r.key);
   document.querySelectorAll('[data-vote]').forEach(b=>b.onclick=()=>{report({type:'tommel',q:def.label,x:b.dataset.vote});$('#rp-ok').textContent='Takk for stemmen!'});
@@ -12534,7 +12535,7 @@ function rUtforsk(focus){
     return `<button class="mlvl${k===SEL.l?' sel':''}" role="radio" data-l="${k}" aria-checked="${k===SEL.l}" ${n<1?'disabled':''}><svg viewBox="0 0 30 44" aria-hidden="true"><rect x="0" y="12" width="30" height="32" rx="3" fill="#86664a"/><rect x="0" y="8" width="30" height="6" fill="var(--grass,#6f8a3a)"/><rect class="lst" x="12" y="${2+STICK[k]*22}" width="6" height="16" fill="#c81e63"/></svg>
       <span><b>${LV[k].n}</b><span>${LVD[k]}</span><span class="small muted">${n?`${n} spørsmål på nivået${n<ROUND?`, fylles opp til ${ROUND} fra nærliggende nivå eller tema`:''}`:'Under utvikling – ingen spørsmål på dette nivået ennå'}${p?` · første forsøk: ${depthTxt(p.total)}`:''}</span></span></button>`}).join('')}</div>
     <p class="small muted mnote">Nivået sier hvor krevende det er å finne et gyldig svar. Poengene avhenger bare av hvor sjeldent svaret ditt er.</p>
-    ${SEL.l?`<div class="mgo${UA==='l'?' fresh':''}" id="u-g"><div><span class="small">Klar til å grave</span><b>${esc(c.n)} › ${esc(t.n)} › ${LV[SEL.l].n}</b><span class="small muted">${ROUND} spørsmål · 25 sekunder per spørsmål · feil gjetning koster 3 sekunder</span></div><button class="btn pri big" id="u-go">Start utgravningen</button></div>`:''}</section>`;
+    ${SEL.l?`<div class="mgo${UA==='l'?' fresh':''}" id="u-g"><div><span class="small">Klar til å grave</span><b>${esc(c.n)} › ${esc(t.n)} › ${LV[SEL.l].n}</b><span class="small muted">${ROUND} spørsmål · 25 sekunder per spørsmål · feil gjetning koster 3 sekunder</span></div><button class="btn pri big" id="u-go">Start utgravningen</button></div><div id="tboard" data-k="${t.id}:${SEL.l}" style="margin-top:18px"></div>`:''}</section>`;
   {const a=activeRun();if(a&&a.kind!=='daily')h=`<div class="mresume"><span>Du har en runde i gang: <b>${esc(runDef(a).label)}</b> · spørsmål ${a.i+1} av ${runDef(a).qs.length}</span><button class="btn pri" id="u-res">Fortsett runden</button></div>`+h}
   const el=$('#utforsk-body');el.innerHTML=h;syncMap();$('#u-res')&&($('#u-res').onclick=resume);
   const lift=fn=>{if(RM)return fn();document.body.classList.add('lift');setTimeout(()=>{document.body.classList.remove('lift');fn()},260)};
@@ -12545,7 +12546,7 @@ function rUtforsk(focus){
   el.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{SEL={c:b.dataset.c,t:null,l:null};go('c','#u-t',`[data-c="${b.dataset.c}"]`)});
   el.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{SEL={...SEL,t:b.dataset.t,l:UF.l&&tLv(THEME[b.dataset.t]).includes(UF.l)?UF.l:null};go(SEL.l?'l':'t',SEL.l?'#u-g':'#u-l',`[data-t="${b.dataset.t}"]`)});
   el.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{SEL.l=b.dataset.l;go('l','#u-g',`[data-l="${b.dataset.l}"]`)});
-  if(t&&SEL.l)$('#u-go').onclick=()=>lift(()=>start('theme',`${t.id}:${SEL.l}`));
+  if(t&&SEL.l){$('#u-go').onclick=()=>lift(()=>start('theme',`${t.id}:${SEL.l}`));rTBoard()}
   if(focus)el.querySelector(focus)?.focus({preventScroll:true});
 }
 /* ---------- VENNER ---------- */
@@ -12608,6 +12609,19 @@ function rBoard(){const el=$('#board');if(!el)return;const res=st.get('res',{})[
     <p class="small muted">Regler: bare første fullførte forsøk på dagens runde teller. Lik poengsum gir delt plass. Et resultat på ${fmt(MAXSCORE)} poeng – maks på alle fem spørsmål – kvalifiserer ikke til lista og kontrolleres.</p></section>`;
   if(BACKEND){BACKEND.activity(today.d).then(a=>{$('#b-act').textContent=`${fmt(a.done)} har spilt i dag`+(a.started!=null?` · ${fmt(a.started)} har startet i dag`:'')}).catch(()=>{$('#b-act').textContent='Antall spillere er ikke tilgjengelig akkurat nå.'});
     BACKEND.board(today.d).then(rows=>{$('#b-list').innerHTML=boardHTML(rows,'me')});BACKEND.rpc('depths',{p_day:today.d}).then(d=>drawDist(d,res?.total)).catch(()=>{}).catch(()=>{$('#b-list').innerHTML='<p class="bempty">Lista kunne ikke hentes akkurat nå.</p>'})}}
+let TPER='dag';
+function rTBoard(){const el=$('#tboard');if(!el)return;const key=el.dataset.k,[tid,l]=key.split(':'),t=THEME[tid],mine=st.get('res',{})['theme:'+key],pend=st.get('tpend',{})[key];
+  const you=!mine?`Spill temaet for å komme med. Bare første forsøk på ${esc(t.n)} · ${LV[l].n} teller.`
+    :mine.total>=MAXSCORE?'Resultatet ditt blir kontrollert før det kan vises på listene.'
+    :pend?'Resultatet ditt sendes når forbindelsen til serveren er klar.'
+    :`Ditt første forsøk: <b>${fmt(mine.total)} poeng</b> · ${depthTxt(mine.total)}. Nye forsøk på samme tema og nivå teller ikke.`;
+  el.innerHTML=`<section class="wpanel lboard"><div class="thead"><div><span class="stlab">Leaderboard for temaet</span><h3>${esc(t.n)} · ${LV[l].n}</h3></div>
+    <div class="utabs tper" role="tablist" aria-label="Periode">${[['dag','I dag'],['uke','Denne uken']].map(([k,n])=>`<button role="tab" data-per="${k}" aria-selected="${k===TPER}">${n}</button>`).join('')}</div></div>
+    <p class="small">${you}</p>
+    <div id="tb-list">${BACKEND?'<p class="bempty">Henter lista …</p>':'<p class="bempty">Leaderboardet er ikke koblet til en server her, så det finnes ingen ekte resultater å vise.</p>'}</div>
+    <p class="small muted">Regler: spørsmålene i en temarunde er de samme hver gang, så bare ditt aller første forsøk på hvert tema og nivå teller. Dagens liste viser første forsøk levert i dag, ukens liste fra mandag til i dag. Lik poengsum gir delt plass, og ${fmt(MAXSCORE)} poeng kontrolleres før det kan vises.</p></section>`;
+  el.querySelectorAll('[data-per]').forEach(b=>b.onclick=()=>{TPER=b.dataset.per;rTBoard();el.querySelector(`[data-per="${TPER}"]`)?.focus()});
+  if(BACKEND)BACKEND.themeBoard(key,TPER).then(rows=>{$('#tb-list').innerHTML=boardHTML(rows,'me')}).catch(()=>{$('#tb-list').innerHTML='<p class="bempty">Lista kunne ikke hentes akkurat nå.</p>'})}
 // Spillerprofil: visningsnavn, personvern, overføring av progresjon. Innlogging kobles på via BACKEND.
 const PKEYS=['res','best','days','bridged','cards','bestStreak','career','golds','rares','coll','log','spade','revealed','profile','seenRules'];
 function rProfile(){const el=$('#profile');if(!el)return;const p=profile();
@@ -12702,12 +12716,15 @@ async function initBackend(){
     board:async day=>(await rpc('board',{p_day:day})).map((x,i)=>({id:x.me?'me':'r'+i,name:x.name,total:x.total})),
     activity:async day=>{const a=await rpc('activity',{p_day:day});return{done:a.done,started:Math.max(a.started,a.done)}},
     submit:async(day,r)=>rpc('submit_result',{p_day:day,p_total:r.total,p_secs:Math.round((Date.now()-r.t0)/1000),p_ans:r.ans.map(a=>({svar:a.text,godkjent:a.id,nivå:a.tier,feil:(a.miss||[]).length}))}),
+    submitTheme:async(key,r)=>{const[t,l]=key.split(':');return rpc('submit_theme',{p_theme:t,p_lvl:l,p_total:r.total,p_secs:Math.round((Date.now()-r.t0)/1000)})},
+    themeBoard:async(key,per)=>{const[t,l]=key.split(':');return(await rpc('theme_board',{p_theme:t,p_lvl:l,p_period:per})).map((x,i)=>({id:x.me?'me':'r'+i,name:x.name,total:x.total}))},
     started:async day=>{await sb.from('starts').upsert({user_id:sbUid,day},{ignoreDuplicates:true})},
     push:async()=>{const p=profile();await sb.from('profiles').upsert({id:sbUid,name:p.name,hidden:!!p.hidden,progress:progressSnap(),updated_at:new Date().toISOString()})}};
   sb.auth.onAuthStateChange((ev,s)=>{session=s;const id=s?.user?.id||null;if(id&&id!==sbUid){sbUid=id;setTimeout(()=>syncProgress().catch(console.warn),0)}
     if(!s&&ev==='SIGNED_OUT')sb.auth.signInAnonymously();navAcc();if(S.view==='venner')rVenner()});
   sbUid=session.user.id;navAcc();homeAct();$('#ft-store').textContent='dagens resultater og leaderboard ligger på serveren';$('#jr-store').textContent='Lagres i nettleseren og på kontoen din når du er logget inn.';await syncProgress();
   // Et resultat spilt før tilkoblingen var klar (eller offline) sendes nå
+  sendThemes();
   const res=st.get('res',{})['daily:'+today.d];if(res&&!st.get('sent:'+today.d))sendDaily(res.run||{total:res.total,ans:[],t0:Date.now()});
   if(S.view==='venner')rVenner();
 }
@@ -12721,6 +12738,9 @@ async function syncProgress(){S.conflict=null;
   const lr=st.get('res',{});if(!remote||Object.keys(data.progress.res).every(k=>k in lr)){st.set('sbuid',sbUid);await BACKEND.push();return}
   if(!local){PKEYS.forEach(k=>{if(data.progress[k]!=null)st.set(k,data.progress[k])});st.set('profile',{name:data.name,hidden:data.hidden});st.set('sbuid',sbUid);return}
   S.conflict=data;if(S.view==='venner')rVenner()}
+// Temaresultater som ikke er sendt ennå (første forsøk per tema og nivå)
+async function sendThemes(){if(!BACKEND)return;const q=st.get('tpend',{});for(const k of Object.keys(q)){try{await BACKEND.submitTheme(k,q[k]);delete q[k];st.set('tpend',q)}catch(e){console.warn('Kunne ikke sende temaresultatet',e)}}
+  if($('#tboard'))rTBoard()}
 async function sendDaily(r){if(!BACKEND)return;try{const s=await BACKEND.submit(today.d,r);st.set('sent:'+today.d,s||1);if(S.view==='resultat')rBoard();homeAct();await BACKEND.push()}catch(e){console.warn('Kunne ikke sende resultatet',e)}}
 let actN=0,actT=0;
 function homeAct(){const el=$('#h-act');if(!el||!BACKEND)return;clearTimeout(actT);actT=setTimeout(homeAct,60000);

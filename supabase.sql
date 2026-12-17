@@ -128,3 +128,51 @@ $$;
 
 revoke execute on function public.answer_count, public.depths from public, anon;
 grant execute on function public.answer_count, public.depths to authenticated;
+
+-- Temarunder: samme spørsmål hver gang, så bare første forsøk per konto, tema og nivå teller.
+-- Dagens og ukens liste viser første forsøk som ble levert den dagen / den uka (norsk tid, uka starter mandag).
+create table if not exists public.theme_results(
+  user_id uuid not null references auth.users on delete cascade,
+  theme text not null check (theme ~ '^[a-z0-9]{1,30}$'),
+  lvl text not null check (lvl in ('lett','middels','vanskelig')),
+  day date not null,
+  total int not null check (total between 0 and 2500),
+  secs int,
+  status text not null default 'gyldig' check (status in ('gyldig','kontroll','godkjent','avvist')),
+  created_at timestamptz not null default now(),
+  primary key(user_id, theme, lvl)
+);
+create index if not exists theme_results_board on public.theme_results(theme, lvl, day);
+alter table public.theme_results enable row level security;
+revoke all on public.theme_results from anon, authenticated;
+grant select on public.theme_results to authenticated;
+drop policy if exists "egne temaresultater" on public.theme_results;
+create policy "egne temaresultater" on public.theme_results for select to authenticated using (user_id = (select auth.uid()));
+
+create or replace function public.submit_theme(p_theme text, p_lvl text, p_total int, p_secs int)
+returns text language plpgsql security definer set search_path = '' as $$
+declare s text;
+begin
+  if auth.uid() is null then raise exception 'ikke innlogget'; end if;
+  insert into public.theme_results(user_id, theme, lvl, day, total, secs, status)
+  values (auth.uid(), p_theme, p_lvl, (now() at time zone 'Europe/Oslo')::date, least(greatest(p_total, 0), 2500), p_secs,
+          case when p_total >= 2500 then 'kontroll' else 'gyldig' end)
+  on conflict (user_id, theme, lvl) do nothing;
+  select status into s from public.theme_results where user_id = auth.uid() and theme = p_theme and lvl = p_lvl;
+  return s;
+end $$;
+
+-- p_period: 'dag' = i dag, 'uke' = denne uka (mandag–søndag)
+create or replace function public.theme_board(p_theme text, p_lvl text, p_period text)
+returns table(place bigint, name text, total int, me boolean)
+language sql stable security definer set search_path = '' as $$
+  with d as (select (now() at time zone 'Europe/Oslo')::date as t)
+  select rank() over (order by r.total desc), coalesce(p.name, 'Anonym graver'), r.total, r.user_id = auth.uid()
+  from public.theme_results r left join public.profiles p on p.id = r.user_id, d
+  where r.theme = p_theme and r.lvl = p_lvl and r.status = 'gyldig' and r.total < 2500 and not coalesce(p.hidden, false)
+    and r.day >= case when p_period = 'uke' then date_trunc('week', d.t)::date else d.t end and r.day <= d.t
+  order by r.total desc limit 1000
+$$;
+
+revoke execute on function public.submit_theme, public.theme_board from public, anon;
+grant execute on function public.submit_theme, public.theme_board to authenticated;
