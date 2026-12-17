@@ -365,6 +365,8 @@ table.board{width:100%;border-collapse:collapse;margin:10px 0}.board th,.board t
 .rnote{padding:10px 12px;border-radius:10px;background:color-mix(in srgb,#e0b13a 22%,transparent);border-left:4px solid #e0b13a;margin:0 0 12px}
 #profile{margin-top:24px}.prof label{display:block}.prof .field{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}.prof input#pf-name{flex:1 1 180px}
 .pfchk{display:flex!important;gap:8px;align-items:center;min-height:44px}.prof textarea{width:100%;font:inherit;font-size:16px}.pmut{opacity:.75}.rvq li{margin-bottom:10px}
+nav a.navacc{margin-left:6px;background:var(--acc);color:#fff;opacity:1;font-weight:700}nav a.navacc:hover{background:color-mix(in srgb,var(--acc) 85%,#000)}
+.prof input:not([type=checkbox]),.prof textarea{background:#fffaf0;color:#2a2118;border:1.5px solid #8a7a60;border-radius:8px;padding:10px 12px;font-size:16px;min-height:44px}.prof input::placeholder{color:#7a6c58}
 </style>
 </head>
 <body>
@@ -387,7 +389,7 @@ table.board{width:100%;border-collapse:collapse;margin:10px 0}.board th,.board t
     <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M2 10h26M2 17h26M2 24h26" stroke="currentColor" stroke-width="1.5" opacity=".45"/><path d="M15 2v17" stroke="#ff5c9a" stroke-width="3" stroke-linecap="round"/><path d="M10 18h10l-2 9h-6z" fill="#ff5c9a"/></svg>
     Tidsdykk</a>
   <nav aria-label="Hovedmeny">
-    <a href="#arkiv">Arkiv</a><a href="#utforsk">Velg tema</a><a href="#journal">Feltjournal</a><a href="#venner">Venner</a><a href="#regler" class="navq" aria-label="Slik spiller du" title="Slik spiller du">?</a>
+    <a href="#arkiv">Arkiv</a><a href="#utforsk">Velg tema</a><a href="#journal">Feltjournal</a><a href="#venner">Venner</a><a href="#konto" class="navacc" id="nav-acc" hidden>Logg inn</a><a href="#regler" class="navq" aria-label="Slik spiller du" title="Slik spiller du">?</a>
   </nav>
 </div></header>
 
@@ -1760,7 +1762,7 @@ function show(v){S.view=v;{const W=['utforsk','arkiv','journal','venner'].includ
   if(v!=='spill')stopTimer();
   if(S.enter){S.enter=0;const el=$('#v-'+v);el.classList.remove('enter');void el.offsetWidth;el.classList.add('enter')}
   ({hjem:rHome,arkiv:rArkiv,utforsk:rUtforsk,journal:rJournal,redaktor:rRedaktor,venner:rVenner,regler:rRegler,spill:rPlay,resultat:rResult})[v]?.();scrollTo(0,0)}
-function route(){const h=location.hash.slice(1);show(h==='tema'?'utforsk':['hjem','arkiv','utforsk','journal','redaktor','venner','regler'].includes(h)?h:'hjem')}
+function route(){const h=location.hash.slice(1);if(h==='konto'){show('venner');setTimeout(()=>{$('#profile')?.scrollIntoView({behavior:RM?'auto':'smooth'});$('#ac-mail')?.focus({preventScroll:true})},60);return}show(h==='tema'?'utforsk':['hjem','arkiv','utforsk','journal','redaktor','venner','regler'].includes(h)?h:'hjem')}
 
 /* ---------- FORSIDE ---------- */
 /* ---------- FORSIDE: illustrert utgravningsfelt ----------
@@ -2461,8 +2463,8 @@ async function initBackend(){
     started:async day=>{await sb.from('starts').upsert({user_id:sbUid,day},{ignoreDuplicates:true})},
     push:async()=>{const p=profile();await sb.from('profiles').upsert({id:sbUid,name:p.name,hidden:!!p.hidden,progress:progressSnap(),updated_at:new Date().toISOString()})}};
   sb.auth.onAuthStateChange((ev,s)=>{session=s;const id=s?.user?.id||null;if(id&&id!==sbUid){sbUid=id;setTimeout(()=>syncProgress().catch(console.warn),0)}
-    if(!s&&ev==='SIGNED_OUT')sb.auth.signInAnonymously();if(S.view==='venner')rVenner()});
-  sbUid=session.user.id;await syncProgress();
+    if(!s&&ev==='SIGNED_OUT')sb.auth.signInAnonymously();navAcc();if(S.view==='venner')rVenner()});
+  sbUid=session.user.id;navAcc();await syncProgress();
   // Et resultat spilt før tilkoblingen var klar (eller offline) sendes nå
   const res=st.get('res',{})['daily:'+today.d];if(res&&!st.get('sent:'+today.d))sendDaily(res.run||{total:res.total,ans:[],t0:Date.now()});
   if(S.view==='venner')rVenner();
@@ -2475,6 +2477,7 @@ async function syncProgress(){const{data,error}=await BACKEND.sb.from('profiles'
   if(!local||same){PKEYS.forEach(k=>{if(data.progress[k]!=null)st.set(k,data.progress[k])});st.set('profile',{name:data.name,hidden:data.hidden});return}
   S.conflict=data;if(S.view==='venner')rVenner()}
 async function sendDaily(r){if(!BACKEND)return;try{const s=await BACKEND.submit(today.d,r);st.set('sent:'+today.d,s||1);await BACKEND.push()}catch(e){console.warn('Kunne ikke sende resultatet',e)}}
+function navAcc(){const a=$('#nav-acc');if(!a)return;a.hidden=!BACKEND;const u=BACKEND?.user();a.textContent=u&&!u.is_anonymous?'Konto':'Logg inn'}
 function accountHTML(){if(!BACKEND)return `<p class="small">Innlogging er ikke tilgjengelig i denne versjonen. Du kan spille uten konto – progresjonen ligger i denne nettleseren.</p>`;
   const u=BACKEND.user();if(S.conflict)return `<div class="rnote" role="status"><b>Kontoen har annen lagret progresjon enn denne nettleseren.</b> Hvilken vil du beholde? Den andre blir erstattet.</div>
     <div class="field"><button class="btn pri" id="cf-acc" type="button">Bruk kontoens progresjon</button><button class="btn" id="cf-loc" type="button">Bruk denne nettleserens</button></div>`;
