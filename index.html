@@ -371,7 +371,7 @@ nav a.navq{width:34px;height:34px;padding:0!important;margin:0 0 0 4px;border:1.
 @media(max-width:700px){#v-hjem .xhero{margin-top:-100px;height:1000px}#v-hjem .xtext{margin-top:100px}}
 
 .lboard{margin-bottom:22px}.lboard .thead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:6px 16px}.lboard h3{margin:2px 0 0}
-.bact{margin:0;font-weight:700}.tper{box-shadow:none;border:1.5px solid color-mix(in srgb,currentColor 25%,transparent)}.tper button{font-size:14px;padding:6px 14px}.bempty{padding:14px;border:1.5px dashed color-mix(in srgb,currentColor 35%,transparent);border-radius:10px;margin:10px 0}
+.bact{margin:0;font-weight:700}.gobar{position:sticky;bottom:0;z-index:5;padding:14px 0 calc(14px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 30%)}.gobar .btn{width:100%;max-width:420px}.tper{box-shadow:none;border:1.5px solid color-mix(in srgb,currentColor 25%,transparent)}.tper button{font-size:14px;padding:6px 14px}.bempty{padding:14px;border:1.5px dashed color-mix(in srgb,currentColor 35%,transparent);border-radius:10px;margin:10px 0}
 table.board{width:100%;border-collapse:collapse;margin:10px 0}.board th,.board td{padding:7px 8px;text-align:left;border-bottom:1px solid color-mix(in srgb,currentColor 18%,transparent)}
 .board .num{text-align:right;font-variant-numeric:tabular-nums}.board tr.me{background:color-mix(in srgb,var(--acc) 22%,transparent);font-weight:700}.board tr.gap td{text-align:center;border:0}
 .rnote{padding:10px 12px;border-radius:10px;background:color-mix(in srgb,#e0b13a 22%,transparent);border-left:4px solid #e0b13a;margin:0 0 12px}
@@ -12084,7 +12084,7 @@ function rPlay(){
   if(r.phase==='intro'){el.innerHTML=`<div style="max-width:760px;margin:0 auto"><span class="stamp">Før du graver</span><h2 style="margin-top:16px">Poeng blir dybde</h2>
     <p>Alle spørsmålene har mange riktige svar. Jo færre andre spillere som valgte det samme svaret, desto flere poeng – og desto dypere graver Ylva.</p>${scaleHTML()}
     <p><b>Sjeldent betyr sjeldent blant spillerne – ikke mindre viktig i historien.</b> Ved skrivefeil spør vi «Mente du …?» før svaret låses. Du har 25 sekunder per spørsmål. Feil svar koster 3 sekunder – prøv igjen så mange ganger du vil.</p>
-    <button class="btn pri big" id="go">Ta fram spaden</button></div>`;
+    <div class="gobar"><button class="btn pri big" id="go">Ta fram spaden</button></div></div>`;
     $('#go').onclick=()=>{st.set('seenRules',1);r.phase='q';r.left=SECS;rPlay()};$('#go').focus();return}
   const id=r.kind+r.key+r.t0;
   if($('#pit')?.dataset.run!==id){el.innerHTML=`<div class="stage full"><div class="pit full" id="pit"></div><div class="playcol"><div id="qpane"${S.match?' class="in"':''}></div><div class="gauge" id="gauge"></div></div></div>`;buildPit($('#pit'),r.pts,r.finds);$('#pit').dataset.run=id;
