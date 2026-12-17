@@ -12923,7 +12923,7 @@ const gtEmpty=()=>gtProfile({players:[],qids:[],state:'lobby',idx:-1},{R:{}});
 function rLag(){const el=$('#lag');clearTimeout(GT.poll);
   const m=location.hash.match(/^#lag\/([A-Za-z0-9]{4,8})/),code=m?m[1].toUpperCase():null;
   if(!BACKEND){el.innerHTML=`${gtScene()}<div class="gthead"><span class="stamp">Graveteam</span><h1>Grav sammen</h1></div><section class="wpanel"><p>${/claude/.test(location.hostname)
-    ?'Graveteam trenger tilkobling til spillets server og virker bare på <a href="https://fritz1975.github.io/tidsdykk/#lag">nettsiden</a>. Her finnes ingen demo med oppdiktede spillere.'
+    ?'Graveteam trenger tilkobling til spillets server og virker bare på <a href="https://tidsdykk.no/#lag">tidsdykk.no</a>. Her finnes ingen demo med oppdiktede spillere.'
     :'Kobler til serveren …'}</p></section>`;gtEmpty();if(!/claude/.test(location.hostname))GT.poll=setTimeout(()=>S.view==='lag'&&rLag(),800);return}
   if(!code){GT.code=null;GT.s=null;return gtStart(el)}
   if(GT.code!==code){GT.code=code;GT.s=null;GT.key='';GT.shown={};GT.rv=null}
