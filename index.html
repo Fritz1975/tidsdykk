@@ -405,9 +405,9 @@ nav a.navacc{margin-left:6px;background:var(--acc);color:#fff;opacity:1;font-wei
 .ladder i{width:12px;height:12px;border-radius:50%;background:color-mix(in srgb,var(--ink) 25%,var(--bg))}
 .ladder .on{color:#2f7a52}.ladder .on i{background:#2f7a52}.ladder .cur i{width:18px;height:18px;margin-top:-3px;border:3px solid #2f7a52;background:var(--bg);box-shadow:inset 0 0 0 3px var(--bg),inset 0 0 0 9px #2f7a52}
 .fb.cnt .stamp,.fb.cnt .tierl,.fb.cnt .digline,.fb.cnt>p{opacity:0}
-.fb.cntd .stamp{animation:stampin .4s cubic-bezier(.3,1.6,.5,1)}.fb.cntd .tierl,.fb.cntd .digline,.fb.cntd>p{animation:fadein .45s ease-out both}.fb.cntd .pts{animation:ptspop .45s cubic-bezier(.3,1.6,.5,1)}
+.fb.cntd .stamp{animation:stampin .4s cubic-bezier(.3,1.6,.5,1)}.fb.cntd .tierl,.fb.cntd .digline,.fb.cntd>p{animation:fadein .45s ease-out both}.fb .pts{transform-origin:left center}.fb.cntd .pts{animation:ptspop .55s cubic-bezier(.3,1.6,.5,1)}
 .fb.cnt .ladder .on i{animation:dotpop .3s cubic-bezier(.3,1.6,.5,1)}.fb .pts{font-variant-numeric:tabular-nums;display:inline-block}
-@keyframes stampin{from{opacity:0;transform:scale(1.6) rotate(-10deg)}}@keyframes ptspop{40%{transform:scale(1.18)}}@keyframes dotpop{50%{transform:scale(1.7)}}@keyframes fadein{from{opacity:0}}
+@keyframes stampin{from{opacity:0;transform:scale(1.6) rotate(-10deg)}}@keyframes ptspop{40%{transform:scale(1.3)}}@keyframes dotpop{50%{transform:scale(1.7)}}@keyframes fadein{from{opacity:0}}
 #qpane{transition:opacity .35s,transform .35s}body.digmo #qpane{opacity:0;transform:translateY(-24px);pointer-events:none}
 html{touch-action:manipulation}.fbn{font-weight:600;margin:8px 0 2px}
 #b-dist{margin:8px 0 14px}.dh{margin:6px 0 10px;color:#f3d27a;font-size:clamp(24px,4vw,34px);line-height:1.05}
@@ -12167,7 +12167,7 @@ function submit(text,timeout,j,corrected,kept){
   r.pts+=TIER[t].p;const now=layerAt(r.pts);let find=null;
   if(t==='sjelden'||t==='gull'){const[n,shape,c]=FINDS[LAYERS.indexOf(now)][t==='gull'?1:0];find={n,shape,c,gold:t==='gull',x:r.finds.length%2?58:94,y:yOf(r.pts)-14};r.finds.push(find)}
   r.ans.push({text:text.trim(),id:j?.a.name??null,exact:j?.exact??false,corrected:!!corrected,kept:!!kept,tier:t,pts:TIER[t].p,timeout:!!timeout&&!j?.a,miss:r.miss||[],layer:now!==before?now.n:null,find:find?.n??null});
-  const mo=MOB.matches&&!RM;S.cnt={delay:mo?1650:150};
+  const mo=MOB.matches&&!RM;S.cnt={t0:Date.now()+(mo?1650:150),i:r.i,k:r.kind+r.key};
   if(mo){document.activeElement?.blur?.();document.body.classList.add('digmo');clearTimeout(S.dm);S.dm=setTimeout(()=>document.body.classList.remove('digmo'),1600)}
   r.draft='';r.miss=[];r.phase='fb';rPlay();
   const pit=$('#pit');dig(pit);
@@ -12203,19 +12203,20 @@ function fbBody(){
     `}${ms.length?`<p class="small"><button class="btn" id="appeal">Mener du ${ms.length>1?'et av svarene dine':'svaret ditt'} er riktig? Meld det inn</button></p>`:''}
     <button class="btn pri" id="next">${last?(r.kind==='daily'?'Se dagens utgravning':'Se resultatet'):'Neste spørsmål'}</button></div>`;
   $('#next').onclick=next;$('#next').focus({preventScroll:true});
-  {const c=S.cnt;S.cnt=null;if(c&&a)countUp(A.tier,A.pts,c.delay)}
+  {const c=S.cnt;if(c&&c.i===r.i&&c.k===r.kind+r.key&&a)countUp(A.tier,A.pts,c);else S.cnt=null}
   if(a&&BACKEND&&r.kind==='daily'&&r.key===today.d)BACKEND.rpc('answer_count',{p_day:today.d,p_idx:r.i,p_answer:a.name}).then(n=>{const el=$('#fb-n');if(el)el.textContent=n?`${fmt(n)} ${n===1?'annen':'andre'} har hatt dette svaret i dag.`:'Ingen andre har hatt dette svaret i dag ennå.'}).catch(()=>{const el=$('#fb-n');if(el)el.textContent=''});
   const ap=$('#appeal');if(ap)ap.onclick=()=>{const l=st.get('appeals',[]);for(const t of ms){l.push({q:qo.id,s:qo.q,t,d:todayKey});report({type:'godta',q:qo.id,x:t})}st.set('appeals',l);ap.outerHTML='<span class="muted">Takk! Svaret er lagret under Redaktør → Innmeldte svar, så det kan sjekkes og legges inn i fasiten.</span>'};
 }
 // Poengene teller opp fra 0, og stigen tennes trinn for trinn mens tallet passerer 50, 150, 300 og 500
-function countUp(tier,pts,delay){const fb=$('#qbody .fb');if(!fb||RM||!pts)return;
-  const L=fb.querySelector('.ladder'),P=fb.querySelector('.pts'),sp=[...L.querySelectorAll('span')],i=LADDER.indexOf(tier),D=450+pts*1.5;
+function countUp(tier,pts,c){const fb=$('#qbody .fb');if(!fb||RM||!pts){S.cnt=null;return}
+  const L=fb.querySelector('.ladder'),P=fb.querySelector('.pts'),sp=[...L.querySelectorAll('span')],i=LADDER.indexOf(tier),D=900+pts*2;
   fb.classList.add('cnt');sp.forEach(s=>s.classList.remove('on','cur'));L.style.setProperty('--f',0);P.textContent='+0';
-  let t0=null;const step=now=>{if(!fb.isConnected)return;if(t0===null)t0=now+delay;const k=Math.min(1,Math.max(0,(now-t0)/D)),v=Math.round(pts*(1-Math.pow(1-k,3)));
+  // vanlig tidtaker, ikke requestAnimationFrame: den kan stå stille i innebygde visninger på iPhone
+  const step=()=>{if(!fb.isConnected)return;const k=Math.min(1,Math.max(0,(Date.now()-c.t0)/D)),v=Math.round(pts*(1-Math.pow(1-k,3)));
     P.textContent='+'+v;let f=-1;for(let j=0;j<=i;j++)if(v>=TIER[LADDER[j]].p){if(!sp[j].classList.contains('on'))sp[j].classList.add('on');f=j}
     const a=f<0?0:TIER[LADDER[f]].p,b=TIER[LADDER[Math.min(f+1,i)]].p;L.style.setProperty('--f',(Math.max(f,0)+(f<i&&b>a?(v-a)/(b-a):0))/(LADDER.length-1));
-    if(k<1)requestAnimationFrame(step);else{sp[i].classList.add('cur');fb.classList.replace('cnt','cntd')}};
-  requestAnimationFrame(step)}
+    if(k<1)setTimeout(step,30);else{S.cnt=null;sp[i].classList.add('cur');fb.classList.replace('cnt','cntd')}};
+  step()}
 function next(){const r=S.run,def=runDef(r);if(r.i<def.qs.length-1){r.i++;r.phase='q';r.left=SECS;rPlay()}else finish()}
 function finish(){
   const r=S.run,key=r.kind+':'+r.key,res=st.get('res',{});r.done=1;r.total=r.pts;st.set('active',null);
