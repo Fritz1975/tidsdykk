@@ -425,6 +425,7 @@ nav a.navacc{margin-left:6px;background:var(--acc);color:#fff;opacity:1;font-wei
 @keyframes hlive{70%{box-shadow:0 0 0 9px #ff6b8a00}100%{box-shadow:0 0 0 0 #ff6b8a00}}
 @keyframes hpop{40%{transform:scale(1.35)}}
 @keyframes hlamp{from{opacity:0;transform:scale(.2)}to{opacity:1;transform:none}}
+@media(max-width:600px){.hact{font-size:13px!important;padding:6px 12px 6px 10px;gap:6px}.hact .hn{font-size:18px}.hact .live{width:8px;height:8px}}
 @media(prefers-reduced-motion:reduce){.hact .live,.hact .hn.pop{animation:none}.hact .lamps i{animation:none;opacity:1}}
 .hres{margin:10px 0 0}.hres .btn{min-height:44px}
 .mresume{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:12px 16px;margin:0 0 16px;border-radius:14px;background:#f4ead2;color:#17254a;box-shadow:0 6px 20px #0004}
@@ -463,8 +464,6 @@ nav a.navacc{margin-left:6px;background:var(--acc);color:#fff;opacity:1;font-wei
    <div class="xtext">
     <p class="ftag"><span>Dagens felt</span><b id="h-theme"></b></p>
     <h1 class="xh">Dagens utgravning</h1>
-    <p class="xlead" id="h-desc"></p>
-    <p class="xline">Fem spørsmål. Finn sjeldne svar. Se hvor dypt du graver.</p>
     <div class="xbtns"><button class="btn pri big xgo" id="start-daily">Start dagens utgravning</button><a class="btn xsec" href="#utforsk">Velg tema og nivå</a></div>
     <div class="xbadges" id="h-badges"></div>
     <p class="small xsub"><span id="h-date"></span> · <a href="#lag">Graveteam – spill sammen</a></p>
@@ -12061,7 +12060,6 @@ function rHome(){homeAct();{const a=activeRun(),el=$('#h-res');el.hidden=!a||a.k
   if(a&&a.kind!=='daily'){el.innerHTML=`<button class="btn" id="h-res-b">Fortsett temarunden · ${esc(runDef(a).label)} · spørsmål ${a.i+1} av ${runDef(a).qs.length}</button>`;$('#h-res-b').onclick=resume}}
   const def=runDef({kind:'daily',key:today.d}),res=st.get('res',{})['daily:'+today.d],best=st.get('best',0),k=streakInfo(),m=meters(st.get('career',0));
   $('#h-theme').textContent=today.theme;
-  $('#h-desc').textContent='Fem lag å grave i: '+[...new Set(def.qs.map(id=>Q[id].tag))].join(' · ')+'.';
   const tomorrow=DAILY.some(d=>d.d===dayAdd(todayKey,1));
   $('#h-date').textContent=`Utgravning nr. ${today.n} · ${dlabel(today.d)}`+(today.d!==todayKey?' (demorunde)':'')+(tomorrow?' · Nytt felt åpner ved midnatt':'');
   {const a=activeRun();$('#start-daily').textContent=res?'Se dagens utgravning':a?.kind==='daily'?`Fortsett dagens utgravning · ${a.i+1} av ${runDef(a).qs.length}`:'Start dagens utgravning'}
@@ -12783,8 +12781,7 @@ let actN=0,actT=0;
 function homeAct(){const el=$('#h-act');if(!el||!BACKEND)return;clearTimeout(actT);actT=setTimeout(homeAct,60000);
   BACKEND.activity(today.d).then(a=>{el.hidden=false;const n=a.done,from=actN;actN=n;
     if(!n){el.innerHTML='<span class="live"></span><span>Ingen har fullført dagens utgravning ennå – bli den første!</span>';return}
-    const lamps=Math.min(n,14);
-    el.innerHTML=`<span class="live" aria-hidden="true"></span><b class="hn">${fmt(RM?n:from)}</b><span>${n===1?'har':'har'} spilt dagens utgravning i dag</span><span class="lamps" aria-hidden="true">${[...Array(lamps)].map((_,i)=>`<i style="--d:${i*70}ms"></i>`).join('')}${n>lamps?'<em>+</em>':''}</span>`;
+    el.innerHTML=`<span class="live" aria-hidden="true"></span><b class="hn">${fmt(RM?n:from)}</b><span>${n===1?'har':'har'} spilt dagens utgravning i dag</span>`;
     el.setAttribute('aria-label',`${n} har spilt dagens utgravning i dag`);
     if(RM||from===n)return;const t0=performance.now(),D=1100,hn=el.querySelector('.hn');
     const step=t=>{const k=Math.min(1,(t-t0)/D),e=1-(1-k)**3;hn.textContent=fmt(Math.round(from+(n-from)*e));if(k<1)requestAnimationFrame(step);else{hn.classList.remove('pop');void hn.offsetWidth;hn.classList.add('pop')}};requestAnimationFrame(step)}).catch(()=>{el.hidden=true})}
