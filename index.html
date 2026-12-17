@@ -56,7 +56,7 @@ body:has(#v-resultat.on) footer{background:color-mix(in srgb,var(--bg) 88%,trans
 .stage.full .gauge{margin:0;padding:10px 16px;border-radius:14px;background:color-mix(in srgb,var(--card) 88%,transparent);border:1px solid var(--line)}
 .stage.full .prog{padding:8px 14px;border-radius:12px;background:color-mix(in srgb,var(--card) 80%,transparent)}
 #qpane.in{animation:qin .6s ease-out both}@keyframes qin{from{opacity:0;transform:translateY(-12px)}}
-@media(max-width:820px){.stage.full .playcol{gap:8px}.stage.full .gauge{position:fixed;left:12px;right:12px;bottom:12px;z-index:2}}
+@media(max-width:820px){.stage.full .playcol{gap:8px;padding-bottom:calc(104px + env(safe-area-inset-bottom))}.stage.full .gauge{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:2}}
 .mv{transition:transform .7s cubic-bezier(.3,.7,.2,1)}
 .ln{font:700 18px Caveat,cursive;fill:#fff6e2}.lp{font:600 9.5px Archivo,sans-serif;fill:#fff6e2;opacity:.85}
 .rl{font:700 8.5px Archivo,sans-serif;fill:#fff6e2;opacity:.8}
@@ -392,6 +392,9 @@ nav a.navacc{margin-left:6px;background:var(--acc);color:#fff;opacity:1;font-wei
 @keyframes hpop{40%{transform:scale(1.35)}}
 @keyframes hlamp{from{opacity:0;transform:scale(.2)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.hact .live,.hact .hn.pop{animation:none}.hact .lamps i{animation:none;opacity:1}}
+.hres{margin:10px 0 0}.hres .btn{min-height:44px}
+.mresume{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:12px 16px;margin:0 0 16px;border-radius:14px;background:#f4ead2;color:#17254a;box-shadow:0 6px 20px #0004}
+@media(max-width:700px){header .wrap{position:relative}nav{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}nav a.navacc{position:absolute;top:10px;right:16px;margin:0;padding:8px 14px}nav a.navacc[aria-current]::after{display:none}}
 </style>
 </head>
 <body>
@@ -432,6 +435,7 @@ nav a.navacc{margin-left:6px;background:var(--acc);color:#fff;opacity:1;font-wei
     <div class="xbadges" id="h-badges"></div>
     <p class="small xsub"><span id="h-date"></span> · <a href="#venner">Spill med venner</a></p>
     <p class="small xsub hact" id="h-act" hidden></p>
+    <p class="hres" id="h-res" hidden></p>
    </div>
   </div>
  </div>
@@ -460,7 +464,7 @@ nav a.navacc{margin-left:6px;background:var(--acc);color:#fff;opacity:1;font-wei
 </div></section>
 
 <section id="v-journal" class="view"><div class="wrap">
-  <h1 class="mh">Feltjournal</h1><p class="mlead">Streak, samlet dybde, funn og prestasjoner. Alt lagres bare i denne nettleseren.</p>
+  <h1 class="mh">Feltjournal</h1><p class="mlead">Streak, samlet dybde, funn og prestasjoner. <span id="jr-store">Alt lagres bare i denne nettleseren.</span></p>
   <div id="journal-body"></div>
 </div></section>
 <section id="v-redaktor" class="view"><div class="wrap">
@@ -501,7 +505,7 @@ nav a.navacc{margin-left:6px;background:var(--acc);color:#fff;opacity:1;font-wei
 </main>
 
 <footer><div class="wrap">
-  Tidsdykk · førsteversjon. Andeler, gullsvar og venner er <b>demodata</b>; resultatene dine lagres bare i denne nettleseren. Jordlagene viser omtrentlige perioder, ikke en nøyaktig tidsmåling. · <a href="#redaktor">Redaktørverktøy</a>
+  Tidsdykk · førsteversjon. Andeler, gullsvar og venner er <b>demodata</b>; <span id="ft-store">resultatene dine lagres bare i denne nettleseren</span>. Jordlagene viser omtrentlige perioder, ikke en nøyaktig tidsmåling. · <a href="#redaktor">Redaktørverktøy</a>
 </div></footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -1711,7 +1715,7 @@ function cam(pit){const svg=pit.querySelector('svg');if(!svg)return;
   // fullskjerm: Ylva står fast på skjermen og jorda glir forbi; skala etter skjermstørrelse
   if(pit.classList.contains('full')){const vw=innerWidth,vh=innerHeight,m=vw<=820,k=m?Math.min(1.8,vw/210):Math.max(1.6,Math.min(2.4,vh/380)),f=yOf(+pit.dataset.p||0);
     const ax=m?.5:pit.id==='rpit'?Math.min(.8,Math.max(.66,780/vw)):vw>1200?.66:.62;
-    svg.style.transform=`translate(${Math.min(ax*vw,vw-140*k-12)-160*k}px,${(m?.74:.5)*vh-f*k}px) scale(${k})`;return}
+    svg.style.transform=`translate(${Math.min(ax*vw,vw-140*k-12)-160*k}px,${(m?.83:.5)*vh-f*k}px) scale(${k})`;return}
   const f=yOf(+pit.dataset.p||0),k=svg.clientWidth/300,hc=pit.clientHeight,a=+(pit.dataset.a||.62);
   svg.style.transform=`translateY(${-Math.max(0,Math.min(f*k-a*hc,H*k-hc))}px)`}
 function setDig(pit,pts){pit.dataset.p=pts;const f=yOf(pts),L=LAYERS.indexOf(layerAt(pts));
@@ -1782,12 +1786,14 @@ function themeQs(t,l){const c=t.cat,same=NEAR[l].slice(1).flatMap(k=>t.lv[k]),ca
   return fill(t.lv[l],[...same,...cat],t.id+l)}
 const runDef=r=>{if(r.kind==='theme'){const[tid,l]=r.key.split(':'),t=THEME[tid];return{qs:r.qs||themeQs(t,l),label:`${t.n} · ${LV[l].n}`,lvl:l}}const d=DAILY.find(x=>x.d===r.key);return{qs:r.qs||fill(d.qs,[],d.d),label:`Utgravning nr. ${d.n} · ${dlabel(d.d)}`}};
 
-function show(v){S.view=v;{const W=['utforsk','arkiv','journal','venner'].includes(v);document.body.classList.toggle('world',W);document.body.dataset.v=v;if(W)ensureMap()}document.body.classList.toggle('soil',v==='spill'||v==='resultat');document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));
+function show(v){S.view=v;if((v==='spill'||v==='resultat')&&location.hash!=='#'+v){S.hashSkip='#'+v;location.hash=v}{const W=['utforsk','arkiv','journal','venner'].includes(v);document.body.classList.toggle('world',W);document.body.dataset.v=v;if(W)ensureMap()}document.body.classList.toggle('soil',v==='spill'||v==='resultat');document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));
   document.querySelectorAll('nav a').forEach(a=>a.toggleAttribute('aria-current',a.hash==='#'+v));
-  if(v!=='spill')stopTimer();
+  if(v!=='spill'){if(timer)saveRun();stopTimer()}
   if(S.enter){S.enter=0;const el=$('#v-'+v);el.classList.remove('enter');void el.offsetWidth;el.classList.add('enter')}
   ({hjem:rHome,arkiv:rArkiv,utforsk:rUtforsk,journal:rJournal,redaktor:rRedaktor,venner:rVenner,regler:rRegler,spill:rPlay,resultat:rResult})[v]?.();scrollTo(0,0)}
-function route(){const h=location.hash.slice(1);if(h==='konto'){show('venner');setTimeout(()=>{$('#profile')?.scrollIntoView({behavior:RM?'auto':'smooth'});$('#ac-mail')?.focus({preventScroll:true})},60);return}show(h==='tema'?'utforsk':['hjem','arkiv','utforsk','journal','redaktor','venner','regler'].includes(h)?h:'hjem')}
+function route(){const h=location.hash.slice(1);
+  if(h==='spill'){if(!resume())show('hjem');return}
+  if(h==='resultat'){if(S.run?.done)return show('resultat');const res=st.get('res',{})['daily:'+today.d];if(res?.run){S.run=res.run;return show('resultat')}return show('hjem')}if(h==='konto'){show('venner');setTimeout(()=>{$('#profile')?.scrollIntoView({behavior:RM?'auto':'smooth'});$('#ac-mail')?.focus({preventScroll:true})},60);return}show(h==='tema'?'utforsk':['hjem','arkiv','utforsk','journal','redaktor','venner','regler'].includes(h)?h:'hjem')}
 
 /* ---------- FORSIDE ---------- */
 /* ---------- FORSIDE: illustrert utgravningsfelt ----------
@@ -1865,13 +1871,14 @@ function xdust(){const fx=$('#xscene .xfx');if(!fx||RM)return;for(let i=0;i<7;i+
 const STEPS=[['Svar på et åpent spørsmål','Alle spørsmål har mange riktige svar. Et svar som ikke står i fasiten, koster bare 3 sekunder.','<circle cx="24" cy="22" r="17" fill="var(--card)" stroke="var(--ink)" stroke-width="2"/><path d="M14 36l-4 8 10-5" fill="var(--card)" stroke="var(--ink)" stroke-width="2"/><text x="24" y="29" text-anchor="middle" font-weight="800" font-size="20" fill="var(--acc)">?</text>'],
  ['Uvanlige svar gir mer','Poengene avhenger av hvor få andre spillere som ga samme svar.','<rect x="4" y="30" width="9" height="12" fill="var(--t-vanlig)"/><rect x="15" y="22" width="9" height="20" fill="var(--t-mindre)"/><rect x="26" y="13" width="9" height="29" fill="var(--t-sjelden)"/><rect x="37" y="4" width="9" height="38" fill="var(--t-gull)"/>'],
  ['Grav deg dypere','Poengene blir dybde. Sjeldne svar gir funn i feltkassa.','<rect x="2" y="6" width="44" height="9" fill="#5b3d25"/><rect x="2" y="15" width="44" height="11" fill="#86664a"/><rect x="2" y="26" width="44" height="18" fill="#a9824f"/><path d="M24 4v28m-7-7 7 8 7-8" stroke="var(--acc)" stroke-width="3" fill="none" stroke-linecap="round"/>']];
-function rHome(){homeAct();
+function rHome(){homeAct();{const a=activeRun(),el=$('#h-res');el.hidden=!a||a.kind==='daily';
+  if(a&&a.kind!=='daily'){el.innerHTML=`<button class="btn" id="h-res-b">Fortsett temarunden · ${esc(runDef(a).label)} · spørsmål ${a.i+1} av ${runDef(a).qs.length}</button>`;$('#h-res-b').onclick=resume}}
   const def=runDef({kind:'daily',key:today.d}),res=st.get('res',{})['daily:'+today.d],best=st.get('best',0),k=streakInfo(),m=meters(st.get('career',0));
   $('#h-theme').textContent=today.theme;
   $('#h-desc').textContent='Fem lag å grave i: '+[...new Set(def.qs.map(id=>Q[id].tag))].join(' · ')+'.';
   const tomorrow=DAILY.some(d=>d.d===dayAdd(todayKey,1));
   $('#h-date').textContent=`Utgravning nr. ${today.n} · ${dlabel(today.d)}`+(today.d!==todayKey?' (demorunde)':'')+(tomorrow?' · Nytt felt åpner ved midnatt':'');
-  $('#start-daily').textContent=res?'Se dagens utgravning':'Start dagens utgravning';
+  {const a=activeRun();$('#start-daily').textContent=res?'Se dagens utgravning':a?.kind==='daily'?`Fortsett dagens utgravning · ${a.i+1} av ${runDef(a).qs.length}`:'Start dagens utgravning'}
   $('#h-badges').innerHTML=[k.n?`<span class="xb">🔥 ${k.n} ${k.n===1?'dags':'dagers'} streak</span>`:'<span class="xb">🚩 Start en streak i dag</span>',
     res?`<span class="xb">⛏ I dag: ${depthTxt(res.total)}</span>`:'',best?`<span class="xb">Dypeste graving: ${depthTxt(best)}</span>`:''].join('');
   $('#xscene').innerHTML=heroSVG(MOB.matches,def,res);
@@ -1889,7 +1896,7 @@ function rHome(){homeAct();
 MOB.addEventListener('change',()=>{if(S.view==='hjem')rHome();if(document.body.classList.contains('world')){ensureMap();if(S.view==='utforsk')rUtforsk()}});
 {const b=$('#start-daily'),h=$('#xhero'),on=()=>h.classList.add('lift'),off=()=>h.classList.remove('lift');
  b.addEventListener('pointerenter',on);b.addEventListener('pointerleave',off);b.addEventListener('focus',on);b.addEventListener('blur',off);}
-$('#start-daily').onclick=()=>{const go=()=>{const res=st.get('res',{})['daily:'+today.d];if(res?.run){S.run=res.run;show('resultat')}else start('daily',today.d)};
+$('#start-daily').onclick=()=>{const go=()=>{if(resume())return;const res=st.get('res',{})['daily:'+today.d];if(res?.run){S.run=res.run;show('resultat')}else start('daily',today.d)};
   if(RM||S.view!=='hjem')return go();
   // kameraet glir inn mot Ylva, landskapet tones over i neste skjerm
   const h=$('#xhero'),sc=$('#xscene'),y=h.querySelector('.xylva'),r=y.getBoundingClientRect(),R=h.getBoundingClientRect();
@@ -1901,7 +1908,13 @@ $('#start-daily').onclick=()=>{const go=()=>{const res=st.get('res',{})['daily:'
   setTimeout(()=>{go();h.classList.remove('digging','zooming','zoomin');sc.style.transformOrigin=''},820)};
 
 /* ---------- SPILL ---------- */
-function start(kind,key){S.run={kind,key,t0:Date.now(),i:0,ans:[],pts:0,finds:[],phase:st.get('seenRules')?'q':'intro',left:SECS};S.run.qs=runDef(S.run).qs;if(kind==='daily')BACKEND?.started(key).catch(()=>{});show('spill')}
+// En påbegynt runde lagres i nettleseren, så oppdatering, tilbakeknapp eller lukket fane ikke nullstiller svar, tid eller poeng
+function saveRun(){const r=S.run;if(r&&r.phase==='q'&&timer&&r.end)r.left=Math.max(0,(r.end-Date.now())/1000);st.set('active',r&&!r.done?{...r,sg:null}:null)}
+function activeRun(){const a=S.run&&!S.run.done?S.run:st.get('active',null);if(!a||a.done)return null;
+  try{if(!runDef(a).qs.every(id=>Q[id]))return null}catch{return null}
+  if(a.kind==='daily'&&(a.key!==today.d||st.get('res',{})['daily:'+a.key]))return null;return a}
+function resume(){const a=activeRun();if(!a)return false;const back=S.view!=='spill';S.run=a;show('spill');if(back&&a.phase==='q')toast(`Velkommen tilbake – klokka sto stille på ${Math.ceil(a.left)} s mens du var borte`);return true}
+function start(kind,key){if(kind==='daily'){const a=activeRun();if(a&&a.kind==='daily'&&a.key===key&&resume())return}S.run={kind,key,t0:Date.now(),i:0,ans:[],pts:0,finds:[],phase:st.get('seenRules')?'q':'intro',left:SECS};S.run.qs=runDef(S.run).qs;saveRun();if(kind==='daily')BACKEND?.started(key).catch(()=>{});show('spill')}
 function stopTimer(){clearInterval(timer);timer=null}
 const scaleHTML=()=>`<div class="scale">${['vanlig','mindre','sjelden','gull'].map(k=>`<div>${sq(k)}<span><b>${TIER[k].n}</b><br><span class="small muted">${{vanlig:'15 % eller flere svarte det samme',mindre:'5–14 % svarte det samme',sjelden:'Under 5 % svarte det samme',gull:'Det sjeldneste godkjente svaret på spørsmålet'}[k]} · ${DIGTXT[k].toLowerCase()}</span></span><b>${TIER[k].p} p</b></div>`).join('')}</div>`;
 function gauge(){const r=S.run,l=layerAt(r.pts);$('#gauge').innerHTML=`<span><span class="small muted">Dybde</span><br><b>${depthTxt(r.pts)}</b></span><span style="text-align:center"><span class="small muted">Lag</span><br><b>${l.n}</b> <span class="small muted">${l.p}</span></span><span style="text-align:right"><span class="small muted">Funn</span><br><b>${r.finds.length}</b></span>`}
@@ -1923,14 +1936,14 @@ function rPlay(){
    <h2 class="qtext">${esc(qo.q)}</h2><p class="small muted" style="margin:0">Svar med: ${esc(qo.type)}</p></div>
    <div class="ring" id="ring" role="timer" aria-label="Sekunder igjen"><span id="secs">${Math.ceil(r.left)}</span></div></div><div id="qbody"></div></div>
    <p class="small muted" style="margin-top:10px">${esc(def.label)}</p>`;
-  r.phase==='q'?askBody():fbBody();
+  r.phase==='q'?askBody():fbBody();saveRun();
 }
 const curQ=()=>Q[runDef(S.run).qs[S.run.i]];
 function askBody(){
   const r=S.run;$('#qbody').innerHTML=`<form class="ans" id="ans" autocomplete="off"><label for="answer" style="position:absolute;left:-9999px">Ditt svar</label>
-    <input id="answer" placeholder="Skriv svaret ditt …" maxlength="80" enterkeyhint="send" autocapitalize="off" spellcheck="false"><button class="btn pri" id="dig-btn" style="min-height:56px">Grav!</button></form><div id="sg"></div><div id="miss" aria-live="polite"></div>`;
+    <input id="answer" type="text" inputmode="text" placeholder="Skriv svaret ditt …" maxlength="80" enterkeyhint="send" autocapitalize="off" autocorrect="off" spellcheck="false"><button class="btn pri" id="dig-btn" style="min-height:56px">Grav!</button></form><div id="sg"></div><div id="miss" aria-live="polite"></div>`;
   drawMiss();
-  const inp=$('#answer');inp.value=r.sg?(r.sg.stage==='used'?r.sg.name:r.sg.orig):r.draft||'';inp.oninput=()=>r.draft=inp.value;
+  const inp=$('#answer');inp.value=r.sg?(r.sg.stage==='used'?r.sg.name:r.sg.orig):r.draft||'';inp.oninput=()=>{r.draft=inp.value;saveRun()};
   $('#ans').onsubmit=e=>{e.preventDefault();if(r.sg)return;const text=inp.value;if(!text.trim()){inp.focus();return}
     const j=judge(curQ(),text);if(j?.fuzzy){r.sg={orig:text,name:j.a.name,stage:'ask'};drawSg()}else submit(text,false,j)};
   drawSg();
@@ -1981,7 +1994,7 @@ function miss(text){const r=S.run,qo=curQ(),t=text.trim(),k=norm(t);r.miss=r.mis
   const again=r.miss.some(m=>norm(m)===k);if(!again){r.miss.push(t);r.end-=PEN*1000}
   r.lastMiss={t,again,why:rejOf(qo,t)?.why};r.draft='';
   const inp=$('#answer');if(inp){inp.value='';drawSg()}
-  drawMiss();if(!again){clonk($('#pit'));flyPen()}}
+  drawMiss();saveRun();if(!again){clonk($('#pit'));flyPen()}}
 function drawMiss(){const r=S.run,el=$('#miss');if(!el)return;const m=r.lastMiss,list=r.miss||[];
   el.innerHTML=m?`<p class="misst"><b>«${esc(m.t)}»</b> ${m.again?'har du allerede prøvd – ingen tidstrekk.':`står ikke i fasiten. <b>−${PEN} s</b>`}${m.why?` <span class="muted">Avvist: ${esc(m.why)}.</span>`:''} Prøv igjen!</p>`+
     (list.length>1?`<p class="small muted" style="margin:4px 0 0">Prøvd: ${list.map(esc).join(', ')}</p>`:''):''}
@@ -2009,7 +2022,7 @@ function fbBody(){
 }
 function next(){const r=S.run,def=runDef(r);if(r.i<def.qs.length-1){r.i++;r.phase='q';r.left=SECS;rPlay()}else finish()}
 function finish(){
-  const r=S.run,key=r.kind+':'+r.key,res=st.get('res',{});r.done=1;r.total=r.pts;
+  const r=S.run,key=r.kind+':'+r.key,res=st.get('res',{});r.done=1;r.total=r.pts;st.set('active',null);
   if(!res[key]){res[key]={total:r.pts,run:r};st.set('res',res);if(r.kind==='daily'&&r.pts>st.get('best',0)){st.set('best',r.pts);r.record=1}}
   r.got=journal(r);
   if(r.kind==='daily'&&res[key].run===r){if(r.total>=MAXSCORE)flagReview(r);sendDaily(r)}else BACKEND?.push().catch(()=>{});
@@ -2076,7 +2089,7 @@ function rResult(){
     <textarea id="share-text" hidden readonly rows="4" style="width:100%;margin-top:10px">${esc(shareText(r))}</textarea></div>
    ${(()=>{const s=streakInfo(),m=meters(st.get('career',0));return `<div class="card rewards">${(r.got||[]).map(g=>`<p class="rw"><b>${esc(g.t)}</b><br><span class="small muted">${esc(g.s)}</span></p>`).join('')}
      <p class="small" style="margin:0">Streak: <b>${s.n} ${s.n===1?'dag':'dager'}</b>${s.next?` · neste milepæl ${s.next}`:''} · Karrieredybde: <b>${m.toFixed(1).replace('.',',')} m</b> (${titleOf(m)}) · <a href="#journal">Feltjournal</a></p></div>`})()}
-   <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px"><button class="btn" id="again">Grav på nytt</button><a class="btn" href="#utforsk">Velg ny utgravning</a><a class="btn" href="#venner">Sammenlign</a></div>
+   <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px"><button class="btn" id="again">${r.kind==='daily'?'Spill på nytt (teller ikke)':'Spill temaet på nytt'}</button><a class="btn" href="#utforsk">Velg ny utgravning</a><a class="btn" href="#venner">Sammenlign</a></div>
    </div></div>
    ${r.kind==='daily'&&r.key===today.d?'<div id="board" style="margin-top:28px"></div>':''}
    <h2 style="margin-top:34px">Feltnotater</h2>
@@ -2329,7 +2342,7 @@ function rUtforsk(focus){
   let h=`<div class="station"><svg class="stent" viewBox="0 0 90 70" aria-hidden="true"><path d="M5 64L45 14 85 64Z" fill="#d9c08a" stroke="#17254a" stroke-width="2"/><path d="M36 64L45 36 54 64Z" fill="#6e4a2c"/><path d="M45 14V2" stroke="#17254a" stroke-width="2"/><path d="M45 2l14 4-14 4z" fill="#e0307a"/></svg>
     <div class="stx"><span class="stlab">Dagens blandede utgravning · nr. ${today.n}</span><h2>${esc(today.theme)}</h2>
     <p>${ROUND} spørsmål fra ulike perioder og steder · 25 sekunder per spørsmål · ca. 2 min</p>
-    <button class="btn pri big" id="u-daily">${played?'Se dagens utgravning':'Start dagens utgravning'}</button>${played?`<span class="small stdone">✓ Gravd i dag: ${depthTxt(played.total)}</span>`:''}</div></div>
+    <button class="btn pri big" id="u-daily">${played?'Se dagens utgravning':activeRun()?.kind==='daily'?'Fortsett dagens utgravning':'Start dagens utgravning'}</button>${played?`<span class="small stdone">✓ Gravd i dag: ${depthTxt(played.total)}</span>`:''}</div></div>
   <ol class="msteps" aria-label="Valgene dine">${step(1,'Periode',c?.n,!c)}${step(2,'Tema',t?.n,c&&!t)}${step(3,'Nivå',SEL.l&&t?LV[SEL.l].n:'',t&&!SEL.l)}${step(4,'Start','',t&&SEL.l)}</ol>
   <section class="msec" aria-labelledby="u-c"><h3 class="mstep" id="u-c"><span class="hand">1</span> Velg periode</h3><div class="mcats">${CATS.map(x=>{const n=x.themes.filter(ready).length,r=runs(x);
     return `<button class="mcat${x.id===SEL.c?' sel':''}${x.id===SEL.c&&UA==='c'?' fresh':''}${n?'':' wait'}" data-c="${x.id}" aria-pressed="${x.id===SEL.c}">${mico(x)}<span class="mct"><b>${esc(x.n)}</b><span class="small">${x.themes.map(t=>esc(t.n)).join(' · ')}</span>
@@ -2344,7 +2357,8 @@ function rUtforsk(focus){
       <span><b>${LV[k].n}</b><span>${LVD[k]}</span><span class="small muted">${n?`${n} spørsmål på nivået${n<ROUND?`, fylles opp til ${ROUND} fra nærliggende nivå eller tema`:''}`:'Under faktasjekk – for få spørsmål med stor nok svarbank'}${p?` · første forsøk: ${depthTxt(p.total)}`:''}</span></span></button>`}).join('')}</div>
     <p class="small muted mnote">Nivået sier hvor krevende det er å finne et gyldig svar. Poengene avhenger bare av hvor sjeldent svaret ditt er.</p>
     ${SEL.l?`<div class="mgo${UA==='l'?' fresh':''}" id="u-g"><div><span class="small">Klar til å grave</span><b>${esc(c.n)} › ${esc(t.n)} › ${LV[SEL.l].n}</b><span class="small muted">${ROUND} spørsmål · 25 sekunder per spørsmål · feil gjetning koster 3 sekunder</span></div><button class="btn pri big" id="u-go">Start utgravningen</button></div>`:''}</section>`;
-  const el=$('#utforsk-body');el.innerHTML=h;syncMap();
+  {const a=activeRun();if(a&&a.kind!=='daily')h=`<div class="mresume"><span>Du har en runde i gang: <b>${esc(runDef(a).label)}</b> · spørsmål ${a.i+1} av ${runDef(a).qs.length}</span><button class="btn pri" id="u-res">Fortsett runden</button></div>`+h}
+  const el=$('#utforsk-body');el.innerHTML=h;syncMap();$('#u-res')&&($('#u-res').onclick=resume);
   const lift=fn=>{if(RM)return fn();document.body.classList.add('lift');setTimeout(()=>{document.body.classList.remove('lift');fn()},260)};
   $('#u-daily').onclick=()=>lift(()=>$('#start-daily').click());
   const go=(a,id,sel)=>{UA=a;rUtforsk(sel);UA='';const e=$(id);if(e){const r=e.getBoundingClientRect();if(r.top>innerHeight*.75||r.top<60)e.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})}};
@@ -2512,7 +2526,7 @@ async function initBackend(){
     push:async()=>{const p=profile();await sb.from('profiles').upsert({id:sbUid,name:p.name,hidden:!!p.hidden,progress:progressSnap(),updated_at:new Date().toISOString()})}};
   sb.auth.onAuthStateChange((ev,s)=>{session=s;const id=s?.user?.id||null;if(id&&id!==sbUid){sbUid=id;setTimeout(()=>syncProgress().catch(console.warn),0)}
     if(!s&&ev==='SIGNED_OUT')sb.auth.signInAnonymously();navAcc();if(S.view==='venner')rVenner()});
-  sbUid=session.user.id;navAcc();homeAct();await syncProgress();
+  sbUid=session.user.id;navAcc();homeAct();$('#ft-store').textContent='dagens resultater og leaderboard ligger på serveren';$('#jr-store').textContent='Lagres i nettleseren og på kontoen din når du er logget inn.';await syncProgress();
   // Et resultat spilt før tilkoblingen var klar (eller offline) sendes nå
   const res=st.get('res',{})['daily:'+today.d];if(res&&!st.get('sent:'+today.d))sendDaily(res.run||{total:res.total,ans:[],t0:Date.now()});
   if(S.view==='venner')rVenner();
@@ -2559,11 +2573,12 @@ function bindAccount(ok){if(!BACKEND)return;const sb=BACKEND.sb,to=location.orig
   $('#cf-loc')&&($('#cf-loc').onclick=async()=>{S.conflict=null;st.set('sbuid',sbUid);await BACKEND.push();rVenner()})}
 initBackend().catch(e=>{BACKEND=null;console.warn('Supabase utilgjengelig',e)});
 
-addEventListener('hashchange',()=>{if(location.hash)route()});
+addEventListener('pagehide',saveRun);document.addEventListener('visibilitychange',()=>{if(document.hidden)saveRun()});
+addEventListener('hashchange',()=>{if(location.hash===S.hashSkip){S.hashSkip=null;return}if(location.hash)route()});
 addEventListener('scroll',()=>$('header').classList.toggle('up',scrollY>8),{passive:true});
 document.querySelectorAll('nav a,.logo').forEach(a=>a.addEventListener('click',()=>{if(location.hash===a.hash)route()}));
 applySpade();
-const boot=d=>{try{if(d?.run&&!runDef(d.run).qs.every(id=>Q[id]))d=null}catch{d=null}if(d?.run&&d.view==='spill'&&!d.run.done){S=d;show('spill')}else if(d?.run?.done&&d.view==='resultat'){S=d;show('resultat')}else route()};
+const boot=d=>{if(!d?.run&&location.hash==='#spill'&&activeRun())d={view:'spill',run:activeRun()};try{if(d?.run&&!runDef(d.run).qs.every(id=>Q[id]))d=null}catch{d=null}if(d?.run&&d.view==='spill'&&!d.run.done){S=d;show('spill')}else if(d?.run?.done&&d.view==='resultat'){S=d;show('resultat')}else route()};
 window.claude?.hot?.snapshot?.(()=>S);
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
 }
