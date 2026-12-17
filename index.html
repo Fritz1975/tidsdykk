@@ -279,6 +279,17 @@ body:has(#v-utforsk.on) footer{background:color-mix(in srgb,var(--bg) 90%,transp
 .mlvl.sel{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}.mlvl[disabled]{opacity:.55;cursor:not-allowed}
 .mlvl.sel .lst{animation:sink .5s ease-out}@keyframes sink{from{transform:translateY(-12px)}}
 .mnote{margin:10px 0 0}
+.ubar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:30px}.ucount{margin:0;padding:6px 12px;border-radius:99px;background:color-mix(in srgb,var(--bg) 70%,transparent)}
+.utabs{display:flex;gap:4px;padding:4px;border-radius:99px;background:#f6ecd4;box-shadow:0 6px 16px #0003}
+.utabs button{border:0;background:none;font:700 15px Archivo,sans-serif;padding:8px 18px;border-radius:99px;cursor:pointer;color:#17254a;transition:background .2s,color .2s}
+.utabs button[aria-selected=true]{background:#17254a;color:#f6ecd4}
+.ufilt{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-top:12px;padding:8px 12px;border-radius:14px;width:fit-content;max-width:100%;background:color-mix(in srgb,var(--bg) 70%,transparent);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.ufilt>.small{font-weight:700;margin-left:4px}.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{flex:none;border:1.5px solid color-mix(in srgb,var(--line) 80%,transparent);background:var(--card);color:var(--ink);border-radius:99px;padding:4px 12px;font:600 13px Archivo,sans-serif;cursor:pointer;white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.tstat{display:inline-block;font:700 11px Archivo,sans-serif;letter-spacing:.03em;padding:2px 8px;border-radius:99px;background:#e9d9b4;color:#3a2a18}
+.tstat.ny{background:#e0307a;color:#fff}.tstat.done{background:#4f7a3a;color:#fff}.tstat.dev,.tstat.sjekk{background:transparent;border:1px dashed currentColor;color:inherit}
+.mtd{font-weight:400;font-size:14px}
 .mgo{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:18px;padding:16px 18px;border-radius:14px;background:#f6ecd4;color:#17254a}
 .mgo>div{display:grid;gap:2px}.mgo b{font-size:18px}.mgo .muted{color:#5b5045}.mgo.fresh{animation:panelin .35s ease-out}
 .mflag{opacity:0;transform-box:fill-box;transform-origin:50% 100%;transition:opacity .2s}.mflag.on{opacity:1;animation:plant .5s cubic-bezier(.3,1.6,.5,1)}
@@ -288,17 +299,18 @@ body.lift #mapbg .xylva .tool{animation:none;transform:rotate(-38deg);transition
 @media(max-width:700px){.mh{font-size:32px}.mlead{font-size:15px;margin-bottom:18px}
  .station{flex-direction:column;align-items:stretch;padding:18px;transform:none}.stent{display:none}.station .btn.big{width:100%}
  .mcats{grid-template-columns:1fr 1fr;gap:8px}.mcat{flex-direction:column;gap:6px;padding:10px}.mcat>svg:first-child{width:38px;height:38px}.mcat .mct>.small:not(.mst){display:none}.mct b{font-size:14px}
+ .ubar{margin-top:22px}.ufilt{display:grid;grid-template-columns:auto minmax(0,1fr);width:100%;border-radius:12px}.chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:2px 0}.chip{flex:none}.mtd{display:none}
  .mlvls{grid-template-columns:1fr}.msteps{border-radius:14px;gap:4px 12px;font-size:14px}.mpanel{padding:14px}.mgo .btn.big{width:100%}}
 
 /* ---------- arkiv, journal, venner i samme landskap ---------- */
 #mapbg{display:none}body.world #mapbg{display:block}
 #mapbg svg{transition:transform 1.1s cubic-bezier(.45,0,.2,1),transform-origin 1.1s;transform-origin:50% 100%}
-body[data-v=arkiv] #mapbg svg{transform:scale(1.2);transform-origin:30% 100%}
+
 body[data-v=journal] #mapbg svg{transform:scale(1.55);transform-origin:12% 100%}
 body[data-v=venner] #mapbg svg{transform:scale(1.7);transform-origin:84% 60%}
 @media(max-width:700px){body[data-v=venner] #mapbg svg{transform-origin:76% 72%}}
 body:not([data-v=utforsk]) #mapbg :is(.mflag,.mstick){opacity:0}
-:is(#v-arkiv,#v-journal,#v-venner){color-scheme:var(--xcs,normal);color:var(--ink);padding-bottom:180px}
+:is(#v-journal,#v-venner){color-scheme:var(--xcs,normal);color:var(--ink);padding-bottom:180px}
 body.world footer{background:color-mix(in srgb,var(--bg) 90%,transparent)}
 .wnote{margin:18px 0 0;padding:8px 14px;border-radius:12px;width:fit-content;background:color-mix(in srgb,var(--bg) 72%,transparent)}
 .wpanel{margin-top:24px;padding:20px;border-radius:18px;background:color-mix(in srgb,var(--bg) 80%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
@@ -417,7 +429,7 @@ nav a.navacc{margin-left:6px;background:var(--acc);color:#fff;opacity:1;font-wei
     <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M2 10h26M2 17h26M2 24h26" stroke="currentColor" stroke-width="1.5" opacity=".45"/><path d="M15 2v17" stroke="#ff5c9a" stroke-width="3" stroke-linecap="round"/><path d="M10 18h10l-2 9h-6z" fill="#ff5c9a"/></svg>
     Tidsdykk</a>
   <nav aria-label="Hovedmeny">
-    <a href="#arkiv">Arkiv</a><a href="#utforsk">Velg tema</a><a href="#journal">Feltjournal</a><a href="#venner">Venner</a><a href="#konto" class="navacc" id="nav-acc" hidden>Logg inn</a><a href="#regler" class="navq" aria-label="Slik spiller du" title="Slik spiller du">?</a>
+    <a href="#utforsk">Velg tema</a><a href="#journal">Feltjournal</a><a href="#venner">Venner</a><a href="#konto" class="navacc" id="nav-acc" hidden>Logg inn</a><a href="#regler" class="navq" aria-label="Slik spiller du" title="Slik spiller du">?</a>
   </nav>
 </div></header>
 
@@ -451,11 +463,6 @@ nav a.navacc{margin-left:6px;background:var(--acc);color:#fff;opacity:1;font-wei
 <section id="v-spill" class="view"><div class="wrap"><div id="play"></div></div></section>
 <section id="v-resultat" class="view"><div class="wrap" id="result"></div></section>
 
-<section id="v-arkiv" class="view"><div class="wrap">
-  <h1 class="mh">Utgravningsarkivet</h1>
-  <p class="mlead">Tidligere dagers utgravninger. Grav dem på nytt så ofte du vil – bare første forsøk teller som rekord.</p>
-  <div id="arkiv-list"></div>
-</div></section>
 
 <section id="v-utforsk" class="view"><div class="wrap">
   <h1 class="mh">Velg en utgravning</h1>
@@ -8041,34 +8048,125 @@ const LV={lett:{n:'Lett',b:1,d:'Kjente personer, steder og hendelser i tydelig a
  middels:{n:'Middels',b:2,d:'Mer spesifikke spørsmål. Du må kjenne temaet litt for å finne et gyldig svar.'},
  vanskelig:{n:'Vanskelig',b:3,d:'Mindre kjente sider ved temaet. Det finnes fortsatt mange riktige svar – men du må lete.'}};
 const CATS=[
- {id:'antikken',n:'Antikken',ico:'coin',c:'#d8a93a',themes:[
+ {id:'antikken',k:'periode',n:'Antikken',ico:'coin',c:'#d8a93a',themes:[
   {id:'roma',n:'Romerriket',d:'Keisere, guder, embeter og veier.',lv:{lett:['r-keiser','r-bygg','r-gud'],middels:['r-provins','r-person','r-fiende'],vanskelig:['r-sen','r-embete','r-vei']}},
-  {id:'egypt',n:'Oldtidens Egypt',d:"Faraoer, guder, pyramider og Nilen.",lv:{'lett': ['eg-farao', 'eg-gud', 'eg-sted'], 'middels': ['eg-ord', 'eg-alex', 'eg-mat'], 'vanskelig': ['eg-dronning', 'eg-gjenstand', 'eg-forsker']}},{id:'hellas',n:'Antikkens Hellas',d:"Guder, filosofer, bystater og helter.",lv:{'lett': ['he-gud', 'he-person', 'he-sted'], 'middels': ['he-myte', 'he-ord', 'he-krig'], 'vanskelig': ['he-bygg', 'he-filosof', 'he-dikter']}}]},
- {id:'middelalder',n:'Middelalderen',ico:'shard',c:'#b0623a',themes:[
+  {id:'egypt',ny:1,n:'Oldtidens Egypt',d:"Faraoer, guder, pyramider og Nilen.",lv:{'lett': ['eg-farao', 'eg-gud', 'eg-sted'], 'middels': ['eg-ord', 'eg-alex', 'eg-mat'], 'vanskelig': ['eg-dronning', 'eg-gjenstand', 'eg-forsker']}},{id:'hellas',ny:1,n:'Antikkens Hellas',d:"Guder, filosofer, bystater og helter.",lv:{'lett': ['he-gud', 'he-person', 'he-sted'], 'middels': ['he-myte', 'he-ord', 'he-krig'], 'vanskelig': ['he-bygg', 'he-filosof', 'he-dikter']}}]},
+ {id:'middelalder',k:'periode',n:'Middelalderen',ico:'shard',c:'#b0623a',themes:[
   {id:'norgesveldet',n:'Norgesveldet',d:'Konger, kirker, lover og borgerkrig i Norge.',lv:{lett:['m-konge','m-sted','m-hend'],middels:['m-borg','m-kirke','m-begrep'],vanskelig:['m-skrift','m-velde','m-aar']}},
-  {id:'korstog',n:'Korstogene',d:"Korsfarere, ridderordener og slag om Det hellige land.",lv:{'lett': ['ks-person', 'ks-sted', 'ks-ord'], 'middels': ['ks-orden', 'ks-slag', 'ks-sigurd'], 'vanskelig': ['ks-korstog', 'ks-muslim', 'ks-stat']}},{id:'byliv',n:'Byliv og handel',d:"Håndverkere, kjøpmenn, Hansaen og varer på vei.",lv:{'lett': ['by-yrke', 'by-vare', 'by-sted'], 'middels': ['by-ord', 'by-mynt', 'by-syn'], 'vanskelig': ['by-hansa', 'by-bygg', 'by-uni']}}]},
- {id:'krig',n:'Krig og konflikt',ico:'sword',c:'#9aa3ad',themes:[
+  {id:'korstog',ny:1,n:'Korstogene',d:"Korsfarere, ridderordener og slag om Det hellige land.",lv:{'lett': ['ks-person', 'ks-sted', 'ks-ord'], 'middels': ['ks-orden', 'ks-slag', 'ks-sigurd'], 'vanskelig': ['ks-korstog', 'ks-muslim', 'ks-stat']}},{id:'byliv',ny:1,n:'Byliv og handel',d:"Håndverkere, kjøpmenn, Hansaen og varer på vei.",lv:{'lett': ['by-yrke', 'by-vare', 'by-sted'], 'middels': ['by-ord', 'by-mynt', 'by-syn'], 'vanskelig': ['by-hansa', 'by-bygg', 'by-uni']}}]},
+ {id:'krig',k:'tema',n:'Krig og konflikt',ico:'sword',c:'#9aa3ad',themes:[
   {id:'slag',n:'Kjente slag',d:'Fra Kadesh til Okinawa.',lv:{lett:['slag','k-ww2','k-norge'],middels:['k-ww1','k-antikk','k-sjo'],vanskelig:['k-napo','k-usa','k-mid']}},
-  {id:'ledere',n:'Militære ledere',d:"Generaler, admiraler og hærførere gjennom tidene.",lv:{'lett': ['le-general', 'le-norsk', 'le-admiral'], 'middels': ['le-ww2', 'le-antikk', 'le-middel'], 'vanskelig': ['le-amerika', 'le-ww1', 'le-asia']}},{id:'motstand',n:'Motstandsbevegelser',d:"Frihetskjempere, sabotører og sivil ulydighet.",lv:{'lett': ['mo-person', 'mo-ord', 'mo-aksjon'], 'middels': ['mo-borgerrett', 'mo-kvinner', 'mo-opprør'], 'vanskelig': ['mo-grupper', 'mo-dissident', 'mo-redder']}}]},
- {id:'viking',n:'Vikingtid',ico:'stone',c:'#8f8a80',themes:[
+  {id:'ledere',ny:1,n:'Militære ledere',d:"Generaler, admiraler og hærførere gjennom tidene.",lv:{'lett': ['le-general', 'le-norsk', 'le-admiral'], 'middels': ['le-ww2', 'le-antikk', 'le-middel'], 'vanskelig': ['le-amerika', 'le-ww1', 'le-asia']}},{id:'motstand',ny:1,n:'Motstandsbevegelser',d:"Frihetskjempere, sabotører og sivil ulydighet.",lv:{'lett': ['mo-person', 'mo-ord', 'mo-aksjon'], 'middels': ['mo-borgerrett', 'mo-kvinner', 'mo-opprør'], 'vanskelig': ['mo-grupper', 'mo-dissident', 'mo-redder']}}]},
+ {id:'viking',k:'periode',n:'Vikingtid',ico:'stone',c:'#8f8a80',themes:[
   {id:'vikingverden',n:'Vikingenes verden',d:'Folk, ferder, tro og runer.',lv:{lett:['v-person','v-sted','v-spor'],middels:['v-ord','v-gud','v-utland'],vanskelig:['v-saga','v-rune','v-aar']}},
-  {id:'vest',n:'Vikingtokt i vest',d:"Tokt og bosetning på De britiske øyer, Island, Grønland og Vinland.",lv:{'lett': ['vv-sted', 'vv-person', 'vv-ord'], 'middels': ['vv-hend', 'vv-saga', 'vv-oy'], 'vanskelig': ['vv-sagaperson', 'vv-engelsk', 'vv-engkonge']}},{id:'ost',n:'Østerveien',d:"Væringer, elver, Gardarike og Miklagard.",lv:{'lett': ['oe-sted', 'oe-ord', 'oe-person'], 'middels': ['oe-elv', 'oe-byz', 'oe-baltikum'], 'vanskelig': ['oe-rus', 'oe-by', 'oe-keiser']}}]},
- {id:'norsk',n:'Norsk historie',ico:'flag',c:'#c81e63',themes:[
+  {id:'vest',ny:1,n:'Vikingtokt i vest',d:"Tokt og bosetning på De britiske øyer, Island, Grønland og Vinland.",lv:{'lett': ['vv-sted', 'vv-person', 'vv-ord'], 'middels': ['vv-hend', 'vv-saga', 'vv-oy'], 'vanskelig': ['vv-sagaperson', 'vv-engelsk', 'vv-engkonge']}},{id:'ost',ny:1,n:'Østerveien',d:"Væringer, elver, Gardarike og Miklagard.",lv:{'lett': ['oe-sted', 'oe-ord', 'oe-person'], 'middels': ['oe-elv', 'oe-byz', 'oe-baltikum'], 'vanskelig': ['oe-rus', 'oe-by', 'oe-keiser']}}]},
+ {id:'norsk',k:'omrade',n:'Norsk historie',ico:'flag',c:'#c81e63',themes:[
   {id:'1814',n:'Norge 1814–1905',d:'Grunnlov, union, reformer og 1905.',lv:{lett:['n-1814','n-pers','n-1905'],middels:['n-reform','n-inst','n-beveg'],vanskelig:['n-eids','n-stat','n-aar']}},
-  {id:'okkupasjon',n:'Okkupasjonen 1940–45',d:'Angrep, motstand, hverdag og frigjøring.',lv:{lett:['o-hend','o-pers','o-sted'],middels:['o-motperson','o-aksjon','o-hverdag'],vanskelig:['o-leir','o-ns','o-eksil']}},{id:'etterkrig',n:'Norge etter 1945',d:"Gjenreisning, olje, velferdsstat og det moderne Norge.",lv:{'lett': ['et-politiker', 'et-hend', 'et-idrett'], 'middels': ['et-ord', 'et-kultur', 'et-tv'], 'vanskelig': ['et-olje', 'et-bygg', 'et-reform']}}]},
- {id:'oppdag',n:'Oppdagelsesreiser',ico:'compass',c:'#2f6fb6',themes:[
+  {id:'okkupasjon',n:'Okkupasjonen 1940–45',d:'Angrep, motstand, hverdag og frigjøring.',lv:{lett:['o-hend','o-pers','o-sted'],middels:['o-motperson','o-aksjon','o-hverdag'],vanskelig:['o-leir','o-ns','o-eksil']}},{id:'etterkrig',ny:1,n:'Norge etter 1945',d:"Gjenreisning, olje, velferdsstat og det moderne Norge.",lv:{'lett': ['et-politiker', 'et-hend', 'et-idrett'], 'middels': ['et-ord', 'et-kultur', 'et-tv'], 'vanskelig': ['et-olje', 'et-bygg', 'et-reform']}}]},
+ {id:'oppdag',k:'tema',n:'Oppdagelsesreiser',ico:'compass',c:'#2f6fb6',themes:[
   {id:'polar',n:'Polarferder',d:'Ski, skuter og luftskip mot polene.',lv:{lett:['p-person','p-sted','p-skip'],middels:['f-utl','f-hend','f-skip'],vanskelig:['f-arktis','f-antarktis','f-deltaker']}},
-  {id:'sjovei',n:'Oppdagerne 1400–1600',d:"Karaveller, nye kontinenter og jakten på krydder.",lv:{'lett': ['sv-person', 'sv-sted', 'sv-ord'], 'middels': ['sv-folk', 'sv-vekst', 'sv-hend'], 'vanskelig': ['sv-koloni', 'sv-kart', 'sv-skipper']}},{id:'asia',n:'Reiser i Asia og Afrika',d:"Silkeveien, karavaner og ekspedisjoner inn i Asia og Afrika.",lv:{'lett': ['as-person', 'as-sted', 'as-ord'], 'middels': ['as-silkeby', 'as-vare', 'as-afrikafolk'], 'vanskelig': ['as-asiarike', 'as-afrikageo', 'as-asiageo']}}]},
- {id:'vitenskap',n:'Oppfinnelser og vitenskap',ico:'flask',c:'#3b8cc0',themes:[
+  {id:'sjovei',ny:1,n:'Oppdagerne 1400–1600',d:"Karaveller, nye kontinenter og jakten på krydder.",lv:{'lett': ['sv-person', 'sv-sted', 'sv-ord'], 'middels': ['sv-folk', 'sv-vekst', 'sv-hend'], 'vanskelig': ['sv-koloni', 'sv-kart', 'sv-skipper']}},{id:'asia',ny:1,n:'Reiser i Asia og Afrika',d:"Silkeveien, karavaner og ekspedisjoner inn i Asia og Afrika.",lv:{'lett': ['as-person', 'as-sted', 'as-ord'], 'middels': ['as-silkeby', 'as-vare', 'as-afrikafolk'], 'vanskelig': ['as-asiarike', 'as-afrikageo', 'as-asiageo']}}]},
+ {id:'vitenskap',k:'tema',n:'Oppfinnelser og vitenskap',ico:'flask',c:'#3b8cc0',themes:[
   {id:'oppfinn',n:'Oppfinnelser og oppdagelser',d:'Fra papir i Kina til penicillin.',lv:{lett:['oppfinnelse','g-person','g-med'],middels:['g-norsk','g-teori','g-trans'],vanskelig:['g-kina','g-islam','g-kvinne']}},
-  {id:'medisin',n:'Medisinens historie',d:"Leger, epidemier og gjennombrudd fra årelating til vaksiner.",lv:{'lett': ['me-person', 'me-sykdom', 'me-oppf'], 'middels': ['me-ord', 'me-middel', 'me-instrument'], 'vanskelig': ['me-nobel', 'me-eponym', 'me-epidemi']}},{id:'astronomi',n:'Astronomi',d:"Stjernekikkere, planeter og romferder.",lv:{'lett': ['ast-person', 'ast-himmel', 'ast-bilde'], 'middels': ['ast-ferd', 'ast-ord', 'ast-obs'], 'vanskelig': ['ast-maane', 'ast-komet', 'ast-stjerne']}}]},
- {id:'monarker',n:'Konger, dronninger og dynastier',ico:'crown',c:'#e0b43e',themes:[
+  {id:'medisin',ny:1,n:'Medisinens historie',d:"Leger, epidemier og gjennombrudd fra årelating til vaksiner.",lv:{'lett': ['me-person', 'me-sykdom', 'me-oppf'], 'middels': ['me-ord', 'me-middel', 'me-instrument'], 'vanskelig': ['me-nobel', 'me-eponym', 'me-epidemi']}},{id:'astronomi',ny:1,n:'Astronomi',d:"Stjernekikkere, planeter og romferder.",lv:{'lett': ['ast-person', 'ast-himmel', 'ast-bilde'], 'middels': ['ast-ferd', 'ast-ord', 'ast-obs'], 'vanskelig': ['ast-maane', 'ast-komet', 'ast-stjerne']}}]},
+ {id:'monarker',k:'tema',n:'Norske og globale monarkier',ico:'crown',c:'#e0b43e',themes:[
   {id:'monarker',n:'Kjente monarker',d:'Fra faraoer til tsarer.',lv:{lett:['konge','h-brit','h-fra'],middels:['herskerinne','h-dyn','h-russ'],vanskelig:['h-asia','h-afr','h-hrr']}},
-  {id:'norskekongehus',n:'Norske kongehus',d:"Konger, dronninger, slag og tilnavn fra Hårfagre til Harald V.",lv:{'lett': ['nk-konge', 'nk-ord', 'nk-hend'], 'middels': ['nk-slag', 'nk-dronning'], 'vanskelig': ['nk-tilnavn', 'nk-sagakonge']}},{id:'asiadyn',n:'Dynastier i Asia',d:"Keisere, shoguner, sultaner og khaner.",lv:{'lett': ['ad-keiser', 'ad-dyn', 'ad-japan'], 'middels': ['ad-india', 'ad-persia', 'ad-mongol'], 'vanskelig': ['ad-sorost', 'ad-osman', 'ad-kina']}}]}];
-const THEME={};for(const c of CATS)for(const t of c.themes){t.cat=c;THEME[t.id]=t}
+  {id:'norskekongehus',ny:1,n:'Norske kongehus',d:"Konger, dronninger, slag og tilnavn fra Hårfagre til Harald V.",lv:{'lett': ['nk-konge', 'nk-ord', 'nk-hend'], 'middels': ['nk-slag', 'nk-dronning'], 'vanskelig': ['nk-tilnavn', 'nk-sagakonge']}},{id:'asiadyn',ny:1,n:'Dynastier i Asia',d:"Keisere, shoguner, sultaner og khaner.",lv:{'lett': ['ad-keiser', 'ad-dyn', 'ad-japan'], 'middels': ['ad-india', 'ad-persia', 'ad-mongol'], 'vanskelig': ['ad-sorost', 'ad-osman', 'ad-kina']}}]},
+ {id:'forhist',k:'periode',n:'Forhistorisk tid',ico:'axe',c:'#7d6b52',plan:'Steinalder, jegere og de første bøndene.',themes:[
+  ]},
+ {id:'bronse',k:'periode',n:'Bronsealderen',ico:'brooch',c:'#c08a3a',plan:'Helleristninger, gravhauger og de første metallene.',themes:[
+  ]},
+ {id:'jern',k:'periode',n:'Jernalderen',ico:'pin',c:'#6f7378',plan:'Folkevandringstid, gårder og høvdinger før vikingtiden.',themes:[
+  ]},
+ {id:'tidligmod',k:'periode',n:'Tidlig moderne tid',ico:'key',c:'#7a5a8c',plan:'Renessanse, reformasjon og dansketid, ca. 1500–1750.',themes:[
+  {ref:'sjovei'}]},
+ {id:'opplys',k:'periode',n:'Opplysningstiden',ico:'pipe',c:'#5f8a6a',plan:'Fornuft, vitenskap og nye ideer om frihet på 1700-tallet.',themes:[
+  ]},
+ {id:'1800',k:'periode',n:'1800-tallet',ico:'ring',c:'#8a5a3a',plan:'Industri, nasjonalisme, utvandring og polarferder.',themes:[
+  {ref:'1814'},
+  {ref:'polar'}]},
+ {id:'1900',k:'periode',n:'1900-tallet',ico:'bead',c:'#4f6f9a',plan:'Verdenskriger, velferdsstat og romalder.',themes:[
+  {ref:'okkupasjon'},
+  {ref:'etterkrig'}]},
+ {id:'afrika',k:'omrade',n:'Historie fra Afrika',ico:'bead',c:'#c27a2c',plan:'Riker, handelsruter og kolonitid i Afrika.',themes:[
+  {ref:'egypt'},
+  {ref:'asia'}]},
+ {id:'asiaomr',k:'omrade',n:'Historie fra Asia',ico:'coin',c:'#b5443a',plan:'Keiserriker, silkeveier og dynastier i Asia.',themes:[
+  {ref:'asiadyn'},
+  {ref:'asia'}]},
+ {id:'amerika',k:'omrade',n:'Historie fra Amerika',ico:'shard',c:'#3f7a5a',plan:'Urfolk, kolonitid og nye stater i Amerika.',themes:[
+  ]},
+ {id:'oseania',k:'omrade',n:'Historie fra Oseania',ico:'compass',c:'#2f8a9a',plan:'Sjøfarere i Stillehavet, Australia og New Zealand.',themes:[
+  ]},
+ {id:'religion',k:'tema',n:'Religion og livssyn',ico:'key',c:'#8a6fb0',plan:'Tro, kirker og møter mellom religioner.',themes:[
+  {id:'reformasjon',ny:1,n:'Reformasjonen',d:'Luther, kirkebrudd og ny tro i Norden.'},
+  {id:'religionsmote',ny:1,n:'Religionsmøter',d:'Når tro og kulturer møttes i handel, krig og misjon.'},
+  {id:'pilegrim',ny:1,n:'Pilegrimsreiser',d:'Veier til Nidaros, Santiago, Roma og Mekka.'},
+  {id:'relbygg',ny:1,n:'Historiske religiøse bygg',d:'Templer, katedraler, moskeer og stavkirker.'},
+  {ref:'korstog'}]},
+ {id:'handelsamf',k:'tema',n:'Handel og samfunn',ico:'coin',c:'#d1a23c',plan:'Varer, byer og sjøveier som bandt verden sammen.',themes:[
+  {id:'silkevei',ny:1,n:'Silkeveien',d:'Karavaner, byer og varer mellom Kina og Middelhavet.'},
+  {id:'handelsby',ny:1,n:'Handelsbyer',d:'Markedsplasser og havnebyer gjennom tidene.'},
+  {id:'sjofart',ny:1,n:'Sjøfart',d:'Skip, havner og ruter over havene.'},
+  {id:'handelsvare',ny:1,n:'Handelsvarer og handelskompanier',d:'Krydder, silke, pelsverk og de store kompaniene.'},
+  {ref:'byliv'},
+  {ref:'asia'},
+  {ref:'ost'}]},
+ {id:'hverdag',k:'tema',n:'Hverdagsliv',ico:'pipe',c:'#a0785a',plan:'Hvordan vanlige folk levde.',themes:[
+  {id:'mat',ny:1,n:'Mat gjennom tidene',d:'Hva folk spiste, drakk og dyrket.'},
+  {id:'klaer',ny:1,n:'Klær og mote',d:'Drakter, stoffer og moter.'},
+  {id:'bolig',ny:1,n:'Boliger',d:'Fra langhus til bygård.'},
+  {id:'skole',ny:1,n:'Skole og arbeid',d:'Lære, yrker og arbeidsliv.'}]},
+ {id:'kunst',k:'tema',n:'Kunst og kultur',ico:'brooch',c:'#b8508a',plan:'Kunstnere, bøker, scener, musikk og byggverk.',themes:[
+  {id:'kunstverk',ny:1,n:'Kunstnere og kunstverk',d:'Malere, billedhuggere og verkene deres.'},
+  {id:'litteratur',ny:1,n:'Litteratur',d:'Forfattere, sagaer og klassikere.'},
+  {id:'teater',ny:1,n:'Teater',d:'Scener, dramatikere og skuespill.'},
+  {id:'musikk',ny:1,n:'Musikk',d:'Komponister, instrumenter og musikkstiler.'},
+  {id:'hbygg',ny:1,n:'Historiske byggverk',d:'Kjente bygg og arkitekter.'},
+  {ref:'hellas'}]},
+ {id:'revrett',k:'tema',n:'Revolusjoner og rettigheter',ico:'flag',c:'#c0392b',plan:'Opprør, protester og kampen for like rettigheter.',themes:[
+  {id:'revolusjoner',ny:1,n:'Revolusjoner',d:'Omveltninger som endret land og styresett.',lv:{lett:['revolusjon'],middels:['mo-opprør']}},
+  {id:'protest',ny:1,n:'Protestbevegelser',d:'Marsjer, streiker og sivil ulydighet.'},
+  {id:'slaveri',ny:1,n:'Avskaffelse av slaveri',d:'Abolisjonister, opprør og frigjøring.'},
+  {id:'stemmerett',ny:1,n:'Stemmerett og borgerrettigheter',d:'Kampen for stemmerett og like rettigheter.',lv:{lett:['rettigheter'],middels:['mo-borgerrett']}},
+  {ref:'motstand'},
+  {ref:'1814'}]},
+ {id:'helse',k:'tema',n:'Sykdom og helse',ico:'flask',c:'#3f9a8a',plan:'Epidemier, gjennombrudd og folkehelse.',themes:[
+  {id:'epidemier',ny:1,n:'Epidemier',d:'Sykdommer som har preget historien.',lv:{lett:['me-sykdom'],vanskelig:['me-epidemi']}},
+  {id:'gjennombrudd',ny:1,n:'Medisinske gjennombrudd',d:'Oppdagelser og legemidler som endret medisinen.',lv:{lett:['g-med','me-oppf'],middels:['me-middel']}},
+  {id:'sykehus',ny:1,n:'Sykehus',d:'Fra klosterhospital til moderne sykehus.'},
+  {id:'folkehelse',ny:1,n:'Folkehelse',d:'Vann, hygiene, vaksiner og levealder.'},
+  {ref:'medisin'}]},
+ {id:'byer',k:'tema',n:'Byer og riker',ico:'stone',c:'#8a7a6a',plan:'Hovedsteder, tapte byer, imperier og bystater.',themes:[
+  {id:'hovedstad',ny:1,n:'Historiske hovedsteder',d:'Maktens sentre gjennom tidene.'},
+  {id:'tapteby',ny:1,n:'Tapte byer',d:'Byer som forsvant eller ble glemt.'},
+  {id:'imperier',ny:1,n:'Imperier',d:'Store riker fra oldtid til nyere tid.',lv:{lett:['imperium'],middels:['oldtidsrike']}},
+  {id:'bystater',ny:1,n:'Bystater',d:'Fra Athen og Venezia til Hansabyene.'},
+  {ref:'roma'},
+  {ref:'hellas'}]},
+ {id:'teknologi',k:'tema',n:'Teknologi og kommunikasjon',ico:'compass',c:'#4a7ab0',plan:'Trykk, navigasjon, transport og nyheter.',themes:[
+  {id:'trykk',ny:1,n:'Trykkekunsten',d:'Fra Gutenberg til avispressen.'},
+  {id:'navigasjon',ny:1,n:'Navigasjon',d:'Kompass, kart og stjerner.'},
+  {id:'transport',ny:1,n:'Transport',d:'Vogner, skip, tog og fly.'},
+  {id:'aviser',ny:1,n:'Aviser og tidlige kommunikasjonsmidler',d:'Budbringere, telegraf og aviser.'},
+  {ref:'oppfinn'}]},
+ {id:'natur',k:'tema',n:'Natur og historie',ico:'shard',c:'#5a8a4a',plan:'Klima, vulkaner og naturens makt over mennesker.',themes:[
+  {id:'istid',ny:1,n:'Istider',d:'Isen som formet landskap og bosetning.'},
+  {id:'vulkan',ny:1,n:'Vulkanutbrudd',d:'Utbrudd som endret historien.'},
+  {id:'klima',ny:1,n:'Historiske klimaendringer',d:'Varmeperioder, kuldeperioder og uår.'},
+  {id:'bosetning',ny:1,n:'Naturens påvirkning på bosetninger',d:'Elver, kyster og jord som styrte hvor folk bodde.'}]},
+ {id:'sport',k:'tema',n:'Sportens historie',ico:'ring',c:'#e07a30',plan:'Leker, idrett og store mesterskap.',themes:[
+  {id:'antikkeleker',ny:1,n:'Antikke leker',d:'De olympiske lekene og andre konkurranser i oldtiden.'},
+  {id:'idrett',ny:1,n:'Idrettens utvikling',d:'Hvordan idretter oppsto og ble organisert.'},
+  {id:'fotball',ny:1,n:'Fotballens historie',d:'Lag, spillere og mesterskap.'},
+  {id:'idrettsarr',ny:1,n:'Historiske idrettsarrangementer',d:'OL, VM og andre store stevner.'}]}];
+const THEME={};for(const c of CATS)for(const t of c.themes)if(!t.ref){t.cat=c;THEME[t.id]=t;if(t.lv)for(const l in LV)t.lv[l]||=[]}
+// Gjennomgående temaer peker på samme temaobjekt som perioden det hører hjemme i (samme resultater, ingen kopi)
+for(const c of CATS)c.themes=c.themes.map(t=>t.ref?THEME[t.ref]:t);
+console.assert(CATS.every(c=>c.themes.every(Boolean)),'Ukjent temareferanse');
 
 /* Publiseringskontroll: stopper temaer som ikke oppfyller kravene */
-setTimeout(()=>{for(const c of CATS)for(const t of c.themes)if(t.lv){const seen=new Set();for(const[l,ids]of Object.entries(t.lv))for(const id of ids){
+setTimeout(()=>{for(const t of Object.values(THEME))if(t.lv){const seen=new Set();for(const[l,ids]of Object.entries(t.lv))for(const id of ids){
   const qo=Q[id];if(!qo){console.error('Mangler spørsmål',id);continue}
   console.assert(!seen.has(id),'Samme spørsmål på to nivåer',id);seen.add(id);
   console.assert(qo.a.filter(a=>a.keys.length).length===qo.a.length,'Svar uten nøkler',id)
@@ -8277,14 +8375,14 @@ function themeQs(t,l){const c=t.cat,same=NEAR[l].slice(1).flatMap(k=>t.lv[k]),ca
   return fill(t.lv[l],[...same,...cat],t.id+l)}
 const runDef=r=>{if(r.kind==='theme'){const[tid,l]=r.key.split(':'),t=THEME[tid];return{qs:r.qs||themeQs(t,l),label:`${t.n} · ${LV[l].n}`,lvl:l}}const d=DAILY.find(x=>x.d===r.key);return{qs:r.qs||fill(d.qs,[],d.d),label:`Utgravning nr. ${d.n} · ${dlabel(d.d)}`}};
 
-function show(v){S.view=v;if((v==='spill'||v==='resultat')&&location.hash!=='#'+v){S.hashSkip='#'+v;location.hash=v}{const W=['utforsk','arkiv','journal','venner'].includes(v);document.body.classList.toggle('world',W);document.body.dataset.v=v;if(W)ensureMap()}document.body.classList.toggle('soil',v==='spill'||v==='resultat');document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));
+function show(v){S.view=v;if((v==='spill'||v==='resultat')&&location.hash!=='#'+v){S.hashSkip='#'+v;location.hash=v}{const W=['utforsk','journal','venner'].includes(v);document.body.classList.toggle('world',W);document.body.dataset.v=v;if(W)ensureMap()}document.body.classList.toggle('soil',v==='spill'||v==='resultat');document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));
   document.querySelectorAll('nav a').forEach(a=>a.toggleAttribute('aria-current',a.hash==='#'+v));
   if(v!=='spill'){if(timer)saveRun();stopTimer()}
   if(S.enter){S.enter=0;const el=$('#v-'+v);el.classList.remove('enter');void el.offsetWidth;el.classList.add('enter')}
-  ({hjem:rHome,arkiv:rArkiv,utforsk:rUtforsk,journal:rJournal,redaktor:rRedaktor,venner:rVenner,regler:rRegler,spill:rPlay,resultat:rResult})[v]?.();scrollTo(0,0)}
+  ({hjem:rHome,utforsk:rUtforsk,journal:rJournal,redaktor:rRedaktor,venner:rVenner,regler:rRegler,spill:rPlay,resultat:rResult})[v]?.();scrollTo(0,0)}
 function route(){const h=location.hash.slice(1);
   if(h==='spill'){if(!resume())show('hjem');return}
-  if(h==='resultat'){if(S.run?.done)return show('resultat');const res=st.get('res',{})['daily:'+today.d];if(res?.run){S.run=res.run;return show('resultat')}return show('hjem')}if(h==='konto'){show('venner');setTimeout(()=>{$('#profile')?.scrollIntoView({behavior:RM?'auto':'smooth'});$('#ac-mail')?.focus({preventScroll:true})},60);return}show(h==='tema'?'utforsk':['hjem','arkiv','utforsk','journal','redaktor','venner','regler'].includes(h)?h:'hjem')}
+  if(h==='resultat'){if(S.run?.done)return show('resultat');const res=st.get('res',{})['daily:'+today.d];if(res?.run){S.run=res.run;return show('resultat')}return show('hjem')}if(h==='konto'){show('venner');setTimeout(()=>{$('#profile')?.scrollIntoView({behavior:RM?'auto':'smooth'});$('#ac-mail')?.focus({preventScroll:true})},60);return}show(h==='tema'?'utforsk':['hjem','utforsk','journal','redaktor','venner','regler'].includes(h)?h:'hjem')}
 
 /* ---------- FORSIDE ---------- */
 /* ---------- FORSIDE: illustrert utgravningsfelt ----------
@@ -8373,7 +8471,7 @@ function rHome(){homeAct();{const a=activeRun(),el=$('#h-res');el.hidden=!a||a.k
   $('#h-badges').innerHTML=[k.n?`<span class="xb">🔥 ${k.n} ${k.n===1?'dags':'dagers'} streak</span>`:'<span class="xb">🚩 Start en streak i dag</span>',
     res?`<span class="xb">⛏ I dag: ${depthTxt(res.total)}</span>`:'',best?`<span class="xb">Dypeste graving: ${depthTxt(best)}</span>`:''].join('');
   $('#xscene').innerHTML=heroSVG(MOB.matches,def,res);
-  $('#h-cats').innerHTML=CATS.map(c=>{const n=c.themes.filter(t=>t.lv&&nQ(t)>0).length;
+  $('#h-cats').innerHTML=CATS.filter(c=>c.themes.some(t=>t.cat===c&&t.lv&&nQ(t)>0)).map(c=>{const n=c.themes.filter(t=>t.lv&&nQ(t)>0).length;
     return `<button class="hcat" data-hc="${c.id}">${pin(c.ico,c.c)}<span><b>${esc(c.n)}</b><span class="small muted">${n?`${n} ${n===1?'tema':'temaer'} klar${n===1?'t':'e'}`:'Under faktasjekk'}</span></span></button>`}).join('');
   document.querySelectorAll('[data-hc]').forEach(b=>b.onclick=()=>{SEL={c:b.dataset.hc,t:null,l:null};location.hash='#utforsk'});
   $('#h-steps').innerHTML=STEPS.map(([t,d,ic],i)=>`<li><svg viewBox="0 0 48 48" aria-hidden="true">${ic}</svg><span class="hand stepn">${i+1}</span><b>${t}</b><span class="muted">${d}</span></li>`).join('');
@@ -8641,7 +8739,7 @@ const ACH=[
  {id:'fem',n:'Fem dager på rad',d:'Fullfør dagens utgravning fem dager etter hverandre.',ok:s=>s.bestStreak>=5},
  {id:'tema',n:'Temagraver',d:'Fullfør en temautgravning.',ok:s=>s.log.some(l=>l.kind==='theme')},
  {id:'niva',n:'Alle nivåer',d:'Spill en runde på Lett, Middels og Vanskelig.',ok:s=>['lett','middels','vanskelig'].every(l=>s.log.some(x=>x.lvl===l))},
- {id:'kategorier',n:'Bredt felt',d:'Fullfør en runde i hver kategori som har spillbare temaer.',ok:s=>CATS.filter(c=>c.themes.some(t=>t.lv&&nQ(t)>0)).every(c=>s.log.some(l=>l.cat===c.id))},
+ {id:'kategorier',n:'Bredt felt',d:'Fullfør en runde i hver kategori som har spillbare temaer.',ok:s=>CATS.filter(c=>c.themes.some(t=>t.cat===c&&t.lv&&nQ(t)>0)).every(c=>s.log.some(l=>l.cat===c.id))},
  {id:'sjeldne',n:'Sjeldne spor',d:'Finn sjeldne svar på ti spørsmål.',ok:s=>s.rares>=10},
  {id:'dybde10',n:'Ti meter',d:'Grav 10 meter til sammen.',ok:s=>meters(s.career)>=10},
  {id:'dybde50',n:'Femti meter',d:'Grav 50 meter til sammen.',ok:s=>meters(s.career)>=50}];
@@ -8735,7 +8833,13 @@ function rRedaktor(){
      <td><button class="linkbtn" data-dis="${esc(a.name)}">${a.note?'Fjern omstridt':'Merk omstridt'}</button></td></tr>`).join('')}</tbody></table></div></div>`}
   h+=`<div class="card" style="margin-top:12px"><h3 style="margin-top:0">Rapporter fra spillere (${reps.length})</h3>
    ${reps.length?`<ul class="small">${reps.slice().reverse().map((r,i)=>`<li><b>${esc(RTYPES[r.type]||(r.type==='tommel'?'Tommel '+r.x:r.type))}</b> · ${esc(Q[r.q]?.q||r.q)}${r.x&&r.type!=='tommel'?` · «${esc(r.x)}»`:''} · ${r.d} <button class="linkbtn" data-done="${reps.length-1-i}">Løst</button></li>`).join('')}</ul>`:'<p class="muted small">Ingen rapporter.</p>'}</div></div>`;
+  h+=`<div class="card" style="margin-top:12px;overflow:auto"><h3 style="margin-top:0">Innholdsstatus per tema</h3><p class="small muted">Klar = publiserte spørsmål finnes. Under utvikling = ingen spørsmål ennå. Kilde = andel spørsmål merket som faktasjekket mot faglig kilde.</p>
+   <table class="edt"><thead><tr><th>Inngang</th><th>Tema</th><th>Status</th><th>Lett</th><th>Middels</th><th>Vanskelig</th><th>Svar per spørsmål</th><th>Faktasjekket</th><th>Mangler</th></tr></thead><tbody>
+   ${Object.values(THEME).map(t=>{const ids=t.lv?Object.values(t.lv).flat():[],u=ids.map(id=>Q[id]?.uniq||0),ck=ids.filter(id=>Q[id]?.checked).length,L=tLv(t),miss=t.lv?Object.keys(LV).filter(l=>!pub(t.lv[l]).length).map(l=>LV[l].n):['alle nivåer'];
+    return`<tr><td class="small">${esc(t.cat.n)}</td><td><b>${esc(t.n)}</b></td><td><span class="badge ${L.length?'publisert':'pause'}">${L.length?'Klar':t.lv?'Under faktasjekk':'Under utvikling'}</span></td>${Object.keys(LV).map(l=>`<td>${t.lv?pub(t.lv[l]).length:0}</td>`).join('')}<td class="small">${u.length?`${Math.min(...u)}–${Math.max(...u)}`:'–'}</td><td class="small" style="color:${ids.length&&ck<ids.length?'var(--acc)':'inherit'}">${ck} av ${ids.length}</td><td class="small">${miss.join(', ')||'–'}</td></tr>`}).join('')}</tbody></table></div>`;
+  h+=`<div class="card" style="margin-top:12px">${(()=>{const l=st.get('appeals',[]);return l.length?`<section class="wpanel"><h3>Innmeldte svar (${l.length})</h3><p class="small muted">Svar du mener burde vært godkjent. De lagres bare i denne nettleseren – kopier lista og send den videre, så kan de sjekkes og legges inn i fasiten.</p><ul class="small">${l.map(x=>`<li>«${esc(x.t)}» – ${esc(x.s)}</li>`).join('')}</ul><button class="btn" id="ap-copy">Kopier lista</button> <button class="btn" id="ap-clear">Tøm lista</button></section>`:''})()||'<h3 style="margin-top:0">Innmeldte svar</h3><p class="small muted">Ingen innmeldte svar i denne nettleseren.</p>'}</div>`;
   h+=reviewHTML();const el=$('#redaktor');el.innerHTML=h;bindReview();
+  {const apc=$('#ap-copy');if(apc){apc.onclick=()=>copy(st.get('appeals',[]).map(x=>`${x.q}\t${x.t}\t${x.s}`).join('\n'));$('#ap-clear').onclick=()=>{if(confirm('Tømme lista over innmeldte svar?')){st.set('appeals',[]);rRedaktor()}}}}
   $('#ed-cat').onchange=e=>{ED.cat=e.target.value;rRedaktor()};
   $('#ed-qf').onchange=e=>{ED.qf=e.target.value;rRedaktor()};
   $('#ed-exp').onclick=()=>copy(JSON.stringify({endringer:edGet(),rapporter:st.get('reports',[])},null,1));
@@ -8763,17 +8867,6 @@ function gaugeSVG(pts,w=28,h=96){const y=p=>Math.min(p,MAXP)/MAXP*h;let s=`<svg 
   LAYERS.forEach((l,i)=>{const y0=y(l.at),y1=i<LAYERS.length-1?y(LAYERS[i+1].at):h;s+=`<rect y="${y0}" width="${w}" height="${y1-y0}" fill="${l.c}"/>`});
   if(pts!=null)s+=`<rect x="${w*.3}" width="${w*.4}" height="${Math.max(2,y(pts))}" fill="#0a0603" opacity=".55"/><path d="M0 ${y(pts)}h${w}" stroke="#e0307a" stroke-width="2"/>`;
   return s+`<rect width="${w}" height="3" style="fill:var(--grass,#6f8a3a)"/></svg>`}
-function rArkiv(){const res=st.get('res',{}),past=DAILY.filter(d=>d!==today);
-  $('#arkiv-list').innerHTML=`<div class="tags-row">${past.map((d,i)=>{const p=res['daily:'+d.d],l=p?layerAt(p.total):null;return `<article class="ftag2" style="--r:${i%2?1.2:-1.4}deg">
-    <span class="fhole" aria-hidden="true"></span><div class="ft-top"><span class="stamp">Arkivert</span><span class="small">${dlabel(d.d)}</span></div>
-    <div class="ft-mid"><div><h3>Utgravning nr. ${d.n}</h3><p class="ft-theme">${esc(d.theme)}</p>
-      <p class="ft-lag">${d.qs.map(id=>esc(Q[id].tag)).join(' · ')}</p></div>
-      <figure class="ft-g">${gaugeSVG(p?p.total:null)}<figcaption class="small">${p?`<b>${depthTxt(p.total)}</b><br>${l.n.toLowerCase()}`:'Ikke gravd'}</figcaption></figure></div>
-    <div class="ft-bot"><span class="small">${p?`Første forsøk: ${fmt(p.total)} poeng`:'Første forsøk teller som rekord'}</span><button class="btn pri" data-d="${d.d}">${p?'Grav på nytt':'Grav'}</button></div></article>`}).join('')}</div>
-  <p class="small wnote">Arkivet får én ny runde hver dag. Førsteversjonen har ${past.length} arkiverte demorunder.</p>`
-  +(()=>{const l=st.get('appeals',[]);return l.length?`<section class="wpanel"><h3>Innmeldte svar (${l.length})</h3><p class="small muted">Svar du mener burde vært godkjent. De lagres bare i denne nettleseren – kopier lista og send den videre, så kan de sjekkes og legges inn i fasiten.</p><ul class="small">${l.map(x=>`<li>«${esc(x.t)}» – ${esc(x.s)}</li>`).join('')}</ul><button class="btn" id="ap-copy">Kopier lista</button> <button class="btn" id="ap-clear">Tøm lista</button></section>`:''})();
-  const apc=$('#ap-copy');if(apc){apc.onclick=()=>copy(st.get('appeals',[]).map(x=>`${x.q}\t${x.t}\t${x.s}`).join('\n'));$('#ap-clear').onclick=()=>{if(confirm('Tømme lista over innmeldte svar?')){st.set('appeals',[]);rArkiv()}}}
-  document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>start('daily',b.dataset.d))}
 const pin=(ico,c)=>`<svg class="pin" viewBox="-16 -18 32 42" aria-hidden="true"><path d="M0 23C-9 11-14 4-14-3a14 14 0 0 1 28 0c0 7-5 14-14 26z" fill="var(--card)" stroke="var(--ink)" stroke-width="1.6"/><g transform="translate(0 -3) scale(.78)">${SH[ico](c)}</g></svg>`;
 const bars=b=>`<span class="lvb" aria-hidden="true">${[1,2,3].map(i=>`<i class="${i<=b?'on':''}"></i>`).join('')}</span>`;
 const nQ=t=>Object.values(t.lv).reduce((s,a)=>s+pub(a).length,0);
@@ -8806,9 +8899,9 @@ function mapSVG(mob){
   (mob?[[2,60],[3,250],[4,120],[5,300],[6,70]]:[[1,260],[2,620],[3,180],[3,980],[4,520],[5,300],[5,1240],[6,820],[7,420]]).forEach(([i,x],k)=>{const y=f(G(x)+(D[i]+(D[i+1]??D[i]+80))/2+4),[,sh,c]=FINDS[i][k%2]||FINDS[i][0];
     s+=`<g transform="translate(${x} ${y}) rotate(${k%2?18:-14}) scale(${mob?1:1.3})" opacity=".9">${SH[sh](c)}</g>`});
   // feltrute langs bakken med en stake per kategori; flagget plantes når kategorien velges
-  const xs=CATS.map((_,i)=>mob?18+i*30:90+i*118);
+  const TC=tabCats(UTAB),xs=TC.map((_,i)=>mob?18+i*(330/Math.max(1,TC.length-1)):90+i*(1150/Math.max(1,TC.length-1)));
   s+=`<path d="M${xs[0]} ${f(G(xs[0])-8)}${xs.slice(1).map(x=>`L${x} ${f(G(x)-8)}`).join('')}" stroke="#f6ecd4" stroke-width="1.5" stroke-dasharray="5 6" fill="none" opacity=".7"/>`;
-  CATS.forEach((c,i)=>{const x=xs[i],y=f(G(x));s+=`<g transform="translate(${x} ${y})"><path d="M0 0v-10" stroke="#f6ecd4" stroke-width="2"/><circle cy="-10" r="2.5" fill="#f6ecd4"/>
+  TC.forEach((c,i)=>{const x=xs[i],y=f(G(x));s+=`<g transform="translate(${x} ${y})"><path d="M0 0v-10" stroke="#f6ecd4" stroke-width="2"/><circle cy="-10" r="2.5" fill="#f6ecd4"/>
     <g class="mflag" data-fc="${c.id}"><path d="M0 0V-${mob?34:46}" stroke="#17254a" stroke-width="2.2"/><path d="M0-${mob?34:46}l${mob?16:22} 6-${mob?16:22} 6z" fill="#e0307a"/></g></g>`});
   // feltleir: telt, kartbord, Ylva med lampe
   const tx=mob?300:1210,bx=mob?246:1080,yx=mob?222:990;
@@ -8821,31 +8914,53 @@ function mapSVG(mob){
   // målepinne som synker når nivået velges
   const px=mob?150:760;s+=`<g transform="translate(${px} ${f(G(px))})"><g class="mstick">${[0,1,2,3,4,5].map(k=>`<rect x="-3" y="${-40+k*24}" width="6" height="24" fill="${k%2?'#f6ecd4':'#c81e63'}"/>`).join('')}</g></g>`;
   return s+'</svg>'}
-function ensureMap(){if(!$('#mapbg svg')||$('#mapbg').dataset.m!==String(MOB.matches)){$('#mapbg').innerHTML=mapSVG(MOB.matches);$('#mapbg').dataset.m=MOB.matches;syncMap()}}
+function ensureMap(){const k=MOB.matches+UTAB;if(!$('#mapbg svg')||$('#mapbg').dataset.m!==k){$('#mapbg').innerHTML=mapSVG(MOB.matches);$('#mapbg').dataset.m=k;syncMap()}}
 function syncMap(){document.querySelectorAll('#mapbg .mflag').forEach(g=>g.classList.toggle('on',g.dataset.fc===SEL.c));
   const st_=$('#mapbg .mstick');if(st_)st_.style.transform=`translateY(${SEL.l?STICK[SEL.l]*(MOB.matches?70:110):-30}px)`}
 let UA='';
+// Tre innganger: periode (tidslinje), område og gjennomgående tema. Filtre for nivå og status.
+const TABS={periode:'Periode',omrade:'Område',tema:'Tema'},TABD={periode:'Bla langs tidslinjen, fra steinalder til i dag.',omrade:'Bla etter sted i verden.',tema:'Gjennomgående temaer på tvers av perioder.'};
+const PORDER=['forhist','bronse','jern','antikken','viking','middelalder','tidligmod','opplys','1800','1900'];
+const tabCats=k=>k==='periode'?PORDER.map(id=>CATS.find(c=>c.id===id)):CATS.filter(c=>c.k===k);
+const SLAB={dev:'Under utvikling',sjekk:'Under faktasjekk',ny:'Ny',klar:'Klar',done:'Fullført'};
+const tLv=t=>t.lv?Object.keys(LV).filter(l=>pub(t.lv[l]).length):[];
+function tStat(t,res){if(!t.lv)return'dev';const L=tLv(t);if(!L.length)return'sjekk';const d=L.filter(l=>res[`theme:${t.id}:${l}`]).length;return d===L.length?'done':t.ny&&!d?'ny':'klar'}
+let UTAB='periode',UF={l:'',s:''};
 function rUtforsk(focus){
-  const res=st.get('res',{}),c=CATS.find(x=>x.id===SEL.c),t=c?.themes.find(x=>x.id===SEL.t&&x.lv&&nQ(x)>0),played=res['daily:'+today.d];
+  const res=st.get('res',{}),played=res['daily:'+today.d];
+  {const sc=CATS.find(x=>x.id===SEL.c);if(sc&&sc.k!==UTAB&&!(UTAB==='periode'&&PORDER.includes(sc.id)))UTAB=sc.k}
+  const c=CATS.find(x=>x.id===SEL.c),t=c?.themes.find(x=>x.id===SEL.t&&tLv(x).length);
   ensureMap();
-  const ready=x=>x.lv&&nQ(x)>0,runs=x=>x.themes.reduce((n,t)=>n+Object.keys(LV).filter(l=>res[`theme:${t.id}:${l}`]).length,0);
+  const ready=x=>tLv(x).length>0;
+  const tOk=x=>{const s_=tStat(x,res);if(UF.s&&!(UF.s===s_||UF.s==='dev'&&s_==='sjekk'))return false;return!UF.l||(ready(x)?tLv(x).includes(UF.l):UF.s==='dev')};
+  const cOk=x=>!UF.l&&!UF.s||x.themes.some(tOk)||UF.s==='dev'&&!x.themes.length;
+  const all=Object.values(THEME),rounds=all.reduce((n,x)=>n+tLv(x).length,0),dug=all.reduce((n,x)=>n+tLv(x).filter(l=>res[`theme:${x.id}:${l}`]).length,0);
   const step=(n,lab,val,on)=>`<li class="${on?'cur':''}${val?' set':''}"><span class="hand">${n}</span><b>${lab}</b>${val?`<span class="small">${esc(val)}</span>`:''}</li>`;
+  const chip=(k,v,lab)=>`<button class="chip" data-f="${k}:${v}" aria-pressed="${UF[k]===v}">${lab}</button>`;
+  const badge=s_=>`<span class="tstat ${s_}">${SLAB[s_]}</span>`;
+  const cats=tabCats(UTAB).filter(cOk);
   let h=`<div class="station"><svg class="stent" viewBox="0 0 90 70" aria-hidden="true"><path d="M5 64L45 14 85 64Z" fill="#d9c08a" stroke="#17254a" stroke-width="2"/><path d="M36 64L45 36 54 64Z" fill="#6e4a2c"/><path d="M45 14V2" stroke="#17254a" stroke-width="2"/><path d="M45 2l14 4-14 4z" fill="#e0307a"/></svg>
     <div class="stx"><span class="stlab">Dagens blandede utgravning · nr. ${today.n}</span><h2>${esc(today.theme)}</h2>
     <p>${ROUND} spørsmål fra ulike perioder og steder · 25 sekunder per spørsmål · ca. 2 min</p>
     <button class="btn pri big" id="u-daily">${played?'Se dagens utgravning':activeRun()?.kind==='daily'?'Fortsett dagens utgravning':'Start dagens utgravning'}</button>${played?`<span class="small stdone">✓ Gravd i dag: ${depthTxt(played.total)}</span>`:''}</div></div>
-  <ol class="msteps" aria-label="Valgene dine">${step(1,'Periode',c?.n,!c)}${step(2,'Tema',t?.n,c&&!t)}${step(3,'Nivå',SEL.l&&t?LV[SEL.l].n:'',t&&!SEL.l)}${step(4,'Start','',t&&SEL.l)}</ol>
-  <section class="msec" aria-labelledby="u-c"><h3 class="mstep" id="u-c"><span class="hand">1</span> Velg periode</h3><div class="mcats">${CATS.map(x=>{const n=x.themes.filter(ready).length,r=runs(x);
-    return `<button class="mcat${x.id===SEL.c?' sel':''}${x.id===SEL.c&&UA==='c'?' fresh':''}${n?'':' wait'}" data-c="${x.id}" aria-pressed="${x.id===SEL.c}">${mico(x)}<span class="mct"><b>${esc(x.n)}</b><span class="small">${x.themes.map(t=>esc(t.n)).join(' · ')}</span>
-      <span class="small mst">${n?`${n} av ${x.themes.length} temaer klare`:'Under faktasjekk'}${r?` · ✓ ${r} ${r===1?'runde':'runder'} gravd`:''}</span></span><svg class="pflag" viewBox="0 0 20 30" aria-hidden="true"><path d="M3 30V2" stroke="currentColor" stroke-width="2.4"/><path d="M3 2l14 5-14 5z" fill="#e0307a"/></svg></button>`}).join('')}</div></section>`;
-  if(c)h+=`<section class="msec mpanel${UA==='c'?' fresh':''}" id="u-t" aria-labelledby="u-th"><h3 class="mstep" id="u-th"><span class="hand">2</span> Velg tema i ${esc(c.n.toLowerCase())}</h3><div class="folders">${c.themes.map(x=>{
-    if(!ready(x))return `<div class="folder off" aria-disabled="true"><span class="ftab">${esc(x.n)}</span><div class="fbody"><span class="small">Under faktasjekk. Ingen publiserte spørsmål ennå, så temaet kan ikke spilles.</span></div></div>`;
-    const ids=Object.values(x.lv).flatMap(pub),eras=(e=>e.size===1?[...e]:[])(new Set(ids.map(id=>Q[id].era))),regs=[...new Set(ids.map(id=>Q[id].region))].slice(0,2),lvs=Object.keys(LV).filter(l=>pub(x.lv[l]).length);
-    return `<button class="folder${x.id===SEL.t?' sel':''}" data-t="${x.id}" aria-pressed="${x.id===SEL.t}"><span class="ftab">${esc(x.n)}</span><span class="fbody"><span>${esc(x.d)}</span>
-      <span class="small fmeta">${[...eras,...regs].map(esc).join(' · ')}</span><span class="small"><b>${lvs.map(l=>LV[l].n).join(' · ')}</b> · ${nQ(x)} publiserte spørsmål</span></span></button>`}).join('')}</div></section>`;
+  <div class="ubar"><div class="utabs" role="tablist" aria-label="Bla etter">${Object.keys(TABS).map(k=>`<button role="tab" data-tab="${k}" aria-selected="${k===UTAB}">${TABS[k]}</button>`).join('')}</div>
+   <p class="small ucount"><b>${rounds}</b> ferdige runder å velge mellom · <b>${dug}</b> gravd av deg</p></div>
+  <div class="ufilt"><span class="small">Nivå</span><div class="chips">${chip('l','','Alle')}${Object.keys(LV).map(k=>chip('l',k,LV[k].n)).join('')}</div>
+   <span class="small">Status</span><div class="chips">${chip('s','','Alle')}${chip('s','ny','Nye')}${chip('s','klar','Ikke fullført')}${chip('s','done','Fullført')}${chip('s','dev','Under utvikling')}</div></div>
+  <ol class="msteps" aria-label="Valgene dine">${step(1,TABS[UTAB],c?.n,!c)}${step(2,'Tema',t?.n,c&&!t)}${step(3,'Nivå',SEL.l&&t?LV[SEL.l].n:'',t&&!SEL.l)}${step(4,'Start','',t&&SEL.l)}</ol>
+  <section class="msec" aria-labelledby="u-c"><h3 class="mstep" id="u-c"><span class="hand">1</span> Velg ${TABS[UTAB].toLowerCase()} <span class="small muted mtd">${TABD[UTAB]}</span></h3>
+  <div class="mcats">${cats.map(x=>{const n=x.themes.filter(ready).length,r=x.themes.reduce((a,y)=>a+tLv(y).filter(l=>res[`theme:${y.id}:${l}`]).length,0),nn=x.themes.filter(y=>tStat(y,res)==='ny').length;
+    return `<button class="mcat${x.id===SEL.c?' sel':''}${x.id===SEL.c&&UA==='c'?' fresh':''}${n?'':' wait'}" data-c="${x.id}" aria-pressed="${x.id===SEL.c}">${mico(x)}<span class="mct"><b>${esc(x.n)}</b><span class="small">${x.themes.length?x.themes.map(y=>esc(y.n)).join(' · '):esc(x.plan||'')}</span>
+      <span class="small mst">${n?`${n} av ${x.themes.length} temaer klare`:x.themes.length?'Under faktasjekk':'Under utvikling'}${nn?` · ${nn} nye`:''}${r?` · ✓ ${r} ${r===1?'runde':'runder'} gravd`:''}</span></span><svg class="pflag" viewBox="0 0 20 30" aria-hidden="true"><path d="M3 30V2" stroke="currentColor" stroke-width="2.4"/><path d="M3 2l14 5-14 5z" fill="#e0307a"/></svg></button>`}).join('')||'<p class="muted">Ingen treff med disse filtrene.</p>'}</div></section>`;
+  if(c){const ths=c.themes.filter(x=>!UF.l&&!UF.s||tOk(x));
+    h+=`<section class="msec mpanel${UA==='c'?' fresh':''}" id="u-t" aria-labelledby="u-th"><h3 class="mstep" id="u-th"><span class="hand">2</span> Velg tema i ${esc(c.n.toLowerCase())}</h3>${c.plan?`<p class="small muted">${esc(c.plan)}</p>`:''}<div class="folders">${ths.map(x=>{const s_=tStat(x,res),from=x.cat!==c?`Fra ${esc(x.cat.n.toLowerCase())} · `:'';
+    if(!ready(x))return `<div class="folder off" aria-disabled="true"><span class="ftab">${esc(x.n)}</span><div class="fbody"><span>${badge(s_)}</span><span class="small">${esc(x.d||'')}</span><span class="small">${s_==='dev'?'Spørsmålene skrives og faktasjekkes. Temaet kan ikke spilles ennå.':'Ingen publiserte spørsmål ennå, så temaet kan ikke spilles.'}</span></div></div>`;
+    const ids=Object.values(x.lv).flatMap(pub),eras=(e=>e.size===1?[...e]:[])(new Set(ids.map(id=>Q[id].era))),regs=[...new Set(ids.map(id=>Q[id].region))].slice(0,2);
+    return `<button class="folder${x.id===SEL.t?' sel':''}" data-t="${x.id}" aria-pressed="${x.id===SEL.t}"><span class="ftab">${esc(x.n)}</span><span class="fbody"><span>${badge(s_)}</span><span>${esc(x.d)}</span>
+      <span class="small fmeta">${from}${[...eras,...regs].map(esc).join(' · ')}</span><span class="small"><b>${tLv(x).map(l=>LV[l].n).join(' · ')}</b> · ${nQ(x)} publiserte spørsmål</span></span></button>`}).join('')||(c.themes.length?'<p class="muted">Ingen temaer her passer filtrene.</p>':`<div class="folder off" aria-disabled="true"><span class="ftab">${esc(c.n)}</span><div class="fbody"><span>${badge('dev')}</span><span class="small">Ingen kvalitetssikrede spørsmål ennå, så ${esc(c.n.toLowerCase())} kan ikke spilles.</span></div></div>`)}</div></section>`}
   if(t)h+=`<section class="msec mpanel${UA==='t'?' fresh':''}" id="u-l" aria-labelledby="u-lh"><h3 class="mstep" id="u-lh"><span class="hand">3</span> Velg nivå</h3><div class="mlvls" role="radiogroup" aria-label="Vanskelighetsgrad">${Object.keys(LV).map(k=>{const n=pub(t.lv[k]).length,p=res[`theme:${t.id}:${k}`];
     return `<button class="mlvl${k===SEL.l?' sel':''}" role="radio" data-l="${k}" aria-checked="${k===SEL.l}" ${n<1?'disabled':''}><svg viewBox="0 0 30 44" aria-hidden="true"><rect x="0" y="12" width="30" height="32" rx="3" fill="#86664a"/><rect x="0" y="8" width="30" height="6" fill="var(--grass,#6f8a3a)"/><rect class="lst" x="12" y="${2+STICK[k]*22}" width="6" height="16" fill="#c81e63"/></svg>
-      <span><b>${LV[k].n}</b><span>${LVD[k]}</span><span class="small muted">${n?`${n} spørsmål på nivået${n<ROUND?`, fylles opp til ${ROUND} fra nærliggende nivå eller tema`:''}`:'Under faktasjekk – for få spørsmål med stor nok svarbank'}${p?` · første forsøk: ${depthTxt(p.total)}`:''}</span></span></button>`}).join('')}</div>
+      <span><b>${LV[k].n}</b><span>${LVD[k]}</span><span class="small muted">${n?`${n} spørsmål på nivået${n<ROUND?`, fylles opp til ${ROUND} fra nærliggende nivå eller tema`:''}`:'Under utvikling – ingen spørsmål på dette nivået ennå'}${p?` · første forsøk: ${depthTxt(p.total)}`:''}</span></span></button>`}).join('')}</div>
     <p class="small muted mnote">Nivået sier hvor krevende det er å finne et gyldig svar. Poengene avhenger bare av hvor sjeldent svaret ditt er.</p>
     ${SEL.l?`<div class="mgo${UA==='l'?' fresh':''}" id="u-g"><div><span class="small">Klar til å grave</span><b>${esc(c.n)} › ${esc(t.n)} › ${LV[SEL.l].n}</b><span class="small muted">${ROUND} spørsmål · 25 sekunder per spørsmål · feil gjetning koster 3 sekunder</span></div><button class="btn pri big" id="u-go">Start utgravningen</button></div>`:''}</section>`;
   {const a=activeRun();if(a&&a.kind!=='daily')h=`<div class="mresume"><span>Du har en runde i gang: <b>${esc(runDef(a).label)}</b> · spørsmål ${a.i+1} av ${runDef(a).qs.length}</span><button class="btn pri" id="u-res">Fortsett runden</button></div>`+h}
@@ -8853,8 +8968,10 @@ function rUtforsk(focus){
   const lift=fn=>{if(RM)return fn();document.body.classList.add('lift');setTimeout(()=>{document.body.classList.remove('lift');fn()},260)};
   $('#u-daily').onclick=()=>lift(()=>$('#start-daily').click());
   const go=(a,id,sel)=>{UA=a;rUtforsk(sel);UA='';const e=$(id);if(e){const r=e.getBoundingClientRect();if(r.top>innerHeight*.75||r.top<60)e.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})}};
+  el.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{UTAB=b.dataset.tab;SEL={c:null,t:null,l:null};rUtforsk(`[data-tab="${UTAB}"]`)});
+  el.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{const[k,v]=b.dataset.f.split(':');UF[k]=v;if(k==='l'&&SEL.t)SEL.l=v&&tLv(THEME[SEL.t]).includes(v)?v:SEL.l;rUtforsk(`[data-f="${k}:${v}"]`)});
   el.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{SEL={c:b.dataset.c,t:null,l:null};go('c','#u-t',`[data-c="${b.dataset.c}"]`)});
-  el.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{SEL={...SEL,t:b.dataset.t,l:null};go('t','#u-l',`[data-t="${b.dataset.t}"]`)});
+  el.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{SEL={...SEL,t:b.dataset.t,l:UF.l&&tLv(THEME[b.dataset.t]).includes(UF.l)?UF.l:null};go(SEL.l?'l':'t',SEL.l?'#u-g':'#u-l',`[data-t="${b.dataset.t}"]`)});
   el.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{SEL.l=b.dataset.l;go('l','#u-g',`[data-l="${b.dataset.l}"]`)});
   if(t&&SEL.l)$('#u-go').onclick=()=>lift(()=>start('theme',`${t.id}:${SEL.l}`));
   if(focus)el.querySelector(focus)?.focus({preventScroll:true});
