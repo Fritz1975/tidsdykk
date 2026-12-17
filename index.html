@@ -382,6 +382,16 @@ nav a.navacc{margin-left:6px;background:var(--acc);color:#fff;opacity:1;font-wei
 .dist .dme{stroke:#e8553f;stroke-width:3;stroke-dasharray:10 6}.dist .dmeh{fill:#e8553f55}.dist .dmec{fill:#fff;stroke:#c8402e;stroke-width:4}
 .dist .dpill{fill:#10162dcc;stroke:#e9e2cf88;stroke-width:1.5}.dist .dpt{font:800 14px system-ui;fill:#f3d27a}
 .dleg{display:flex;align-items:center;gap:8px;font-weight:700;margin:10px 0 0}.lg{width:14px;height:14px;border-radius:50%;display:inline-block}.lg.me{background:#fff;border:4px solid #c8402e;box-sizing:border-box}.lg.ot{background:#f6dc8c;margin-left:12px;box-shadow:0 0 0 3px #f6dc8c44}
+
+.hact{display:inline-flex!important;align-items:center;flex-wrap:wrap;gap:8px 10px;margin:10px 0 0!important;padding:8px 16px 8px 12px;border-radius:99px;background:color-mix(in srgb,#0b1024 55%,transparent);box-shadow:inset 0 0 0 1px #f3d27a44;font-size:16px!important;font-weight:700;color:#f4ead2!important;opacity:1!important}
+.hact .hn{font-size:24px;line-height:1;color:#f3d27a;font-variant-numeric:tabular-nums;display:inline-block}
+.hact .hn.pop{animation:hpop .5s cubic-bezier(.3,1.6,.5,1)}
+.hact .live{width:10px;height:10px;border-radius:50%;background:#ff6b8a;box-shadow:0 0 0 0 #ff6b8a99;animation:hlive 1.8s infinite}
+.hact .lamps{display:inline-flex;gap:4px;align-items:center}.hact .lamps i{width:7px;height:7px;border-radius:50%;background:#f6dc8c;box-shadow:0 0 6px 1px #f6dc8caa;opacity:0;animation:hlamp .4s var(--d) forwards}.hact .lamps em{font-style:normal;color:#f3d27a;font-size:13px}
+@keyframes hlive{70%{box-shadow:0 0 0 9px #ff6b8a00}100%{box-shadow:0 0 0 0 #ff6b8a00}}
+@keyframes hpop{40%{transform:scale(1.35)}}
+@keyframes hlamp{from{opacity:0;transform:scale(.2)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.hact .live,.hact .hn.pop{animation:none}.hact .lamps i{animation:none;opacity:1}}
 </style>
 </head>
 <body>
@@ -2518,8 +2528,15 @@ async function syncProgress(){S.conflict=null;
   if(!local){PKEYS.forEach(k=>{if(data.progress[k]!=null)st.set(k,data.progress[k])});st.set('profile',{name:data.name,hidden:data.hidden});st.set('sbuid',sbUid);return}
   S.conflict=data;if(S.view==='venner')rVenner()}
 async function sendDaily(r){if(!BACKEND)return;try{const s=await BACKEND.submit(today.d,r);st.set('sent:'+today.d,s||1);if(S.view==='resultat')rBoard();homeAct();await BACKEND.push()}catch(e){console.warn('Kunne ikke sende resultatet',e)}}
-function homeAct(){const el=$('#h-act');if(!el||!BACKEND)return;BACKEND.activity(today.d).then(a=>{el.hidden=false;
-  el.textContent=a.done?`${fmt(a.done)} har spilt dagens utgravning i dag`:'Ingen har fullført dagens utgravning ennå – bli den første.'}).catch(()=>{el.hidden=true})}
+let actN=0,actT=0;
+function homeAct(){const el=$('#h-act');if(!el||!BACKEND)return;clearTimeout(actT);actT=setTimeout(homeAct,60000);
+  BACKEND.activity(today.d).then(a=>{el.hidden=false;const n=a.done,from=actN;actN=n;
+    if(!n){el.innerHTML='<span class="live"></span><span>Ingen har fullført dagens utgravning ennå – bli den første!</span>';return}
+    const lamps=Math.min(n,14);
+    el.innerHTML=`<span class="live" aria-hidden="true"></span><b class="hn">${fmt(RM?n:from)}</b><span>${n===1?'har':'har'} spilt dagens utgravning i dag</span><span class="lamps" aria-hidden="true">${[...Array(lamps)].map((_,i)=>`<i style="--d:${i*70}ms"></i>`).join('')}${n>lamps?'<em>+</em>':''}</span>`;
+    el.setAttribute('aria-label',`${n} har spilt dagens utgravning i dag`);
+    if(RM||from===n)return;const t0=performance.now(),D=1100,hn=el.querySelector('.hn');
+    const step=t=>{const k=Math.min(1,(t-t0)/D),e=1-(1-k)**3;hn.textContent=fmt(Math.round(from+(n-from)*e));if(k<1)requestAnimationFrame(step);else{hn.classList.remove('pop');void hn.offsetWidth;hn.classList.add('pop')}};requestAnimationFrame(step)}).catch(()=>{el.hidden=true})}
 function navAcc(){const a=$('#nav-acc');if(!a)return;a.hidden=!BACKEND;const u=BACKEND?.user();a.textContent=u&&!u.is_anonymous?'Konto':'Logg inn'}
 function accountHTML(){if(!BACKEND)return `<p class="small">Innlogging er ikke tilgjengelig i denne versjonen. Du kan spille uten konto – progresjonen ligger i denne nettleseren.</p>`;
   const u=BACKEND.user();if(S.conflict)return `<div class="rnote" role="status"><b>Kontoen har annen lagret progresjon enn denne nettleseren.</b> Hvilken vil du beholde? Den andre blir erstattet.</div>
