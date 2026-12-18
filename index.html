@@ -11794,8 +11794,8 @@ const THEME={};for(const c of CATS)for(const t of c.themes)if(!t.ref){t.cat=c;TH
 for(const c of CATS)c.themes=c.themes.map(t=>t.ref?THEME[t.ref]:t);
 console.assert(CATS.every(c=>c.themes.every(Boolean)),'Ukjent temareferanse');
 
-/* Publiseringskontroll: stopper temaer som ikke oppfyller kravene */
-setTimeout(()=>{for(const t of Object.values(THEME))if(t.lv){const seen=new Set();for(const[l,ids]of Object.entries(t.lv))for(const id of ids){
+/* Publiseringskontroll: tar ~9 s, så den kjører bare med ?sjekk i adressen (ikke for vanlige besøkende) */
+if(/[?&]sjekk/.test(location.search))setTimeout(()=>{for(const t of Object.values(THEME))if(t.lv){const seen=new Set();for(const[l,ids]of Object.entries(t.lv))for(const id of ids){
   const qo=Q[id];if(!qo){console.error('Mangler spørsmål',id);continue}
   console.assert(!seen.has(id),'Samme spørsmål på to nivåer',id);seen.add(id);
   console.assert(qo.a.filter(a=>a.keys.length).length===qo.a.length,'Svar uten nøkler',id)
