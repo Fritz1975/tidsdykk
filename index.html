@@ -507,9 +507,8 @@ html{touch-action:manipulation}.fbn{font-weight:600;margin:8px 0 2px}
    <div class="xtext">
     <p class="ftag"><span>Dagens felt</span><b id="h-theme"></b></p>
     <h1 class="xh">Dagens utgravning</h1>
-    <div class="xbtns"><button class="btn pri big xgo" id="start-daily">Start dagens utgravning</button><a class="btn xsec" href="#utforsk">Velg tema og nivå</a></div>
+    <div class="xbtns"><button class="btn pri big xgo" id="start-daily">Start dagens utgravning</button></div>
     <div class="xbadges" id="h-badges"></div>
-    <p class="small xsub"><span id="h-date"></span> · <a href="#lag">Graveteam – spill sammen</a> · <a href="#duell">Graveduell – én mot én</a></p>
     <p class="small xsub hact" id="h-act" hidden></p>
     <p class="hres" id="h-res" hidden></p>
    </div>
@@ -12111,7 +12110,7 @@ function rHome(){homeAct();{const a=activeRun(),el=$('#h-res');el.hidden=!a||a.k
   const def=runDef({kind:'daily',key:today.d}),res=st.get('res',{})['daily:'+today.d],best=st.get('best',0),k=streakInfo(),m=meters(st.get('career',0));
   $('#h-theme').textContent=today.theme;
   const tomorrow=DAILY.some(d=>d.d===dayAdd(todayKey,1));
-  $('#h-date').textContent=`Utgravning nr. ${today.n} · ${dlabel(today.d)}`+(today.d!==todayKey?' (demorunde)':'')+(tomorrow?' · Nytt felt åpner ved midnatt':'');
+  if($('#h-date'))$('#h-date').textContent=`Utgravning nr. ${today.n} · ${dlabel(today.d)}`+(today.d!==todayKey?' (demorunde)':'')+(tomorrow?' · Nytt felt åpner ved midnatt':'');
   {const a=activeRun();$('#start-daily').textContent=res?'Se dagens utgravning':a?.kind==='daily'?`Fortsett dagens utgravning · ${a.i+1} av ${runDef(a).qs.length}`:'Start dagens utgravning'}
   $('#h-badges').innerHTML=[k.n?`<span class="xb">🔥 ${k.n} ${k.n===1?'dags':'dagers'} streak</span>`:'<span class="xb">🚩 Start en streak i dag</span>',
     res?`<span class="xb">⛏ I dag: ${depthTxt(res.total)}</span>`:'',best?`<span class="xb">Dypeste graving: ${depthTxt(best)}</span>`:''].join('');
