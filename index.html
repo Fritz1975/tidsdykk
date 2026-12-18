@@ -202,7 +202,8 @@ nav a:hover{background:color-mix(in srgb,var(--ink) 8%,transparent)}
 .xsec{background:color-mix(in srgb,var(--bg) 55%,transparent);border-width:1.5px}
 .xbadges{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
 .xb{display:inline-flex;gap:6px;align-items:center;padding:4px 11px;border-radius:99px;background:color-mix(in srgb,var(--bg) 70%,transparent);border:1px solid var(--line);font-size:14px;font-weight:600}
-.xsub{margin:12px 0 0;color:var(--mut)}
+.xsub{margin:12px 0 0;color:var(--mut)}.xlamp{animation:xlamp 3s ease-in-out infinite alternate}@keyframes xlamp{to{opacity:.14}}@media (prefers-reduced-motion:reduce){.xlamp{animation:none}}
+
 .xln{font:700 18px Caveat,cursive;fill:#fff6e2;opacity:.9}.xlp{font:600 10px Archivo,sans-serif;fill:#fff6e2;opacity:.75}.xtt{font:700 17px Caveat,cursive;fill:#17254a}
 .flake{animation:fall 10s linear infinite;opacity:.9}@keyframes fall{from{transform:translate(0,-20px)}to{transform:translate(30px,660px)}}
 .star{animation:twinkle 4s ease-in-out infinite}@keyframes twinkle{50%{opacity:.3}}
@@ -12085,6 +12086,20 @@ function heroSVG(mob,def,res){
   s+=`<path class="spoil" d="M${t1+8} ${f(G(t1+40))}q${mob?22:40}-${mob?20:34} ${mob?44:84} 0z" fill="#6e4a2c"/>
    ${[t0-6,t1+6].map((x,i)=>`<path d="M${x} ${f(G(x))}V${f(G(x)-(mob?34:50))}" stroke="#17254a" stroke-width="2"/><path class="flag" style="animation-delay:${-i*.7}s" d="M${x} ${f(G(x)-(mob?34:50))}l${mob?16:22} 5-${mob?16:22} 6z" fill="#e0307a"/>`).join('')}
    <path d="M${t0-6} ${f(G(t0)-(mob?20:30))}L${t1+6} ${f(G(t1)-(mob?20:30))}" stroke="#f6ecd4" stroke-width="1" opacity=".8"/>`;
+  // venstre del av feltet: leir med trillebår, funnkasser, sold, lykt og grantrær (bare stor skjerm)
+  if(!mob){const V=SK.season==='vinter',lit=SK.phase!=='dag',g=G(100);
+    const fir=(x,k)=>`<g transform="translate(${x} ${g}) scale(${k})"><rect x="-3" y="-10" width="6" height="10" fill="#5a3b22"/><path d="M0-78L-20-38H-9L-26-10H26L9-38H20Z" fill="#2f5a43" stroke="#17254a" stroke-width="1.2"/>${V?'<path d="M0-78L-11-56Q-4-52 0-56Q5-52 11-56Z M-14-38Q-5-33 0-37Q6-33 14-38L9-44Q3-40 0-43Q-4-40-9-44Z" fill="#fbfdff"/>':''}</g>`;
+    s+=`${fir(36,1)}${fir(78,.72)}
+    <g transform="translate(150 ${g})"><circle cx="-34" cy="-11" r="11" fill="#3a3f47" stroke="#17254a" stroke-width="1.5"/><circle cx="-34" cy="-11" r="3" fill="#9aa3ad"/>
+     <path d="M-30-14L34-8" stroke="#8a5a2b" stroke-width="3.5" stroke-linecap="round"/><path d="M10-10L14 0M26-9L28 0" stroke="#8a5a2b" stroke-width="3"/>
+     <path d="M-40-34H22L10-12H-26Z" fill="#c8524a" stroke="#17254a" stroke-width="1.5"/><path d="M-36-34Q-12-50 18-34Z" fill="#6e4a2c"/>${V?'<path d="M-32-37Q-12-49 12-37Q-10-42-32-37Z" fill="#fbfdff"/>':''}</g>
+    <g transform="translate(248 ${g})"><rect x="0" y="-26" width="46" height="26" fill="#b98a52" stroke="#17254a" stroke-width="1.3"/><rect x="6" y="-50" width="40" height="24" fill="#c99a5e" stroke="#17254a" stroke-width="1.3"/>
+     <path d="M0-13H46M6-38H46" stroke="#17254a" stroke-opacity=".35"/><rect x="14" y="-20" width="20" height="8" fill="#f6ecd4" stroke="#17254a" stroke-width=".6"/><rect x="18" y="-46" width="20" height="8" fill="#f6ecd4" stroke="#17254a" stroke-width=".6"/>
+     <path d="M16-50l6-9 10 3 4 6z" fill="#b5651d" stroke="#17254a" stroke-width="1"/>${V?'<path d="M6-50h40v-3q-20-4-40 0z" fill="#fbfdff"/>':''}</g>
+    <g transform="translate(360 ${g})"><path d="M-30 0l8-26M30 0l-8-26M-22 0l6-26M22 0l-6-26" stroke="#8a5a2b" stroke-width="2.5"/><rect x="-36" y="-32" width="72" height="8" rx="2" fill="#a77b48" stroke="#17254a" stroke-width="1.2"/>
+     <path d="M-32-28h64" stroke="#17254a" stroke-dasharray="2 3" stroke-opacity=".6"/><path d="M-20-32q20-10 40 0z" fill="#6e4a2c"/>${V?'<path d="M-36-32h72v-3q-36-5-72 0z" fill="#fbfdff"/>':''}</g>
+    <g transform="translate(470 ${g})"><path d="M0 0V-70M0-70h16" stroke="#17254a" stroke-width="2.5" fill="none"/>
+     ${lit?'<circle class="xlamp" cx="16" cy="-52" r="26" fill="#ffcf6b" opacity=".28"/>':''}<path d="M16-70v6" stroke="#17254a" stroke-width="1.5"/><rect x="9" y="-64" width="14" height="18" rx="3" fill="${lit?'#ffd77a':'#e8e0c8'}" stroke="#17254a" stroke-width="1.5"/><path d="M8-64h16M8-46h16" stroke="#17254a" stroke-width="2"/></g>`}
   if(!mob)s+=`<g transform="translate(846 ${f(G(846))})"><path d="M-12 0l3-22h18l3 22z" fill="#9aa3ad" stroke="#17254a" stroke-width="1.2"/><path d="M-10-14h20" stroke="#17254a" opacity=".5"/>
      <ellipse cx="34" cy="-3" rx="20" ry="4" fill="none" stroke="#17254a" stroke-width="1.5"/><path d="M15-3q19 9 38 0" fill="#c9a96a" stroke="#17254a" stroke-width="1.2"/></g>
    <g transform="translate(1160 ${f(G(1190))})"><rect x="0" y="-36" width="78" height="5" fill="#8a5a2b"/><path d="M6-31V0M72-31V0" stroke="#8a5a2b" stroke-width="3"/>
