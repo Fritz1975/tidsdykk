@@ -433,6 +433,7 @@ nav a.navme{display:inline-flex;align-items:center;gap:6px;padding:4px 12px 4px 
 #accmenu a,#accmenu button{display:block;text-align:left;padding:11px 12px;border-radius:10px;color:inherit;text-decoration:none;font:inherit;font-weight:700;background:none;border:0;cursor:pointer}#accmenu a:hover,#accmenu button:hover,#accmenu a:focus-visible,#accmenu button:focus-visible{background:#f4ead21a;outline:none}
 .amhead{margin:2px 12px 8px;display:grid;font-size:14px}.amhead span{opacity:.7;font-size:12px;overflow:hidden;text-overflow:ellipsis}#am-out{border-top:1px solid #f4ead222!important;border-radius:0 0 10px 10px;margin-top:4px;color:#ff9db4!important}
 @media (prefers-reduced-motion:reduce){#auth[open] .apanel,#accmenu{animation:none}}
+.edgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:10px 0}.eds{padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--card) 60%,transparent);display:grid;gap:2px}.eds b{font-size:24px}.eds span{font-size:13px;opacity:.8}.eds.warn b{color:var(--acc)}
 .duwrap{padding-top:6px}body:has(.duhud) header{position:static}.duhud{position:sticky;top:calc(env(safe-area-inset-top) + 6px);z-index:4;display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;margin-top:12px;padding:10px 12px;border-radius:16px;background:color-mix(in srgb,var(--card) 92%,transparent);box-shadow:0 6px 20px #0004}
 .duplate{padding:6px 10px;border-radius:12px;transition:background .25s,box-shadow .25s;min-width:0}.duplate:last-of-type{text-align:right}.duplate.on{background:color-mix(in srgb,var(--acc) 22%,transparent);box-shadow:inset 0 0 0 2px var(--acc)}
 .dunm{display:block;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.duplate.me .dunm{color:var(--acc)}.dupts{font-size:13px;font-variant-numeric:tabular-nums}.dupts b{display:inline-block;font-size:16px}.dupts b.pop{animation:ptspop .5s ease-out}
@@ -1090,11 +1091,18 @@ wrong:'Vi godtar årstall for avgjørende hendelser i norsk polarhistorie. Årst
 
 /* ---------- RUNDER ---------- */
 const DAILY=[
+ {d:'2026-12-31',n:17,theme:'Mennesker før 1800',qs:['b-person', 'b-hersker-af', 'b-person-as', 'n-eids', 'o-hend'],tl:[1500, 1800, 1400, 1814, 1942]},
+ {d:'2026-12-30',n:16,theme:'Vitenskap og oppdagelse',qs:['b-vitenskap', 'g-teori', 'g-islam', 'f-antarktis', 'b-kunstner'],tl:[1700, 1900, 900, 1910, 1600]},
+ {d:'2026-12-29',n:15,theme:'Byer og handel',qs:['b-by', 'by-vare', 'by-sted', 'b-traktat', 'by-mynt'],tl:[1200, 1400, 1300, 1800, 1600]},
+ {d:'2026-12-28',n:14,theme:'Riker som forsvant',qs:['b-rike', 'b-rike-as', 'eg-dronning', 'r-provins', 'by-hansa'],tl:[1500, 1300, -1400, 100, 1400]},
+ {d:'2026-12-27',n:13,theme:'Skrift og tanke',qs:['b-forfatter', 'b-filosof', 'm-skrift', 'v-saga', 'he-filosof'],tl:[1700, 1600, 1220, 1250, -400]},
+ {d:'2026-12-26',n:12,theme:'Slag på fire kontinenter',qs:['b-slag', 'b-slag-as', 'b-slag-af', 'le-general', 'k-norge'],tl:[1500, 1200, 1880, 1700, 1000]},
+ {d:'2026-12-25',n:11,theme:'Herskere og helligdager',qs:['b-hersker', 'he-gud', 'ks-korstog', 'eg-farao', 'b-komponist'],tl:[800, -500, 1100, -1300, 1750]},
  {d:'2026-12-24',n:10,theme:'Hav, is og verdenskrig',qs:['k-sjo', 'f-arktis', 'k-ww1', 'o-sted', 'v-sted'],tl:[1600, 1800, 1916, 1942, 900]},
  {d:'2026-12-23',n:9,theme:'Oppfinnere og eventyrere',qs:['g-trans', 'g-kina', 'g-kvinne', 'f-utl', 'k-napo'],tl:[1850, 800, 1900, 1880, 1810]},
  {d:'2026-12-22',n:8,theme:'Spor etter fortiden',qs:['v-spor', 'r-bygg', 'm-sted', 'r-vei', 'v-rune'],tl:[900, 100, 1250, -200, 1000]},
  {d:'2026-12-21',n:7,theme:'Kroner og troner',qs:['h-brit', 'h-fra', 'h-russ', 'h-hrr', 'h-dyn'],tl:[1500, 1600, 1700, 1200, 1000]},
- {d:'2026-12-20',n:6,theme:'Norge gjennom tusen år',qs:['m-konge', 'm-kirke', 'n-pers', 'o-pers', 'p-person'],tl:[1100, 1200, 1850, 1942, 1910]},
+ {d:'2026-12-20',n:6,theme:'Norge gjennom tusen år',qs:['m-konge', 'n-1814', 'n-pers', 'o-pers', 'p-person'],tl:[1100, 1814, 1850, 1942, 1910]},
  {d:'2026-12-19',n:5,theme:'Gamle guder og store slag',qs:['r-gud', 'v-gud', 'k-antikk', 'k-mid', 'k-ww2'],tl:[-300, 900, -300, 1200, 1942]},
  {d:'2026-12-18',n:4,theme:'Herskere og oppdagere',qs:['r-keiser', 'v-person', 'h-afr', 'g-person', 'f-hend'],tl:[50, 950, 1500, 1750, 1900]},
  {d:'2026-12-17',n:3,theme:'Mennesker og hendelser som flyttet grenser',qs:['oppdager','konge','revolusjon','oldtidsrike','traktat'],tl:[1700,1000,1850,-1500,1800]},
@@ -11697,11 +11705,147 @@ q('hs-betaling',{q:"Nevn noe som har vært brukt som betalingsmiddel ved siden a
 "Silke|||1",
 "Tøy|tekstiler||1",
 "Fjær|||1"]});
+/* ---------- KVALITETSKONTROLL AV SVARBANKENE ----------
+   Hvert svar får en status: godkjent, kandidat, omstridt eller avvist.
+   · godkjent  – skrevet og vurdert redaksjonelt, eller hentet fra Wikidata med spørsmålets kriterier i selve spørringen
+   · kandidat  – hentet fra kategorilister på Wikipedia uten at kriteriene er kontrollert. Godtas foreløpig i spillet, merket som foreløpig,
+                 men teller ikke som godkjent i statistikken
+   · omstridt  – godtas, men med en forklaring på hvorfor det er uenighet
+   · avvist    – fjernes fra fasiten og vises med begrunnelse hvis noen skriver det */
+const QA={kontrollert:0,godkjent:0,kandidat:0,omstridt:0,avvist:0,slatt:0,log:[]};
+// Redaksjonelle avgjørelser etter manuell gjennomgang: [spørsmål, svar, status, begrunnelse]
+const REVIEW=[
+ ['m-kirke','Stavkirkeprekenen','avvist','En preken (tekst) fra 1100-tallet, ikke en kirke'],
+ ['m-kirke','Øystre Slidre','avvist','En kommune, ikke en kirke'],
+ ['m-kirke','Fantoft stavkirke','avvist','Den middelalderske kirka brant i 1992. Den som står i dag, er en kopi'],
+ ['m-kirke','Kvernes stavkirke','avvist','Bygd rundt 1630, altså etter middelalderen'],
+ ['m-kirke','Fåvang kirke','omstridt','Bygd rundt 1630 av materialer fra en eldre stavkirke. Selve kirka er ikke fra middelalderen'],
+ ['m-kirke','Vågå kirke','omstridt','Bygd 1625–27 med deler fra middelalderens stavkirke'],
+ ['m-kirke','Greensted Church','omstridt','Engelsk tømmerkirke fra middelalderen som noen regner som stavbygd. Ikke en norsk stavkirke'],
+ ['m-kirke','Vang stavkirke','godkjent','Middelaldersk stavkirke fra Vang i Valdres, flyttet til Karpacz i Polen på 1840-tallet'],
+ ['m-kirke','Hedared stavkirke','godkjent','Sveriges eneste bevarte stavkirke fra middelalderen'],
+ ...['Flesberg','Grip','Haltdalen','Hedalen','Hegge','Høre','Høyjord','Lomen','Nore','Rollag','Rødven','Uvdal','Øye'].map(n=>['m-kirke',n+' stavkirke','godkjent','En av de bevarte stavkirkene fra middelalderen']),
+];
+function audit(){
+  const rv={};for(const[id,n,s,w]of REVIEW)(rv[id]||={})[n]={s,w};
+  for(const qo of Object.values(Q)){if(qo.bank)continue;
+    const qw=new Set(norm(qo.q).split(' ').flatMap(w=>[w,w.replace(/(ene|er|en|et|e)$/,'')].filter(x=>x.length>=4))),keep=[],wordQ=/\b(ord|begrep|ting)\b/i.test(qo.q);
+    for(const a of qo.a){
+      a.st=a.ext?'kandidat':'godkjent';if(a.note)a.st='omstridt';
+      const r=rv[qo.id]?.[a.name];
+      if(r){a.st=r.s;if(r.s==='omstridt')a.note=r.w;else if(r.s==='godkjent'){a.why=a.why&&!/^Kandidat fra/.test(a.why)?a.why:r.w;a.ok=1}}
+      // Generelt kategorinavn: alle ordene i svaret står i selve spørsmålet («Stavkirke» på «Nevn en stavkirke …»)
+      const nw=norm(a.name).split(' ');
+      const stem=w=>{const s=w.replace(/(ene|er|en|et|e)$/,'');return s.length>=4?s:w};
+      if(!r&&!wordQ&&!/^\d+$/.test(a.name)&&nw.length<=2&&nw.every(w=>qw.has(w)||qw.has(stem(w))))a.st='avvist',a.why='Generelt kategorinavn, ikke ett bestemt svar';
+      if(a.st==='avvist'){QA.avvist++;QA.log.push([qo.id,a.name,r?.w||a.why]);(qo.rej||=[]).push({name:a.name,key:norm(a.name),why:r?.w||a.why});continue}
+      // Samme historiske objekt registrert to ganger: navnet til det ene er en skrivemåte av det andre
+      const twin=keep.find(b=>b.keys.includes(norm(a.name))&&a.keys.includes(norm(b.name)));
+      if(twin){for(const k of a.keys)if(!twin.keys.includes(k))twin.keys.push(k);twin.pct=Math.max(twin.pct,a.pct);QA.slatt++;QA.log.push([qo.id,a.name,'slått sammen med '+twin.name]);continue}
+      keep.push(a)}
+    qo.a=keep;
+    for(const a of keep){QA[a.st]++;if(a.st!=='kandidat')QA.kontrollert++}}
+}
+
+/* ---------- STORE SVARBANKER (Wikidata) ----------
+   Svarene ligger i banks/*.json, bygd av tools/banker.mjs. Spørsmålets kriterier står i Wikidata-spørringen,
+   og hvert svar har sin egen Wikidata-ID som kilde. Bankene hentes i bakgrunnen og før en runde som trenger dem.
+   Poeng: til det finnes nok spillerdata er sjeldenheten et redaksjonelt anslag ut fra hvor kjent svaret er
+   (antall språk det har Wikipedia-artikkel på). Anslaget er fast, så poengverdiene endres aldri midt i en runde. */
+const BANKRANK=[[25,20,'blant de 25 mest kjente'],[100,10,'blant de 100 mest kjente'],[400,3,'blant de 400 mest kjente'],[Infinity,.5,'utenfor de 400 mest kjente']];
+function qb(id,bank,cont,n,o){q(id,{...o,a:[]});Object.assign(Q[id],{bank,cont,bankN:n,status:'publisert',checked:'mot Wikidata-kriterier'})}
+let BANKS_OK=0;const BANKP={};
+function loadBank(b){return BANKP[b]||=fetch('banks/'+b+'.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{
+  for(const qo of Object.values(Q)){if(qo.bank!==b)continue;
+    const rows=d.a.filter(x=>!qo.cont||(x[6]||'').split(' ').includes(qo.cont));
+    qo.a=rows.map((x,i)=>{const R=BANKRANK.find(t=>i<t[0]);return{name:x[1],keys:x[2].split(';'),why:x[3],pct:R[1],rank:i+1,rankTxt:R[2],src:'wd:'+x[0],st:'godkjent',y:x[5],s:x[4]}});
+    qo.amb=d.amb;qo.def=d.def;qo.made=d.made;qo.uniq=qo.a.length;qo.variants=qo.a.reduce((s,a)=>s+a.keys.length,0);qo.loaded=1}
+  if(S.view==='resultat'&&S.run)show('resultat')}).catch(e=>{delete BANKP[b];throw e})}
+const bankIds=ids=>[...new Set(ids.map(id=>Q[id]?.bank).filter(Boolean))];
+const needQs=ids=>Promise.all(bankIds(ids).map(loadBank));
+const allBanks=()=>needQs(Object.keys(Q));
+
+const WDCHK={n:6362,funnet:6338,avvist:9,dato:'2026-12-18'},WDREJ=[["slag","2. divisjon","avvist","En militær avdeling, ikke et slag – automatisk typekontroll mot Wikidata"],["slag","4. divisjon","avvist","En militær avdeling, ikke et slag – automatisk typekontroll mot Wikidata"],["slag","5. divisjon","avvist","En militær avdeling, ikke et slag – automatisk typekontroll mot Wikidata"],["slag","Den spanske armada","omstridt","En flåte og et felttog i 1588 – ikke ett enkelt slag, men brukes ofte om sjøslagene mot England"],["k-ww2","2. divisjon","avvist","En militær avdeling, ikke et slag – automatisk typekontroll mot Wikidata"],["k-ww2","4. divisjon","avvist","En militær avdeling, ikke et slag – automatisk typekontroll mot Wikidata"],["k-ww2","5. divisjon","avvist","En militær avdeling, ikke et slag – automatisk typekontroll mot Wikidata"],["k-norge","2. divisjon","avvist","En militær avdeling, ikke et slag – automatisk typekontroll mot Wikidata"],["k-norge","4. divisjon","avvist","En militær avdeling, ikke et slag – automatisk typekontroll mot Wikidata"],["k-norge","5. divisjon","avvist","En militær avdeling, ikke et slag – automatisk typekontroll mot Wikidata"]];
+REVIEW.push(...WDREJ);
+/* ---------- REDAKTØR: samlet oversikt, kvalitetsrapport og import ---------- */
+function edStats(){const V=Object.values(Q),A=V.flatMap(q=>q.bank&&q.cont?[]:q.a);let dup=0;  // verdensdelspørsmål er utdrag av de globale bankene og telles ikke to ganger
+  for(const q of V){const m=new Map();for(const a of q.a)for(const k of a.keys)m.set(k,a);for(const a of q.a){const o=m.get(norm(a.name));if(o&&o!==a)dup++}}
+  const thin=Object.values(THEME).filter(t=>!t.lv||Object.keys(LV).some(l=>!pub(t.lv[l]).length)).length;
+  return{spm:V.length,fakta:V.filter(q=>q.checked).length,godkj:A.filter(a=>a.st==='godkjent').length,omstr:A.filter(a=>a.st==='omstridt').length,
+    kand:A.filter(a=>a.st==='kandidat').length,vari:A.reduce((s,a)=>s+a.keys.length,0),utenKilde:A.filter(a=>!a.src&&a.st!=='kandidat').length,dup,
+    meldt:st.get('appeals',[]).length,thin,ulastet:V.filter(q=>q.bank&&!q.loaded).length}}
+function edOverviewHTML(){const s=edStats(),box=(n,t,warn)=>`<div class="eds${warn?' warn':''}"><b>${fmt(n)}</b><span>${t}</span></div>`;
+  const kirke=QA.log.filter(l=>l[0]==='m-kirke'),rv=REVIEW.filter(r=>r[0]==='m-kirke');
+  return `<div class="card"><h3 style="margin-top:0">Innholdsoversikt</h3>
+   ${s.ulastet?`<p class="small">${s.ulastet} spørsmål med store svarbanker er ikke hentet ennå, så tallene under er for lave. <button class="btn" id="ed-banks" type="button">Hent alle svarbanker</button></p>`:''}
+   <div class="edgrid">${box(s.spm,'spørsmål')}${box(s.fakta,'faktasjekkede spørsmål')}${box(s.godkj,'godkjente unike svar')}${box(s.omstr,'omstridte svar')}${box(s.kand,'kandidater (teller ikke som godkjent)',1)}
+    ${box(s.vari,'navnevarianter')}${box(s.utenKilde,'godkjente svar uten egen kilde',1)}${box(s.dup,'mulige duplikater',s.dup)}${box(s.meldt,'innmeldte manglende svar',s.meldt)}${box(s.thin,'temaer som trenger mer innhold',s.thin)}</div>
+   <p class="small muted">Godkjent = redaksjonelt vurdert eller hentet fra Wikidata med spørsmålets kriterier i spørringen. Kandidat = hentet fra lister uten kriteriekontroll; godtas foreløpig i spillet og vises som foreløpig. «Uten egen kilde» er eldre redaksjonelle svar som bare har et generelt SNL-søk som kilde.</p></div>
+  <div class="card" style="margin-top:12px"><h3 style="margin-top:0">Kvalitetsgjennomgang av svarbankene</h3>
+   <p><b>${fmt(QA.kontrollert)}</b> svar kontrollert · <b>${fmt(QA.avvist)}</b> avvist · <b>${fmt(QA.slatt)}</b> slått sammen · <b>${fmt(QA.omstridt)}</b> omstridt · <b>${fmt(QA.kandidat)}</b> venter på vurdering${WDCHK.n?` · ${fmt(WDCHK.funnet)} av ${fmt(WDCHK.n)} kandidater typekontrollert mot Wikidata (${WDCHK.dato})`:''}</p>
+   <details><summary class="small"><b>Eksempel: stavkirker</b> («${esc(Q['m-kirke']?.q||'')}»)</summary><ul class="small">${rv.map(r=>`<li><b>${esc(r[1])}</b> – ${esc(r[2])}: ${esc(r[3])}</li>`).join('')}
+     ${kirke.filter(l=>!rv.some(r=>r[1]===l[1])).map(l=>`<li><b>${esc(l[1])}</b> – avvist: ${esc(l[2])}</li>`).join('')}</ul>
+     <p class="small muted">Etter gjennomgangen har spørsmålet ${Q['m-kirke']?.uniq} svar og ${Q['m-kirke']?.status==='publisert'?'er publisert':'er satt på pause fordi det har færre enn '+MIN+' gyldige svar. Det finnes bare rundt 28 bevarte stavkirker fra middelalderen'}.</p></details>
+   <details><summary class="small">Alle avvisninger og sammenslåinger (${QA.log.length})</summary><ul class="small">${QA.log.slice(0,600).map(l=>`<li>${esc(Q[l[0]]?.q||l[0])}: <b>${esc(l[1])}</b> – ${esc(l[2])}</li>`).join('')}</ul></details></div>`}
+// Import: forhåndsvisning med konflikter før noe legges inn. Alt som importeres, blir kandidater.
+function importParse(t){t=t.trim();if(!t)return[];
+  if(t[0]==='['){const j=JSON.parse(t);return j.map(o=>[String(o.navn||o.name||'').trim(),[].concat(o.varianter||o.aliases||[]).join(';'),o.begrunnelse||o.why||'Importert av redaktør',o.kilde||o.src||''])}
+  return lineParse(t)}
+function importPreview(q,lines){const own=new Map();for(const a of q.a)for(const k of a.keys)own.set(k,a);
+  return lines.map(l=>{const keys=[l[0],...l[1].split(';')].map(norm).filter(Boolean),hits=[...new Set(keys.map(k=>own.get(k)).filter(Boolean))],rj=rejOf(q,l[0]);
+    return{l,kind:!l[0]?'feil':rj?'avvist':hits.length>1?'uklar':hits.length?'slås sammen':'ny',info:rj?rj.why:hits.map(h=>h.name).join(', ')}})}
+
 /* SVARBANK-SLUTT */
+/* BANKSPØRSMÅL-START (generert av tools/bankspm.mjs) */
+qb("b-hersker","hersker","",3002,{q:"Nevn en historisk hersker",tag:"Herskere",era:"før 1900",region:"Hele verden",type:"Navn, gjerne med nummer eller land",src:"herskere",wrong:"Monarker og andre statsoverhoder (konger, dronninger, keisere, sultaner, faraoer, khaner, diktatorer, presidenter o.l.) som døde før 1900. Vi bruker Wikidata til å avgjøre om svaret oppfyller kravet."});
+qb("b-hersker-af","hersker","af",826,{q:"Nevn en historisk hersker fra Afrika",tag:"Herskere",era:"før 1900",region:"Afrika",type:"Navn, gjerne med nummer eller land",src:"herskere",wrong:"Monarker og andre statsoverhoder (konger, dronninger, keisere, sultaner, faraoer, khaner, diktatorer, presidenter o.l.) som døde før 1900. Vi bruker Wikidata til å avgjøre om svaret oppfyller kravet. Verdensdel avgjøres ut fra landet personen, stedet eller hendelsen er knyttet til i Wikidata."});
+qb("b-hersker-as","hersker","as",938,{q:"Nevn en historisk hersker fra Asia",tag:"Herskere",era:"før 1900",region:"Asia",type:"Navn, gjerne med nummer eller land",src:"herskere",wrong:"Monarker og andre statsoverhoder (konger, dronninger, keisere, sultaner, faraoer, khaner, diktatorer, presidenter o.l.) som døde før 1900. Vi bruker Wikidata til å avgjøre om svaret oppfyller kravet. Verdensdel avgjøres ut fra landet personen, stedet eller hendelsen er knyttet til i Wikidata."});
+qb("b-hersker-am","hersker","am",379,{q:"Nevn en historisk hersker fra Amerika",tag:"Herskere",era:"før 1900",region:"Amerika",type:"Navn, gjerne med nummer eller land",src:"herskere",wrong:"Monarker og andre statsoverhoder (konger, dronninger, keisere, sultaner, faraoer, khaner, diktatorer, presidenter o.l.) som døde før 1900. Vi bruker Wikidata til å avgjøre om svaret oppfyller kravet. Verdensdel avgjøres ut fra landet personen, stedet eller hendelsen er knyttet til i Wikidata."});
+qb("b-slag","slag","",2814,{q:"Nevn et slag som fant sted før 1900",tag:"Slag",era:"før 1900",region:"Hele verden",type:"Slagets navn eller sted",src:"slag",wrong:"Slag (væpnede kamper) med kjent dato før 1900. Vi bruker Wikidata til å avgjøre om svaret oppfyller kravet."});
+qb("b-slag-af","slag","af",298,{q:"Nevn et slag i Afrika før 1900",tag:"Slag",era:"før 1900",region:"Afrika",type:"Slagets navn eller sted",src:"slag",wrong:"Slag (væpnede kamper) med kjent dato før 1900. Vi bruker Wikidata til å avgjøre om svaret oppfyller kravet. Verdensdel avgjøres ut fra landet personen, stedet eller hendelsen er knyttet til i Wikidata."});
+qb("b-slag-as","slag","as",703,{q:"Nevn et slag i Asia før 1900",tag:"Slag",era:"før 1900",region:"Asia",type:"Slagets navn eller sted",src:"slag",wrong:"Slag (væpnede kamper) med kjent dato før 1900. Vi bruker Wikidata til å avgjøre om svaret oppfyller kravet. Verdensdel avgjøres ut fra landet personen, stedet eller hendelsen er knyttet til i Wikidata."});
+qb("b-slag-am","slag","am",703,{q:"Nevn et slag i Amerika før 1900",tag:"Slag",era:"før 1900",region:"Amerika",type:"Slagets navn eller sted",src:"slag",wrong:"Slag (væpnede kamper) med kjent dato før 1900. Vi bruker Wikidata til å avgjøre om svaret oppfyller kravet. Verdensdel avgjøres ut fra landet personen, stedet eller hendelsen er knyttet til i Wikidata."});
+qb("b-forfatter","forfatter","",2678,{q:"Nevn en forfatter født før 1900",tag:"Forfattere",era:"født før 1900",region:"Hele verden",type:"Personnavn",src:"forfattere",wrong:"Forfattere, poeter og dramatikere født før 1900. Vi bruker Wikidata til å avgjøre om svaret oppfyller kravet."});
+qb("b-forfatter-af","forfatter","af",295,{q:"Nevn en forfatter fra Afrika født før 1900",tag:"Forfattere",era:"født før 1900",region:"Afrika",type:"Personnavn",src:"forfattere",wrong:"Forfattere, poeter og dramatikere født før 1900. Vi bruker Wikidata til å avgjøre om svaret oppfyller kravet. Verdensdel avgjøres ut fra landet personen, stedet eller hendelsen er knyttet til i Wikidata."});
+qb("b-forfatter-as","forfatter","as",883,{q:"Nevn en forfatter fra Asia født før 1900",tag:"Forfattere",era:"født før 1900",region:"Asia",type:"Personnavn",src:"forfattere",wrong:"Forfattere, poeter og dramatikere født før 1900. Vi bruker Wikidata til å avgjøre om svaret oppfyller kravet. Verdensdel avgjøres ut fra landet personen, stedet eller hendelsen er knyttet til i Wikidata."});
+qb("b-forfatter-am","forfatter","am",824,{q:"Nevn en forfatter fra Amerika født før 1900",tag:"Forfattere",era:"født før 1900",region:"Amerika",type:"Personnavn",src:"forfattere",wrong:"Forfattere, poeter og dramatikere født før 1900. Vi bruker Wikidata til å avgjøre om svaret oppfyller kravet. Verdensdel avgjøres ut fra landet personen, stedet eller hendelsen er knyttet til i Wikidata."});
+qb("b-vitenskap","vitenskap","",2554,{q:"Nevn en vitenskapsperson født før 1900",tag:"Vitenskap",era:"født før 1900",region:"Hele verden",type:"Personnavn",src:"vitenskap",wrong:"Vitenskapspersoner (naturvitere, matematikere, leger som forsket o.l.) født før 1900, altså aktive før 1950. Vi bruker Wikidata til å avgjøre om svaret oppfyller kravet."});
+qb("b-vitenskap-af","vitenskap","af",163,{q:"Nevn en vitenskapsperson fra Afrika født før 1900",tag:"Vitenskap",era:"født før 1900",region:"Afrika",type:"Personnavn",src:"vitenskap",wrong:"Vitenskapspersoner (naturvitere, matematikere, leger som forsket o.l.) født før 1900, altså aktive før 1950. Vi bruker Wikidata til å avgjøre om svaret oppfyller kravet. Verdensdel avgjøres ut fra landet personen, stedet eller hendelsen er knyttet til i Wikidata."});
+qb("b-vitenskap-as","vitenskap","as",775,{q:"Nevn en vitenskapsperson fra Asia født før 1900",tag:"Vitenskap",era:"født før 1900",region:"Asia",type:"Personnavn",src:"vitenskap",wrong:"Vitenskapspersoner (naturvitere, matematikere, leger som forsket o.l.) født før 1900, altså aktive før 1950. Vi bruker Wikidata til å avgjøre om svaret oppfyller kravet. Verdensdel avgjøres ut fra landet personen, stedet eller hendelsen er knyttet til i Wikidata."});
+qb("b-vitenskap-am","vitenskap","am",869,{q:"Nevn en vitenskapsperson fra Amerika født før 1900",tag:"Vitenskap",era:"født før 1900",region:"Amerika",type:"Personnavn",src:"vitenskap",wrong:"Vitenskapspersoner (naturvitere, matematikere, leger som forsket o.l.) født før 1900, altså aktive før 1950. Vi bruker Wikidata til å avgjøre om svaret oppfyller kravet. Verdensdel avgjøres ut fra landet personen, stedet eller hendelsen er knyttet til i Wikidata."});
+qb("b-kunstner","kunstner","",1934,{q:"Nevn en maler eller billedhugger født før 1900",tag:"Kunstnere",era:"født før 1900",region:"Hele verden",type:"Personnavn",src:"kunstnere",wrong:"Malere og billedhuggere født før 1900. Vi bruker Wikidata til å avgjøre om svaret oppfyller kravet."});
+qb("b-kunstner-as","kunstner","as",557,{q:"Nevn en maler eller billedhugger fra Asia født før 1900",tag:"Kunstnere",era:"født før 1900",region:"Asia",type:"Personnavn",src:"kunstnere",wrong:"Malere og billedhuggere født før 1900. Vi bruker Wikidata til å avgjøre om svaret oppfyller kravet. Verdensdel avgjøres ut fra landet personen, stedet eller hendelsen er knyttet til i Wikidata."});
+qb("b-kunstner-am","kunstner","am",785,{q:"Nevn en maler eller billedhugger fra Amerika født før 1900",tag:"Kunstnere",era:"født før 1900",region:"Amerika",type:"Personnavn",src:"kunstnere",wrong:"Malere og billedhuggere født før 1900. Vi bruker Wikidata til å avgjøre om svaret oppfyller kravet. Verdensdel avgjøres ut fra landet personen, stedet eller hendelsen er knyttet til i Wikidata."});
+qb("b-filosof","filosof","",1584,{q:"Nevn en filosof født før 1900",tag:"Filosofer",era:"født før 1900",region:"Hele verden",type:"Personnavn",src:"filosofer",wrong:"Filosofer født før 1900. Vi bruker Wikidata til å avgjøre om svaret oppfyller kravet."});
+qb("b-filosof-af","filosof","af",73,{q:"Nevn en filosof fra Afrika født før 1900",tag:"Filosofer",era:"født før 1900",region:"Afrika",type:"Personnavn",src:"filosofer",wrong:"Filosofer født før 1900. Vi bruker Wikidata til å avgjøre om svaret oppfyller kravet. Verdensdel avgjøres ut fra landet personen, stedet eller hendelsen er knyttet til i Wikidata."});
+qb("b-filosof-as","filosof","as",519,{q:"Nevn en filosof fra Asia født før 1900",tag:"Filosofer",era:"født før 1900",region:"Asia",type:"Personnavn",src:"filosofer",wrong:"Filosofer født før 1900. Vi bruker Wikidata til å avgjøre om svaret oppfyller kravet. Verdensdel avgjøres ut fra landet personen, stedet eller hendelsen er knyttet til i Wikidata."});
+qb("b-filosof-am","filosof","am",390,{q:"Nevn en filosof fra Amerika født før 1900",tag:"Filosofer",era:"født før 1900",region:"Amerika",type:"Personnavn",src:"filosofer",wrong:"Filosofer født før 1900. Vi bruker Wikidata til å avgjøre om svaret oppfyller kravet. Verdensdel avgjøres ut fra landet personen, stedet eller hendelsen er knyttet til i Wikidata."});
+qb("b-komponist","komponist","",1443,{q:"Nevn en komponist født før 1900",tag:"Komponister",era:"født før 1900",region:"Hele verden",type:"Personnavn",src:"komponister",wrong:"Komponister født før 1900. Vi bruker Wikidata til å avgjøre om svaret oppfyller kravet."});
+qb("b-komponist-as","komponist","as",197,{q:"Nevn en komponist fra Asia født før 1900",tag:"Komponister",era:"født før 1900",region:"Asia",type:"Personnavn",src:"komponister",wrong:"Komponister født før 1900. Vi bruker Wikidata til å avgjøre om svaret oppfyller kravet. Verdensdel avgjøres ut fra landet personen, stedet eller hendelsen er knyttet til i Wikidata."});
+qb("b-komponist-am","komponist","am",725,{q:"Nevn en komponist fra Amerika født før 1900",tag:"Komponister",era:"født før 1900",region:"Amerika",type:"Personnavn",src:"komponister",wrong:"Komponister født før 1900. Vi bruker Wikidata til å avgjøre om svaret oppfyller kravet. Verdensdel avgjøres ut fra landet personen, stedet eller hendelsen er knyttet til i Wikidata."});
+qb("b-traktat","traktat","",1002,{q:"Nevn en traktat eller fredsavtale fra før 1950",tag:"Traktater",era:"før 1950",region:"Hele verden",type:"Navnet på avtalen",src:"traktater",wrong:"Traktater og fredsavtaler inngått før 1950. Vi bruker Wikidata til å avgjøre om svaret oppfyller kravet."});
+qb("b-traktat-as","traktat","as",206,{q:"Nevn en traktat eller fredsavtale i Asia fra før 1950",tag:"Traktater",era:"før 1950",region:"Asia",type:"Navnet på avtalen",src:"traktater",wrong:"Traktater og fredsavtaler inngått før 1950. Vi bruker Wikidata til å avgjøre om svaret oppfyller kravet. Verdensdel avgjøres ut fra landet personen, stedet eller hendelsen er knyttet til i Wikidata."});
+qb("b-traktat-am","traktat","am",160,{q:"Nevn en traktat eller fredsavtale i Amerika fra før 1950",tag:"Traktater",era:"før 1950",region:"Amerika",type:"Navnet på avtalen",src:"traktater",wrong:"Traktater og fredsavtaler inngått før 1950. Vi bruker Wikidata til å avgjøre om svaret oppfyller kravet. Verdensdel avgjøres ut fra landet personen, stedet eller hendelsen er knyttet til i Wikidata."});
+qb("b-rike","rike","",1864,{q:"Nevn et historisk rike eller en stat som ikke finnes lenger",tag:"Riker",era:"opphørt før 1950",region:"Hele verden",type:"Rike, stat eller imperium",src:"riker",wrong:"Historiske stater, riker og imperier som opphørte før 1950. Vi bruker Wikidata til å avgjøre om svaret oppfyller kravet."});
+qb("b-rike-af","rike","af",179,{q:"Nevn et historisk rike i Afrika",tag:"Riker",era:"opphørt før 1950",region:"Afrika",type:"Rike, stat eller imperium",src:"riker",wrong:"Historiske stater, riker og imperier som opphørte før 1950. Vi bruker Wikidata til å avgjøre om svaret oppfyller kravet. Verdensdel avgjøres ut fra landet personen, stedet eller hendelsen er knyttet til i Wikidata."});
+qb("b-rike-as","rike","as",711,{q:"Nevn et historisk rike i Asia",tag:"Riker",era:"opphørt før 1950",region:"Asia",type:"Rike, stat eller imperium",src:"riker",wrong:"Historiske stater, riker og imperier som opphørte før 1950. Vi bruker Wikidata til å avgjøre om svaret oppfyller kravet. Verdensdel avgjøres ut fra landet personen, stedet eller hendelsen er knyttet til i Wikidata."});
+qb("b-rike-am","rike","am",80,{q:"Nevn et historisk rike i Amerika",tag:"Riker",era:"opphørt før 1950",region:"Amerika",type:"Rike, stat eller imperium",src:"riker",wrong:"Historiske stater, riker og imperier som opphørte før 1950. Vi bruker Wikidata til å avgjøre om svaret oppfyller kravet. Verdensdel avgjøres ut fra landet personen, stedet eller hendelsen er knyttet til i Wikidata."});
+qb("b-person","person","",2456,{q:"Nevn en historisk person som døde før 1800",tag:"Historiske personer",era:"død før 1800",region:"Hele verden",type:"Personnavn",src:"historiske personer",wrong:"Virkelige personer som døde før 1800. Nålevende og nyere personer teller ikke. Vi bruker Wikidata til å avgjøre om svaret oppfyller kravet."});
+qb("b-person-af","person","af",696,{q:"Nevn en historisk person fra Afrika som døde før 1800",tag:"Historiske personer",era:"død før 1800",region:"Afrika",type:"Personnavn",src:"historiske personer",wrong:"Virkelige personer som døde før 1800. Nålevende og nyere personer teller ikke. Vi bruker Wikidata til å avgjøre om svaret oppfyller kravet. Verdensdel avgjøres ut fra landet personen, stedet eller hendelsen er knyttet til i Wikidata."});
+qb("b-person-as","person","as",944,{q:"Nevn en historisk person fra Asia som døde før 1800",tag:"Historiske personer",era:"død før 1800",region:"Asia",type:"Personnavn",src:"historiske personer",wrong:"Virkelige personer som døde før 1800. Nålevende og nyere personer teller ikke. Vi bruker Wikidata til å avgjøre om svaret oppfyller kravet. Verdensdel avgjøres ut fra landet personen, stedet eller hendelsen er knyttet til i Wikidata."});
+qb("b-person-am","person","am",112,{q:"Nevn en historisk person fra Amerika som døde før 1800",tag:"Historiske personer",era:"død før 1800",region:"Amerika",type:"Personnavn",src:"historiske personer",wrong:"Virkelige personer som døde før 1800. Nålevende og nyere personer teller ikke. Vi bruker Wikidata til å avgjøre om svaret oppfyller kravet. Verdensdel avgjøres ut fra landet personen, stedet eller hendelsen er knyttet til i Wikidata."});
+qb("b-by","by","",828,{q:"Nevn en by som ble grunnlagt før 1500",tag:"Byer",era:"grunnlagt før 1500",region:"Hele verden",type:"Bynavn",src:"byer",wrong:"Byer som er dokumentert grunnlagt før 1500 (kan også være byer som ikke finnes lenger). Vi bruker Wikidata til å avgjøre om svaret oppfyller kravet."});
+qb("b-by-as","by","as",195,{q:"Nevn en by i Asia som ble grunnlagt før 1500",tag:"Byer",era:"grunnlagt før 1500",region:"Asia",type:"Bynavn",src:"byer",wrong:"Byer som er dokumentert grunnlagt før 1500 (kan også være byer som ikke finnes lenger). Vi bruker Wikidata til å avgjøre om svaret oppfyller kravet. Verdensdel avgjøres ut fra landet personen, stedet eller hendelsen er knyttet til i Wikidata."});
+qb("b-kultur","kultur","",482,{q:"Nevn en arkeologisk kultur eller sivilisasjon",tag:"Kulturer",era:"oldtid og forhistorie",region:"Hele verden",type:"Kultur eller sivilisasjon",src:"kulturer",wrong:"Arkeologiske kulturer og historiske sivilisasjoner. Vi bruker Wikidata til å avgjøre om svaret oppfyller kravet."});
+qb("b-kultur-as","kultur","as",75,{q:"Nevn en arkeologisk kultur eller sivilisasjon i Asia",tag:"Kulturer",era:"oldtid og forhistorie",region:"Asia",type:"Kultur eller sivilisasjon",src:"kulturer",wrong:"Arkeologiske kulturer og historiske sivilisasjoner. Vi bruker Wikidata til å avgjøre om svaret oppfyller kravet. Verdensdel avgjøres ut fra landet personen, stedet eller hendelsen er knyttet til i Wikidata."});
+qb("b-kultur-am","kultur","am",61,{q:"Nevn en arkeologisk kultur eller sivilisasjon i Amerika",tag:"Kulturer",era:"oldtid og forhistorie",region:"Amerika",type:"Kultur eller sivilisasjon",src:"kulturer",wrong:"Arkeologiske kulturer og historiske sivilisasjoner. Vi bruker Wikidata til å avgjøre om svaret oppfyller kravet. Verdensdel avgjøres ut fra landet personen, stedet eller hendelsen er knyttet til i Wikidata."});
+/* BANKSPØRSMÅL-SLUTT */
 /* Publiseringskrav: minst MIN unike svar (skrivemåter teller ikke). Spørsmål under kravet settes på pause. */
 const MIN=40;
+audit();
 try{applyEd()}catch(e){console.error('Redaktørendringer kunne ikke brukes',e)}
-for(const qo of Object.values(Q)){qo.uniq=qo.a.length;qo.variants=qo.a.reduce((s,a)=>s+a.keys.length,0);
+for(const qo of Object.values(Q)){for(const a of qo.a)a.st||='kandidat';qo.uniq=qo.a.length;qo.variants=qo.a.reduce((s,a)=>s+a.keys.length,0);
+  if(qo.bank){qo.uniq=qo.bankN;continue}
   if(!qo.status)qo.status=qo.uniq>=MIN?'publisert':'pause'}
 const pub=ids=>ids.filter(id=>Q[id]&&Q[id].status==='publisert');
 
@@ -11717,6 +11861,7 @@ const CATS=[
   {id:'norgesveldet',n:'Norgesveldet',d:'Konger, kirker, lover og borgerkrig i Norge.',lv:{lett:['m-konge','m-sted','m-hend'],middels:['m-borg','m-kirke','m-begrep'],vanskelig:['m-skrift','m-velde','m-aar']}},
   {id:'korstog',ny:1,n:'Korstogene',d:"Korsfarere, ridderordener og slag om Det hellige land.",lv:{'lett': ['ks-person', 'ks-sted', 'ks-ord'], 'middels': ['ks-orden', 'ks-slag', 'ks-sigurd'], 'vanskelig': ['ks-korstog', 'ks-muslim', 'ks-stat']}},{id:'byliv',ny:1,n:'Byliv og handel',d:"Håndverkere, kjøpmenn, Hansaen og varer på vei.",lv:{'lett': ['by-yrke', 'by-vare', 'by-sted'], 'middels': ['by-ord', 'by-mynt', 'by-syn'], 'vanskelig': ['by-hansa', 'by-bygg', 'by-uni']}}]},
  {id:'krig',k:'tema',n:'Krig og konflikt',ico:'sword',c:'#9aa3ad',themes:[
+  {id:'slagverden',ny:1,n:'Slag og fred gjennom historien',d:'Nesten 3000 år med slag og traktater fra hele verden.',lv:{lett:['b-slag','b-traktat'],middels:['b-slag-as','b-slag-am'],vanskelig:['b-slag-af','b-traktat-as','b-traktat-am']}},
   {id:'slag',n:'Kjente slag',d:'Fra Kadesh til Okinawa.',lv:{lett:['slag','k-ww2','k-norge'],middels:['k-ww1','k-antikk','k-sjo'],vanskelig:['k-napo','k-usa','k-mid']}},
   {id:'ledere',ny:1,n:'Militære ledere',d:"Generaler, admiraler og hærførere gjennom tidene.",lv:{'lett': ['le-general', 'le-norsk', 'le-admiral'], 'middels': ['le-ww2', 'le-antikk', 'le-middel'], 'vanskelig': ['le-amerika', 'le-ww1', 'le-asia']}},{id:'motstand',ny:1,n:'Motstandsbevegelser',d:"Frihetskjempere, sabotører og sivil ulydighet.",lv:{'lett': ['mo-person', 'mo-ord', 'mo-aksjon'], 'middels': ['mo-borgerrett', 'mo-kvinner', 'mo-opprør'], 'vanskelig': ['mo-grupper', 'mo-dissident', 'mo-redder']}}]},
  {id:'viking',k:'periode',n:'Vikingtid',ico:'stone',c:'#8f8a80',themes:[
@@ -11729,18 +11874,22 @@ const CATS=[
   {id:'polar',n:'Polarferder',d:'Ski, skuter og luftskip mot polene.',lv:{lett:['p-person','p-sted','p-skip'],middels:['f-utl','f-hend','f-skip'],vanskelig:['f-arktis','f-antarktis','f-deltaker']}},
   {id:'sjovei',ny:1,n:'Oppdagerne 1400–1600',d:"Karaveller, nye kontinenter og jakten på krydder.",lv:{'lett': ['sv-person', 'sv-sted', 'sv-ord'], 'middels': ['sv-folk', 'sv-vekst', 'sv-hend'], 'vanskelig': ['sv-koloni', 'sv-kart', 'sv-skipper']}},{id:'asia',ny:1,n:'Reiser i Asia og Afrika',d:"Silkeveien, karavaner og ekspedisjoner inn i Asia og Afrika.",lv:{'lett': ['as-person', 'as-sted', 'as-ord'], 'middels': ['as-silkeby', 'as-vare', 'as-afrikafolk'], 'vanskelig': ['as-asiarike', 'as-afrikageo', 'as-asiageo']}}]},
  {id:'vitenskap',k:'tema',n:'Oppfinnelser og vitenskap',ico:'flask',c:'#3b8cc0',themes:[
+  {id:'tenkere',ny:1,n:'Forskere og filosofer',d:'Vitenskapsfolk og filosofer fra hele verden, født før 1900.',lv:{lett:['b-vitenskap','b-filosof'],middels:['b-vitenskap-am','b-filosof-as'],vanskelig:['b-vitenskap-as','b-filosof-am']}},
   {id:'oppfinn',n:'Oppfinnelser og oppdagelser',d:'Fra papir i Kina til penicillin.',lv:{lett:['oppfinnelse','g-person','g-med'],middels:['g-norsk','g-teori','g-trans'],vanskelig:['g-kina','g-islam','g-kvinne']}},
   {id:'medisin',ny:1,n:'Medisinens historie',d:"Leger, epidemier og gjennombrudd fra årelating til vaksiner.",lv:{'lett': ['me-person', 'me-sykdom', 'me-oppf'], 'middels': ['me-ord', 'me-middel', 'me-instrument'], 'vanskelig': ['me-nobel', 'me-eponym', 'me-epidemi']}},{id:'astronomi',ny:1,n:'Astronomi',d:"Stjernekikkere, planeter og romferder.",lv:{'lett': ['ast-person', 'ast-himmel', 'ast-bilde'], 'middels': ['ast-ferd', 'ast-ord', 'ast-obs'], 'vanskelig': ['ast-maane', 'ast-komet', 'ast-stjerne']}}]},
  {id:'monarker',k:'tema',n:'Norske og globale monarkier',ico:'crown',c:'#e0b43e',themes:[
+  {id:'herskerverden',ny:1,n:'Herskere fra hele verden',d:'Konger, keisere, sultaner og faraoer – flere tusen godkjente svar fra Wikidata.',lv:{lett:['b-hersker','b-rike'],middels:['b-hersker-as','b-hersker-af'],vanskelig:['b-rike-as','b-rike-af','b-hersker-am']}},
   {id:'monarker',n:'Kjente monarker',d:'Fra faraoer til tsarer.',lv:{lett:['konge','h-brit','h-fra'],middels:['herskerinne','h-dyn','h-russ'],vanskelig:['h-asia','h-afr','h-hrr']}},
   {id:'norskekongehus',ny:1,n:'Norske kongehus',d:"Konger, dronninger, slag og tilnavn fra Hårfagre til Harald V.",lv:{'lett': ['nk-konge', 'nk-ord', 'nk-hend'], 'middels': ['nk-slag', 'nk-dronning'], 'vanskelig': ['nk-tilnavn', 'nk-sagakonge']}},{id:'asiadyn',ny:1,n:'Dynastier i Asia',d:"Keisere, shoguner, sultaner og khaner.",lv:{'lett': ['ad-keiser', 'ad-dyn', 'ad-japan'], 'middels': ['ad-india', 'ad-persia', 'ad-mongol'], 'vanskelig': ['ad-sorost', 'ad-osman', 'ad-kina']}}]},
  {id:'forhist',k:'periode',n:'Forhistorisk tid',ico:'axe',c:'#7d6b52',plan:'Steinalder, jegere og de første bøndene.',themes:[
+  {id:'kulturer',ny:1,n:'Kulturer og sivilisasjoner',d:'Arkeologiske kulturer og sivilisasjoner fra hele verden.',lv:{lett:['b-kultur'],middels:['b-kultur-as','b-kultur-am'],vanskelig:['b-kultur-af','b-kultur-eu']}},
   ]},
  {id:'bronse',k:'periode',n:'Bronsealderen',ico:'brooch',c:'#c08a3a',plan:'Helleristninger, gravhauger og de første metallene.',themes:[
   ]},
  {id:'jern',k:'periode',n:'Jernalderen',ico:'pin',c:'#6f7378',plan:'Folkevandringstid, gårder og høvdinger før vikingtiden.',themes:[
   ]},
  {id:'tidligmod',k:'periode',n:'Tidlig moderne tid',ico:'key',c:'#7a5a8c',plan:'Renessanse, reformasjon og dansketid, ca. 1500–1750.',themes:[
+  {id:'personer1800',ny:1,n:'Historiske personer før 1800',d:'Kjente og ukjente personer som døde før 1800.',lv:{lett:['b-person'],middels:['b-person-as'],vanskelig:['b-person-af','b-person-am']}},
   {ref:'sjovei'}]},
  {id:'opplys',k:'periode',n:'Opplysningstiden',ico:'pipe',c:'#5f8a6a',plan:'Fornuft, vitenskap og nye ideer om frihet på 1700-tallet.',themes:[
   ]},
@@ -11751,14 +11900,18 @@ const CATS=[
   {ref:'okkupasjon'},
   {ref:'etterkrig'}]},
  {id:'afrika',k:'omrade',n:'Historie fra Afrika',ico:'bead',c:'#c27a2c',plan:'Riker, handelsruter og kolonitid i Afrika.',themes:[
+  {id:'afrikabred',ny:1,n:'Herskere, slag og riker i Afrika',d:'Brede spørsmål med hundrevis av godkjente afrikanske svar.',lv:{lett:['b-hersker-af'],middels:['b-rike-af','b-person-af'],vanskelig:['b-slag-af','b-forfatter-af','b-by-af']}},
   {ref:'egypt'},
   {ref:'asia'}]},
  {id:'asiaomr',k:'omrade',n:'Historie fra Asia',ico:'coin',c:'#b5443a',plan:'Keiserriker, silkeveier og dynastier i Asia.',themes:[
+  {id:'asiabred',ny:1,n:'Herskere, slag og riker i Asia',d:'Brede spørsmål med hundrevis av godkjente asiatiske svar.',lv:{lett:['b-hersker-as','b-rike-as'],middels:['b-slag-as','b-by-as','b-person-as'],vanskelig:['b-forfatter-as','b-vitenskap-as','b-traktat-as']}},
   {ref:'asiadyn'},
   {ref:'asia'}]},
  {id:'amerika',k:'omrade',n:'Historie fra Amerika',ico:'shard',c:'#3f7a5a',plan:'Urfolk, kolonitid og nye stater i Amerika.',themes:[
+  {id:'amerikabred',ny:1,n:'Personer, slag og riker i Amerika',d:'Nord- og Sør-Amerika fra urfolkenes riker til 1900.',lv:{lett:['b-slag-am','b-hersker-am'],middels:['b-forfatter-am','b-rike-am','b-person-am'],vanskelig:['b-vitenskap-am','b-kunstner-am','b-traktat-am']}},
   ]},
  {id:'oseania',k:'omrade',n:'Historie fra Oseania',ico:'compass',c:'#2f8a9a',plan:'Sjøfarere i Stillehavet, Australia og New Zealand.',themes:[
+  {id:'oseaniabred',ny:1,n:'Personer og hendelser i Oseania',d:'Brede spørsmål om Oseania – åpnes når svarbanken er stor nok.',lv:{lett:['b-hersker-oc','b-slag-oc'],middels:['b-forfatter-oc'],vanskelig:['b-rike-oc']}},
   ]},
  {id:'religion',k:'tema',n:'Religion og livssyn',ico:'key',c:'#8a6fb0',plan:'Tro, kirker og møter mellom religioner.',themes:[
   {id:'reformasjon',ny:1,n:'Reformasjonen',d:"Luther, kirkebrudd og ny tro i Europa og Norden.",lv:{'lett': ['re-person'], 'middels': ['re-reformord'], 'vanskelig': ['re-kirkesamf']}},
@@ -11780,6 +11933,7 @@ const CATS=[
   {id:'bolig',ny:1,n:'Boliger',d:"Fra langhus og gamme til bygård og villa.",lv:{'lett': ['hv-hustype'], 'middels': ['hv-inne'], 'vanskelig': ['hv-arkitekt']}},
   {id:'skole',ny:1,n:'Skole og arbeid',d:"Lære, yrker og arbeidsliv gjennom tidene.",lv:{'lett': ['hv-yrke'], 'middels': ['hv-skolehist'], 'vanskelig': ['hv-arbeider']}}]},
  {id:'kunst',k:'tema',n:'Kunst og kultur',ico:'brooch',c:'#b8508a',plan:'Kunstnere, bøker, scener, musikk og byggverk.',themes:[
+  {id:'kunstverden',ny:1,n:'Kunstnere, forfattere og komponister',d:'Malere, billedhuggere, forfattere og komponister født før 1900.',lv:{lett:['b-forfatter','b-kunstner','b-komponist'],middels:['b-forfatter-as','b-kunstner-am','b-komponist-am'],vanskelig:['b-forfatter-af','b-kunstner-as','b-forfatter-am']}},
   {id:'kunstverk',ny:1,n:'Kunstnere og kunstverk',d:"Malere, billedhuggere, kjente verk og kunstretninger.",lv:{'lett': ['ku-kunstner'], 'middels': ['ku-maleri'], 'vanskelig': ['ku-retning']}},
   {id:'litteratur',ny:1,n:'Litteratur',d:"Forfattere, bøker og klassikere fra Norge og verden.",lv:{'lett': ['ku-norskforf'], 'middels': ['ku-verk'], 'vanskelig': ['ku-utlforf']}},
   {id:'teater',ny:1,n:'Teater',d:"Scener, dramatikere og teaterets eget språk.",lv:{'lett': ['ku-teaterord'], 'middels': ['ku-dramatiker'], 'vanskelig': ['ku-teaterhus']}},
@@ -11800,6 +11954,7 @@ const CATS=[
   {id:'folkehelse',ny:1,n:'Folkehelse',d:'Vann, hygiene, vaksiner og levealder.'},
   {ref:'medisin'}]},
  {id:'byer',k:'tema',n:'Byer og riker',ico:'stone',c:'#8a7a6a',plan:'Hovedsteder, tapte byer, imperier og bystater.',themes:[
+  {id:'byerverden',ny:1,n:'Gamle byer og forsvunne riker',d:'Byer grunnlagt før 1500 og riker som ikke finnes lenger.',lv:{lett:['b-by','b-rike'],middels:['b-by-as','b-rike-as'],vanskelig:['b-by-af','b-by-am','b-rike-am']}},
   {id:'hovedstad',ny:1,n:'Historiske hovedsteder',d:'Maktens sentre gjennom tidene.'},
   {id:'tapteby',ny:1,n:'Tapte byer',d:'Byer som forsvant eller ble glemt.'},
   {id:'imperier',ny:1,n:'Imperier',d:'Store riker fra oldtid til nyere tid.',lv:{lett:['imperium'],middels:['oldtidsrike']}},
@@ -11838,24 +11993,33 @@ if(/[?&]sjekk/.test(location.search))setTimeout(()=>{for(const t of Object.value
 /* ---------- POENG ---------- */
 const TIER={gull:{n:'Dagens gullsvar',p:500,s:'🟨'},sjelden:{n:'Sjeldent svar',p:300,s:'🟧'},mindre:{n:'Mindre vanlig svar',p:150,s:'🟫'},vanlig:{n:'Vanlig svar',p:50,s:'⬜'},feil:{n:'Ikke godkjent',p:0,s:'⬛'}};
 const gold=qo=>qo.a.reduce((m,a)=>a.pct<m.pct?a:m);
-const tierOf=(qo,a)=>!a?'feil':a===gold(qo)?'gull':a.pct<5?'sjelden':a.pct<15?'mindre':'vanlig';
+const tierOf=(qo,a)=>!a?'feil':qo.bank?(a.pct<1?'gull':a.pct<5?'sjelden':a.pct<15?'mindre':'vanlig'):a===gold(qo)?'gull':a.pct<5?'sjelden':a.pct<15?'mindre':'vanlig';
 
 /* ---------- SVARVURDERING ---------- */
 function lev(a,b){const m=a.length,n=b.length;let p=[...Array(n+1).keys()];for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[n]}
 const numTok=s=>{const t=s.split(' ').pop();return /^(i|ii|iii|iv|v|vi|vii|viii|ix|x|\d{1,2})$/.test(t)&&s.includes(' ')?t:''};
+// Navn uten nummer («Nebukadnesar») i en stor bank: svarene som bare skiller seg ved et nummer bak navnet
+const REGNAL=/^(i|ii|iii|iv|v|vi|vii|viii|ix|x|xi|xii|xiii|xiv|xv|xvi|xvii|xviii|xix|\d{1,2})$/;
+function regnal(qo,n){const hits=new Set();if(!qo.bank||numTok(n)||n.length<3)return[];
+  for(const a of qo.a)for(const k of a.keys)if(k.length>n.length+1&&k.startsWith(n+' ')&&REGNAL.test(k.slice(n.length+1)))hits.add(a);return[...hits]}
 function judge(qo,input,strict){
   const n=norm(input);if(!n)return null;
   const c=[];
   for(const a of qo.a){let bd=99;for(const k of a.keys){
     let d;
     if(/^\d{3,4}$/.test(k)){if(!n.split(' ').includes(k))continue;d=0}
-    else{const x=numTok(n),y=numTok(k);if(x&&y&&x!==y)continue;
-      d=k===n?0:lev(n,k);const lim=strict?0:k.length<4?0:k.length<7?1:k.length<12?2:3;if(d>lim)continue}
+    else{if(k!==n&&Math.abs(k.length-n.length)>(strict?0:3))continue;const x=numTok(n),y=numTok(k);if(x&&y&&x!==y)continue;
+      // Store banker har mange navn som ligner hverandre: strengere stavehjelp, og første bokstav må stemme
+      if(qo.bank&&k!==n&&k[0]!==n[0])continue;
+      d=k===n?0:lev(n,k);const lim=strict?0:qo.bank?(k.length<6?0:k.length<10?1:2):k.length<4?0:k.length<7?1:k.length<12?2:3;if(d>lim)continue}
     bd=Math.min(bd,d)}if(bd<99)c.push({a,d:bd})}
   c.sort((x,y)=>x.d-y.d);
+  // Et nakent navn («Ludvig») godtas bare når det er minst dobbelt så kjent som svarene med samme navn og nummer
+  if(qo.bank&&c[0]?.d===0&&regnal(qo,n).some(h=>h!==c[0].a&&h.s*2>c[0].a.s))return null;
   /* et stavetreff må være entydig: neste kandidat må ligge minst 2 tegn lenger unna */
   if(c[0]&&(c[0].d===0||!c[1]||c[1].d>c[0].d+1))return{a:c[0].a,exact:c[0].d===0,fuzzy:c[0].d>0};
-  if(!numTok(n))for(const a of qo.a)for(const k of a.keys)if(k.length>=5&&!/^\d+$/.test(k)&&(' '+n+' ').includes(' '+k+' '))return{a,exact:false,fuzzy:false};
+  const rg=regnal(qo,n);if(rg.length===1)return{a:rg[0],exact:false,fuzzy:false};
+  if(!numTok(n)&&!qo.bank)for(const a of qo.a)for(const k of a.keys)if(k.length>=5&&!/^\d+$/.test(k)&&(' '+n+' ').includes(' '+k+' '))return{a,exact:false,fuzzy:false};
   return null}
 
 /* selvtest av vurderingen */
@@ -12017,7 +12181,7 @@ const ico=f=>`<svg viewBox="-14 -14 28 28" aria-hidden="true">${SH[f.shape](f.c)
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2200)}
 const RTYPES={forsto:'Jeg kunne ikke forstå spørsmålet',godta:'Svaret mitt burde blitt godtatt',mangler:'Svarlisten mangler et åpenbart svar',niva:'Spørsmålet passer ikke til nivået'};
 function report(o){const l=st.get('reports',[]);l.push({...o,d:todayKey,t:Date.now()});st.set('reports',l.slice(-500))}
-const wpurl=s=>{const[l,...t]=s.split(':');return `https://${l}.wikipedia.org/wiki/${encodeURIComponent(t.join(':').replace(/ /g,'_'))}`};
+const wpurl=s=>{const[l,...t]=s.split(':');if(l==='wd')return 'https://www.wikidata.org/wiki/'+t[0];return `https://${l}.wikipedia.org/wiki/${encodeURIComponent(t.join(':').replace(/ /g,'_'))}`};
 function copy(text){navigator.clipboard.writeText(text).then(()=>toast('Kopiert!'),()=>{toast('Kunne ikke kopiere – merk teksten og kopier selv');const ta=$('#share-text');if(ta){ta.hidden=false;ta.select()}})}
 const todayKey=(n=>`${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,'0')}-${String(n.getDate()).padStart(2,'0')}`)(new Date());
 const today=DAILY.find(r=>r.d<=todayKey)||DAILY[DAILY.length-1];
@@ -12180,7 +12344,12 @@ function activeRun(){const a=S.run&&!S.run.done?S.run:st.get('active',null);if(!
   try{if(!runDef(a).qs.every(id=>Q[id]))return null}catch{return null}
   if(a.kind==='daily'&&(a.key!==today.d||st.get('res',{})['daily:'+a.key]))return null;return a}
 function resume(){const a=activeRun();if(!a)return false;const back=S.view!=='spill';S.run=a;show('spill');if(back&&a.phase==='q')toast(`Velkommen tilbake – klokka sto stille på ${Math.ceil(a.left)} s mens du var borte`);return true}
-function start(kind,key){if(kind==='daily'){const a=activeRun();if(a&&a.kind==='daily'&&a.key===key&&resume())return}S.run={kind,key,t0:Date.now(),i:0,ans:[],pts:0,finds:[],phase:st.get('seenRules')?'q':'intro',left:SECS};S.run.qs=runDef(S.run).qs;saveRun();if(kind==='daily')BACKEND?.started(key).catch(()=>{});show('spill')}
+function start(kind,key){const ids=runDef({kind,key}).qs;if(bankIds(ids).some(b=>!Object.values(Q).find(q=>q.bank===b)?.loaded)){toast('Henter svarbanken …');return needQs(ids).then(()=>start(kind,key)).catch(()=>toast('Fikk ikke hentet svarbanken. Sjekk nettet og prøv igjen.'))}if(kind==='daily'){const a=activeRun();if(a&&a.kind==='daily'&&a.key===key&&resume())return}S.run={kind,key,t0:Date.now(),i:0,ans:[],pts:0,finds:[],phase:st.get('seenRules')?'q':'intro',left:SECS};S.run.qs=runDef(S.run).qs;saveRun();if(kind==='daily')BACKEND?.started(key).catch(()=>{});show('spill')}
+// Hvorfor svaret fikk poengene sine. Sjeldenheten er et fast redaksjonelt anslag til det finnes nok spillerdata.
+function ptsWhy(qo,a,A){const t=TIER[A.tier]?.n||'';
+  const why=qo.bank?`${esc(a.name)} er ${a.rankTxt} av ${fmt(qo.uniq)} godkjente svar, målt i hvor mange språk det finnes Wikipedia-artikkel på.`
+    :a===gold(qo)?'Det sjeldneste godkjente svaret i svarbanken.':`Rundt ${a.pct<1?'under 1':a.pct} % ventes å svare dette.`;
+  return `<p class="small muted" style="margin:0 0 6px"><b>${A.pts} poeng – ${esc(t.toLowerCase())}:</b> ${why} Redaksjonelt anslag, fast gjennom hele runden, til det finnes nok spillerdata.${a.st==='kandidat'?' <b>Foreløpig godkjent:</b> svaret er en kandidat som ikke er kontrollert ennå.':''}</p>`}
 function stopTimer(){clearInterval(timer);timer=null}
 const scaleHTML=()=>`<div class="scale">${['vanlig','mindre','sjelden','gull'].map(k=>`<div>${sq(k)}<span><b>${TIER[k].n}</b><br><span class="small muted">${{vanlig:'15 % eller flere svarte det samme',mindre:'5–14 % svarte det samme',sjelden:'Under 5 % svarte det samme',gull:'Det sjeldneste godkjente svaret på spørsmålet'}[k]} · ${DIGTXT[k].toLowerCase()}</span></span><b>${TIER[k].p} p</b></div>`).join('')}</div>`;
 function gauge(){const r=S.run,l=layerAt(r.pts);$('#gauge').innerHTML=`<span><span class="small muted">Dybde</span><br><b>${depthTxt(r.pts)}</b></span><span style="text-align:center"><span class="small muted">Lag</span><br><b>${l.n}</b> <span class="small muted">${l.p}</span></span><span style="text-align:right"><span class="small muted">Funn</span><br><b>${r.finds.length}</b></span>`}
@@ -12188,7 +12357,7 @@ function rPlay(){
   const r=S.run;if(!r)return show('hjem');const el=$('#play');
   if(r.phase==='intro'){el.innerHTML=`<div style="max-width:760px;margin:0 auto"><span class="stamp">Før du graver</span><h2 style="margin-top:16px">Poeng blir dybde</h2>
     <p>Alle spørsmålene har mange riktige svar. Jo færre andre spillere som valgte det samme svaret, desto flere poeng – og desto dypere graver Ylva.</p>${scaleHTML()}
-    <p><b>Sjeldent betyr sjeldent blant spillerne – ikke mindre viktig i historien.</b> Ved skrivefeil spør vi «Mente du …?» før svaret låses. Du har 25 sekunder per spørsmål. Feil svar koster 3 sekunder – prøv igjen så mange ganger du vil.</p>
+    <p><b>Sjeldent betyr sjeldent blant spillerne – ikke mindre viktig i historien.</b> Til det finnes nok spillerdata, er sjeldenheten et fast redaksjonelt anslag – i de store svarbankene ut fra hvor kjent svaret er. Ved skrivefeil spør vi «Mente du …?» før svaret låses. Du har 25 sekunder per spørsmål. Feil svar koster 3 sekunder – prøv igjen så mange ganger du vil.</p>
     <div class="gobar"><button class="btn pri big" id="go">Ta fram spaden</button></div></div>`;
     $('#go').onclick=()=>{st.set('seenRules',1);r.phase='q';r.left=SECS;rPlay()};$('#go').focus();return}
   const id=r.kind+r.key+r.t0;
@@ -12239,6 +12408,7 @@ function drawSg(){
   }
 }
 function lockIn(timeout,keep){
+  if(curQ().bank&&!curQ().loaded){toast('Henter svarbanken …');return loadBank(curQ().bank).then(()=>lockIn(timeout,keep)).catch(()=>toast('Fikk ikke hentet svarbanken. Sjekk nettet og prøv igjen.'))}
   const r=S.run,qo=curQ(),sg=r.sg;r.sg=null;
   if(sg?.stage==='used'&&!keep)return submit(sg.orig,timeout,{a:qo.a.find(x=>x.name===sg.name),exact:false},true);
   const text=sg?sg.orig:($('#answer')?.value||'');submit(text,timeout,judge(qo,text,true),false,!!sg);
@@ -12259,12 +12429,13 @@ function submit(text,timeout,j,corrected,kept){
 }
 /* Feil gjetning: svaret står ikke i fasiten. Spilleren mister PEN sekunder og kan prøve igjen. */
 function miss(text){const r=S.run,qo=curQ(),t=text.trim(),k=norm(t);r.miss=r.miss||[];
+  const rg=regnal(qo,k),amb=qo.amb?.[k]||(rg.length>1?rg.map(a=>a.name):null);if(amb){r.lastMiss={t,amb:amb.slice(0,3),more:amb.length>3};drawMiss();saveRun();return}
   const again=r.miss.some(m=>norm(m)===k);if(!again){r.miss.push(t);r.end-=PEN*1000}
   r.lastMiss={t,again,why:rejOf(qo,t)?.why};r.draft='';
   const inp=$('#answer');if(inp){inp.value='';drawSg()}
   drawMiss();saveRun();if(!again){clonk($('#pit'));flyPen()}}
 function drawMiss(){const r=S.run,el=$('#miss');if(!el)return;const m=r.lastMiss,list=r.miss||[];
-  el.innerHTML=m?`<p class="misst"><b>«${esc(m.t)}»</b> ${m.again?'har du allerede prøvd – ingen tidstrekk.':`står ikke i fasiten. <b>−${PEN} s</b>`}${m.why?` <span class="muted">Avvist: ${esc(m.why)}.</span>`:''} Prøv igjen!</p>`+
+  el.innerHTML=m?`<p class="misst"><b>«${esc(m.t)}»</b> ${m.amb?`kan bety flere svar (${m.amb.map(esc).join(', ')}${m.more?' m.fl.':''}). Skriv mer presist, for eksempel med nummer, land eller årstall – ingen tidstrekk.`:m.again?'har du allerede prøvd – ingen tidstrekk.':`står ikke i fasiten. <b>−${PEN} s</b>`}${m.why?` <span class="muted">Avvist: ${esc(m.why)}.</span>`:''} Prøv igjen!</p>`+
     (list.length>1?`<p class="small muted" style="margin:4px 0 0">Prøvd: ${list.map(esc).join(', ')}</p>`:''):''}
 const LADDER=['vanlig','mindre','sjelden','gull'];
 const ladder=t=>{const i=LADDER.indexOf(t);return `<div class="ladder" style="--f:${Math.max(i,0)/(LADDER.length-1)}" aria-hidden="true">${LADDER.map((k,j)=>`<span class="${j<i?'on':j===i?'on cur':''}"><i></i>${TIER[k].p}</span>`).join('')}</div>`};
@@ -12278,7 +12449,7 @@ function fbBody(){
     <div class="row"><span class="stamp${A.tier==='gull'&&!qo.solemn?' goldst':''}" style="${A.tier==='gull'&&!qo.solemn?'color:var(--gold)':''}">${A.tier==='gull'&&!qo.solemn?'Gullsvar!':'Godkjent'}</span><span class="pts">+${A.pts}</span><span class="tierl">${sq(A.tier)} <b>${TIER[A.tier].n}</b></span></div>${ladder(A.tier)}${digl}
     <p><b>${esc(a.name)}</b>${A.corrected?` <span class="muted">(rettet fra «${esc(A.text)}»)</span>`:A.exact?'':` <span class="muted">(vi tolket «${esc(A.text)}» slik)</span>`} – ${esc(a.why)}.</p>
     ${a.note?`<p class="note"><b>Omdiskutert:</b> ${esc(a.note)}</p>`:''}
-    <p class="small fbn" id="fb-n">${BACKEND&&r.kind==='daily'&&r.key===today.d?'Teller andre gravere …':`${TIER[A.tier].n} blant demospillerne.`}</p><p class="small muted">Andre godkjente svar: ${others}.</p>`:`
+    <p class="small fbn" id="fb-n">${BACKEND&&r.kind==='daily'&&r.key===today.d?'Teller andre gravere …':qo.bank?`${TIER[A.tier].n}: ${esc(a.rankTxt)} av ${fmt(qo.uniq)} svar (redaksjonelt anslag).`:`${TIER[A.tier].n} blant demospillerne.`}</p><p class="small muted">Andre godkjente svar: ${others}.</p>`:`
     <div class="row"><span class="stamp" style="color:var(--mut)">Tiden ute</span><span class="pts">0</span></div>${digl}
     <p>${ms.length?`Du prøvde ${ms.map(x=>`«${esc(x)}»`).join(', ')} – ${ms.length===1?'det står':'de står'} ikke i fasiten.`:'Ingen fare.'} ${esc(qo.wrong)}</p>
     <p class="small muted">Godkjente svar var blant annet ${others}.</p>
@@ -12376,8 +12547,8 @@ function rResult(){
    <div class="legend">${Object.entries(TIER).map(([k,t])=>`<span>${sq(k)}${t.n}${t.p?` · ${t.p}`:''}</span>`).join('')}</div>
    <div class="qlist">${def.qs.map((id,i)=>{const qo=Q[id],A=r.ans[i],a=qo.a.find(x=>x.name===A.id),g=gold(qo);return `<div class="card">${sq(A.tier)}<div>
      <p class="small muted" style="margin:0">${i+1}. ${esc(qo.q)}</p><p style="margin:2px 0 6px;font-size:19px"><b>${A.text&&(a||!A.miss?.length)?esc(A.text):A.miss?.length?`<i>Tiden gikk ut</i></b> <span class="small muted">· prøvde ${A.miss.map(esc).join(', ')}</span><b>`:'<i>Ingen svar</i>'}</b>${a&&!A.exact?` → ${esc(a.name)}`:''}${A.find?` <span class="small muted">· funn: ${esc(A.find)}</span>`:''}</p>
-     ${a?`<p class="small" style="margin:0 0 6px">${esc(a.why)}. ${a.note?`<i>Omdiskutert: ${esc(a.note)}</i>`:''}</p>`:`<p class="small" style="margin:0 0 6px">${esc(qo.wrong)} Godkjente svar var blant annet ${qo.a.slice(0,3).map(x=>esc(x.name)).join(', ')}.</p>`}
-     <p class="small muted" style="margin:0">${r.kind==='daily'?'Dagens gullsvar':'Gullsvar'}: <b style="color:var(--gold)">${esc(g.name)}</b> (demo) · <a href="${snl(a?a.name:qo.src)}" target="_blank" rel="noopener">Les mer i Store norske leksikon</a>${a?.src?` · <a href="${wpurl(a.src)}" target="_blank" rel="noopener">Wikipedia</a>`:''}</p>
+     ${a?`<p class="small" style="margin:0 0 6px">${esc(a.why)}. ${a.note?`<i>Omdiskutert: ${esc(a.note)}</i>`:''}</p>${ptsWhy(qo,a,A)}`:`<p class="small" style="margin:0 0 6px">${esc(qo.wrong)} Godkjente svar var blant annet ${qo.a.slice(0,3).map(x=>esc(x.name)).join(', ')}.</p>`}
+     <p class="small muted" style="margin:0">${r.kind==='daily'?'Dagens gullsvar':'Gullsvar'}: ${qo.bank?'<b style="color:var(--gold)">alle godkjente svar utenfor de 400 mest kjente</b>':`<b style="color:var(--gold)">${esc(g.name)}</b> (demo)`} · <a href="${snl(a?a.name:qo.src)}" target="_blank" rel="noopener">Les mer i Store norske leksikon</a>${a?.src?` · <a href="${wpurl(a.src)}" target="_blank" rel="noopener">${a.src.startsWith('wd:')?'Wikidata':'Wikipedia'}</a>`:''}</p>
      <p class="small muted" style="margin:2px 0 0">Svarbank: ${qo.uniq} unike svar · ${qo.checked?`faktasjekket ${esc(qo.checked)}`:'demo – ikke redaksjonelt faktasjekket'}${A.text&&!a&&rejOf(qo,A.text)?` · <b>Avvist:</b> ${esc(rejOf(qo,A.text).why)}`:''}</p></div>
      <span class="pts">${A.pts}</span></div>`}).join('')}</div>
    <p class="small muted" style="margin-top:14px">Sjeldenhet betyr hvor få andre spillere som ga det samme svaret – ikke hvor viktig eller riktig svaret er historisk. Andeler og gullsvar er foreløpig demotall, ikke ekte spillerdata.</p>
@@ -12494,7 +12665,7 @@ function rRedaktor(){
   const ids=Object.keys(Q).filter(id=>{const q=Q[id],p=placeOf(id);return(!ED.cat||p.startsWith(ED.cat))&&(!ED.qf||(q.q+' '+id).toLowerCase().includes(ED.qf.toLowerCase()))});
   const reps=st.get('reports',[]);
   const stats={pub:Object.values(Q).filter(q=>q.status==='publisert').length,pause:Object.values(Q).filter(q=>q.status!=='publisert').length};
-  let h=`<div class="ed"><div class="card"><b>${Object.keys(Q).length} spørsmål</b> · ${stats.pub} publisert · ${stats.pause} på pause/arkivert · krav: minst ${MIN} unike svar
+  let h=`<div class="ed">${edOverviewHTML()}<div class="card" style="margin-top:12px"><b>${Object.keys(Q).length} spørsmål</b> · ${stats.pub} publisert · ${stats.pause} på pause/arkivert · krav: minst ${MIN} unike svar
    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><select id="ed-cat"><option value="">Alle kategorier</option>${CATS.map(c=>`<option ${ED.cat===c.n?'selected':''}>${esc(c.n)}</option>`).join('')}<option ${ED.cat==='Dagens'?'selected':''} value="Dagens">Dagens utgravning</option></select>
    <input id="ed-qf" placeholder="Søk i spørsmål" value="${esc(ED.qf)}"><button class="btn" id="ed-exp">Eksporter endringer og rapporter</button></div></div>
   <div class="card" style="margin-top:12px;overflow:auto"><table class="edt"><thead><tr><th>Spørsmål</th><th>Plassering</th><th>Unike</th><th>Varianter</th><th>Status</th></tr></thead><tbody>
@@ -12516,11 +12687,14 @@ function rRedaktor(){
    ${sim.length?`<p class="small" style="margin-top:12px"><b>Mistenkelig like svar:</b> ${sim.map(p=>esc(p.join(' ≈ '))).join(' · ')}</p>`:''}
    <h4>Avviste svar</h4><ul class="small">${(q.rej||[]).map(r=>`<li><b>${esc(r.name)}</b> – ${esc(r.why)}</li>`).join('')||'<li class="muted">Ingen ennå</li>'}</ul>
    <h4>Legg til</h4>
-   <div class="rform"><textarea id="ed-add" rows="3" placeholder="Ett svar per linje: Navn|alias;alias|kort forklaring|kilde"></textarea><button class="btn" id="ed-add-go">Legg til / slå sammen svar</button>
+   <div class="rform"><textarea id="ed-add" rows="3" placeholder="Ett svar per linje: Navn|alias;alias|kort forklaring|kilde – eller JSON: [{&quot;navn&quot;:…,&quot;varianter&quot;:[…],&quot;begrunnelse&quot;:…,&quot;kilde&quot;:…}]"></textarea><button class="btn" id="ed-add-go">Forhåndsvis import</button>
     <input id="ed-rej" placeholder="Avvist svar|begrunnelse"><button class="btn" id="ed-rej-go">Legg til avvist svar</button></div>
-   <h4>Svarbank <span class="small muted">(${q.uniq} unike · viser ${list.length})</span></h4><input id="ed-f" placeholder="Filtrer svar" value="${esc(ED.f)}">
+   <div id="ed-prev"></div>
+   <h4>Svarbank <span class="small muted">(${q.uniq} unike · viser ${list.length})</span></h4>
+   ${q.a.some(a=>a.st==='kandidat')?`<p class="small">Kryss av kandidater du har kontrollert mot kilde: <button class="btn" id="ed-ok" type="button">Godkjenn valgte</button> <button class="btn" id="ed-no" type="button">Avvis valgte</button> <button class="linkbtn" id="ed-all" type="button">Velg alle viste</button></p>
+   <p class="small muted"><span class="badge pause">lokal</span> = endringen ligger bare i denne nettleseren. Den blir publisert for alle først når den eksporteres og legges inn i spillets kode.</p>`:''}<input id="ed-f" placeholder="Filtrer svar" value="${esc(ED.f)}">
    <div style="overflow:auto;max-height:520px;margin-top:8px"><table class="edt"><thead><tr><th>Svar</th><th>Varianter</th><th>Hvorfor</th><th>Kilde</th><th></th></tr></thead><tbody>
-   ${list.map(a=>`<tr><td><b>${esc(a.name)}</b>${a.ext?' <span class="badge pause">kandidat</span>':''}${a.note?' <span class="badge arkivert">omstridt</span>':''}</td><td class="small">${esc(a.keys.join(', '))}</td><td class="small">${esc(a.why)}</td><td class="small">${a.src?`<a href="${wpurl(a.src)}" target="_blank" rel="noopener">${esc(a.src.split(':')[0])}</a>`:'–'}</td>
+   ${list.map(a=>`<tr><td><b>${esc(a.name)}</b>${a.st==='kandidat'?` <label class="small"><input type="checkbox" data-pick="${esc(a.name)}"> kandidat</label>`:a.st==='omstridt'?' <span class="badge arkivert">omstridt</span>':' <span class="badge publisert">godkjent</span>'}${a.local?' <span class="badge pause">lokal</span>':''}</td><td class="small">${esc(a.keys.join(', '))}</td><td class="small">${esc(a.why)}</td><td class="small">${a.src?`<a href="${wpurl(a.src)}" target="_blank" rel="noopener">${esc(a.src.split(':')[0])}</a>`:'–'}</td>
      <td><button class="linkbtn" data-dis="${esc(a.name)}">${a.note?'Fjern omstridt':'Merk omstridt'}</button></td></tr>`).join('')}</tbody></table></div></div>`}
   h+=`<div class="card" style="margin-top:12px"><h3 style="margin-top:0">Rapporter fra spillere (${reps.length})</h3>
    ${reps.length?`<ul class="small">${reps.slice().reverse().map((r,i)=>`<li><b>${esc(RTYPES[r.type]||(r.type==='tommel'?'Tommel '+r.x:r.type))}</b> · ${esc(Q[r.q]?.q||r.q)}${r.x&&r.type!=='tommel'?` · «${esc(r.x)}»`:''} · ${r.d} <button class="linkbtn" data-done="${reps.length-1-i}">Løst</button></li>`).join('')}</ul>`:'<p class="muted small">Ingen rapporter.</p>'}</div></div>`;
@@ -12531,6 +12705,7 @@ function rRedaktor(){
   h+=`<div class="card" style="margin-top:12px">${(()=>{const l=st.get('appeals',[]);return l.length?`<section class="wpanel"><h3>Innmeldte svar (${l.length})</h3><p class="small muted">Svar du mener burde vært godkjent. De lagres bare i denne nettleseren – kopier lista og send den videre, så kan de sjekkes og legges inn i fasiten.</p><ul class="small">${l.map(x=>`<li>«${esc(x.t)}» – ${esc(x.s)}</li>`).join('')}</ul><button class="btn" id="ap-copy">Kopier lista</button> <button class="btn" id="ap-clear">Tøm lista</button></section>`:''})()||'<h3 style="margin-top:0">Innmeldte svar</h3><p class="small muted">Ingen innmeldte svar i denne nettleseren.</p>'}</div>`;
   h+=reviewHTML();const el=$('#redaktor');el.innerHTML=h;bindReview();
   {const apc=$('#ap-copy');if(apc){apc.onclick=()=>copy(st.get('appeals',[]).map(x=>`${x.q}\t${x.t}\t${x.s}`).join('\n'));$('#ap-clear').onclick=()=>{if(confirm('Tømme lista over innmeldte svar?')){st.set('appeals',[]);rRedaktor()}}}}
+  $('#ed-banks')&&($('#ed-banks').onclick=()=>{toast('Henter svarbankene …');allBanks().then(rRedaktor).catch(()=>toast('Fikk ikke hentet svarbankene'))});
   $('#ed-cat').onchange=e=>{ED.cat=e.target.value;rRedaktor()};
   $('#ed-qf').onchange=e=>{ED.qf=e.target.value;rRedaktor()};
   $('#ed-exp').onclick=()=>copy(JSON.stringify({endringer:edGet(),rapporter:st.get('reports',[])},null,1));
@@ -12540,7 +12715,16 @@ function rRedaktor(){
   const id=ED.id,q=Q[id];
   $('#ed-f').onchange=e=>{ED.f=e.target.value;rRedaktor()};
   el.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>{edSet(id,e=>{e.status=b.dataset.st||undefined});q.status=b.dataset.st||(q.uniq>=MIN?'publisert':'pause');rRedaktor()});
-  $('#ed-add-go').onclick=()=>{const l=lineParse($('#ed-add').value);if(!l.length)return;edSet(id,e=>{e.add=(e.add||[]).concat(l)});more(id,l);recount(q);rRedaktor();toast(`${l.length} linje(r) lagt til`)};
+  $('#ed-add-go').onclick=()=>{let l;try{l=importParse($('#ed-add').value)}catch(e){return toast('Kunne ikke lese importen: '+e.message)}if(!l.length)return;
+    const pv=importPreview(q,l),ok=pv.filter(x=>x.kind==='ny'||x.kind==='slås sammen');
+    $('#ed-prev').innerHTML=`<div class="card"><h4 style="margin-top:0">Forhåndsvisning av import (${pv.length} linjer)</h4><p class="small">Nye svar blir <b>kandidater</b> og teller ikke som godkjent før de er kontrollert. Uklare og avviste linjer legges ikke inn.</p>
+     <div style="overflow:auto;max-height:320px"><table class="edt"><thead><tr><th>Svar</th><th>Resultat</th><th>Kilde</th><th>Begrunnelse</th></tr></thead><tbody>${pv.map(x=>`<tr><td><b>${esc(x.l[0]||'(tomt)')}</b></td><td class="small">${esc(x.kind)}${x.info?': '+esc(x.info):''}</td><td class="small">${esc(x.l[3]||'– mangler kilde')}</td><td class="small">${esc(x.l[2])}</td></tr>`).join('')}</tbody></table></div>
+     <p><button class="btn pri" id="ed-imp" type="button">Legg inn ${ok.length} som kandidater</button></p></div>`;
+    $('#ed-imp').onclick=()=>{const L=ok.map(x=>x.l);edSet(id,e=>{e.add=(e.add||[]).concat(L)});more(id,L);for(const a of q.a)a.st||='kandidat';recount(q);rRedaktor();toast(`${L.length} kandidater lagt inn lokalt`)}};
+  const picked=()=>[...el.querySelectorAll('[data-pick]:checked')].map(b=>b.dataset.pick);
+  $('#ed-all')&&($('#ed-all').onclick=()=>el.querySelectorAll('[data-pick]').forEach(b=>b.checked=true));
+  $('#ed-ok')&&($('#ed-ok').onclick=()=>{const n=picked();if(!n.length)return toast('Kryss av minst én kandidat');edSet(id,e=>{e.ok=[...new Set([...(e.ok||[]),...n])]});for(const a of q.a)if(n.includes(a.name)){a.st='godkjent';a.local=1}rRedaktor();toast(`${n.length} godkjent lokalt`)});
+  $('#ed-no')&&($('#ed-no').onclick=()=>{const n=picked();if(!n.length)return toast('Kryss av minst én kandidat');edSet(id,e=>{e.no=[...new Set([...(e.no||[]),...n])]});q.a=q.a.filter(a=>!n.includes(a.name));for(const x of n)(q.rej||=[]).push({name:x,key:norm(x),why:'Avvist av redaktør'});recount(q);rRedaktor();toast(`${n.length} avvist lokalt`)});
   $('#ed-rej-go').onclick=()=>{const[n,w='Avvist av redaktør']=$('#ed-rej').value.split('|').map(x=>x.trim());if(!n)return;edSet(id,e=>{e.rej=(e.rej||[]).concat([[n,w]])});rej(id,[[n,w]]);rRedaktor()};
   el.querySelectorAll('[data-dis]').forEach(b=>b.onclick=()=>{const a=q.a.find(x=>x.name===b.dataset.dis);a.note=a.note?'':'Merket som omstridt av redaktør – trenger vurdering';edSet(id,e=>{e.dis=e.dis||{};e.dis[a.name]=a.note});rRedaktor()});
 }
@@ -12549,6 +12733,8 @@ function recount(qo){qo.uniq=qo.a.length;qo.variants=qo.a.reduce((s,a)=>s+a.keys
 function applyEd(){let e={};try{e=JSON.parse(localStorage.getItem('tdg-ed'))||{}}catch{}  /* leser direkte: st er ikke definert ennå her */
   for(const[id,o]of Object.entries(e)){if(!Q[id])continue;
   if(o.add)more(id,o.add);if(o.rej)rej(id,o.rej);if(o.dis)for(const[n,v]of Object.entries(o.dis)){const a=Q[id].a.find(x=>x.name===n);if(a)a.note=v}
+  for(const n of o.ok||[]){const a=Q[id].a.find(x=>x.name===n);if(a){a.st='godkjent';a.local=1}}
+  if(o.no){const no=new Set(o.no);Q[id].a=Q[id].a.filter(a=>{if(!no.has(a.name))return true;(Q[id].rej||=[]).push({name:a.name,key:norm(a.name),why:'Avvist av redaktør'});return false})}
   if(o.status)Q[id].status=o.status}}
 
 /* ---------- ARKIV / TEMA ---------- */
@@ -13086,7 +13272,7 @@ const gtPick=()=>{const t=THEME[$('#gt-t').value],l=$('#gt-l').value,n=+$('#gt-n
 const gtScene=()=>`<div id="gt-prof" class="gtprof"></div>`;
 const gtEmpty=()=>gtProfile({players:[],qids:[],state:'lobby',idx:-1},{R:{}});
 
-function rLag(){const el=$('#lag');clearTimeout(GT.poll);clearTimeout(DU.poll);clearInterval(DU.tick);if(/^#duell/.test(location.hash)){GT.code=null;return rDuel()}DU.code=null;
+function rLag(){const el=$('#lag');if(!BANKS_OK){el.innerHTML='<p class="small" style="padding:40px 0;text-align:center">Henter svarbankene …</p>';allBanks().catch(()=>{}).finally(()=>{BANKS_OK=1;rLag()});return}clearTimeout(GT.poll);clearTimeout(DU.poll);clearInterval(DU.tick);if(/^#duell/.test(location.hash)){GT.code=null;return rDuel()}DU.code=null;
   const m=location.hash.match(/^#lag\/([A-Za-z0-9]{4,8})/),code=m?m[1].toUpperCase():null;
   if(!BACKEND){el.innerHTML=`${gtScene()}<div class="gthead"><span class="stamp">Graveteam</span><h1>Grav sammen</h1></div><section class="wpanel"><p>${/claude/.test(location.hostname)
     ?'Graveteam trenger tilkobling til spillets server og virker bare på <a href="https://tidsdykk.no/#lag">tidsdykk.no</a>. Her finnes ingen demo med oppdiktede spillere.'
@@ -13424,6 +13610,8 @@ function gtQR(el,url){const draw=()=>{try{const q=qrcode(0,'M');q.addData(url);q
   if(window.qrcode)return draw();const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js';sc.onload=draw;sc.onerror=()=>el.hidden=true;document.head.append(sc)}
 
 initBackend().catch(e=>{BACKEND=null;console.warn('Supabase utilgjengelig',e)});
+// De store svarbankene hentes i bakgrunnen etter at siden er tegnet
+setTimeout(()=>allBanks().then(()=>BANKS_OK=1).catch(e=>console.warn('Svarbank',e)),2500);
 $('#nav-acc').addEventListener('click',e=>{e.preventDefault();if(!BACKEND)return toast('Innloggingstjenesten er ikke tilgjengelig akkurat nå');isUser()?accMenu(e.currentTarget):authOpen('login')});
 
 addEventListener('pagehide',saveRun);document.addEventListener('visibilitychange',()=>{if(document.hidden)saveRun()});
