@@ -547,3 +547,44 @@ end $$;
 
 revoke execute on function public.du_create, public.du_join, public.du_settle, public.du_state, public.du_answer, public.du_ctl from public, anon;
 grant execute on function public.du_create, public.du_join, public.du_state, public.du_answer, public.du_ctl to authenticated;
+
+-- Gjest → konto: før innlogging lager gjesteøkten en engangsbillett. Etter innlogging (eller bekreftet ny konto) løser kontoen
+-- inn billetten, og gjestens serverresultater flyttes over. Finnes kontoen allerede med resultat samme dag/tema, beholdes kontoens (ingen duplikater).
+create table if not exists public.guest_claims(
+  token uuid primary key default gen_random_uuid(),
+  anon uuid not null references auth.users on delete cascade,
+  created_at timestamptz not null default now()
+);
+alter table public.guest_claims enable row level security;
+revoke all on public.guest_claims from anon, authenticated;
+
+create or replace function public.guest_ticket()
+returns uuid language plpgsql security definer set search_path = '' as $$
+declare t uuid;
+begin
+  if auth.uid() is null or coalesce((auth.jwt()->>'is_anonymous')::boolean, false) is not true then return null; end if;
+  delete from public.guest_claims where created_at < now() - interval '2 days';
+  insert into public.guest_claims(anon) values (auth.uid()) returning token into t;
+  return t;
+end $$;
+
+create or replace function public.claim_guest(p_token uuid)
+returns int language plpgsql security definer set search_path = '' as $$
+declare g uuid; me uuid := auth.uid(); n int := 0; k int;
+begin
+  if me is null or coalesce((auth.jwt()->>'is_anonymous')::boolean, false) then return 0; end if;
+  delete from public.guest_claims where token = p_token and created_at > now() - interval '2 days' returning anon into g;
+  if g is null or g = me then return 0; end if;
+  update public.results r set user_id = me where r.user_id = g and not exists(select 1 from public.results x where x.user_id = me and x.day = r.day);
+  get diagnostics k = row_count; n := n + k;
+  update public.theme_results r set user_id = me where r.user_id = g and not exists(select 1 from public.theme_results x where x.user_id = me and x.theme = r.theme and x.lvl = r.lvl);
+  get diagnostics k = row_count; n := n + k;
+  update public.starts r set user_id = me where r.user_id = g and not exists(select 1 from public.starts x where x.user_id = me and x.day = r.day);
+  delete from public.results where user_id = g;
+  delete from public.theme_results where user_id = g;
+  delete from public.starts where user_id = g;
+  return n;
+end $$;
+
+revoke execute on function public.guest_ticket, public.claim_guest from public, anon;
+grant execute on function public.guest_ticket, public.claim_guest to authenticated;

@@ -415,6 +415,24 @@ nav a.navq{width:34px;height:34px;padding:0!important;margin:0 0 0 4px;border:1.
 .gtwrap .gobar{margin-top:14px;background:none;text-align:center}.gtwrap .gtcols{margin-top:14px}.gtfoot{margin-top:14px;padding:8px 12px;border-radius:10px;background:color-mix(in srgb,var(--card) 80%,transparent)}
 .gtlobby .qcard,.gtcols .qcard{margin:0}.gtlobby.pl .gtjoin{order:2}.gtlobby.pl .gtbig{font-size:34px}.gtwrap .gthostbar,.gtwrap .rnote{margin-top:14px;padding:8px 12px;border-radius:10px;background:color-mix(in srgb,var(--card) 85%,transparent)}
 #v-lag .gthead,#v-lag .gtbar{padding:10px 14px;border-radius:14px;background:color-mix(in srgb,var(--card) 82%,transparent)}#v-lag .gtrules{padding:10px 14px;border-radius:12px;background:color-mix(in srgb,var(--card) 82%,transparent)}
+#auth{border:0;padding:0;background:none;color:#f4ead2;max-width:min(430px,94vw);width:100%;max-height:92dvh;overflow:visible}
+#auth::backdrop{background:#0b0f26b3;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+#auth[open] .apanel{animation:authin .32s cubic-bezier(.2,.9,.3,1.15)}#auth[open]::backdrop{animation:fadein .25s ease-out}@keyframes authin{from{opacity:0;transform:translateY(14px) scale(.97)}}
+.apanel{background:linear-gradient(#1e2350,#161a3d);border:1px solid #f4ead22e;border-radius:20px;padding:20px 22px 18px;box-shadow:0 24px 60px #0009;max-height:92dvh;overflow:auto}
+.ahead{display:grid;grid-template-columns:46px 1fr 36px;gap:12px;align-items:center;margin-bottom:12px}.aylva{width:46px;height:70px}.ahead h2{margin:0;font-size:24px;color:#fff6e2}.ahead p{margin:2px 0 0;font-size:14px;opacity:.8}
+.ax{align-self:start;width:36px;height:36px;border-radius:50%;border:0;background:#f4ead21a;color:#f4ead2;font-size:22px;line-height:1;cursor:pointer}.ax:hover{background:#f4ead233}
+#auth form{display:grid;gap:6px}#auth label{font-weight:700;font-size:14px;margin-top:6px}.aopt{font-weight:500;opacity:.7}
+#auth input{font:inherit;font-size:17px;min-height:48px;padding:10px 12px;border-radius:12px;border:1.5px solid #f4ead240;background:#0f1330;color:#fff6e2;width:100%;box-sizing:border-box}
+#auth input:focus-visible,#auth button:focus-visible{outline:3px solid #ff6b9e;outline-offset:2px}#auth input::placeholder{color:#f4ead27a}
+.apw{position:relative}.apw input{padding-right:52px}.aeye{position:absolute;right:4px;top:4px;width:44px;height:40px;border:0;border-radius:10px;background:none;color:#f4ead2;cursor:pointer;opacity:.75}.aeye[aria-pressed=true]{opacity:1;color:#ff8fb6}
+.arow{display:flex;gap:8px}.arow .btn{flex:none;min-width:48px}#auth .btn.pri{margin-top:10px;width:100%}.ahint{margin:2px 0 0;font-size:13px;opacity:.72}
+.aerr{margin:6px 0 0;min-height:0;color:#ff9db4;font-weight:700;font-size:14px}.aerr:empty{display:none}.aok{padding:12px 14px;border-radius:12px;background:#2f7a5233}.aok p{margin:0 0 6px}
+.alinks{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin:14px 0 0;font-size:14px}.alnk{background:none;border:0;padding:6px 2px;color:#ffd1e0;font:inherit;font-weight:700;text-decoration:underline;cursor:pointer;min-height:36px}
+nav a.navme{display:inline-flex;align-items:center;gap:6px;padding:4px 12px 4px 6px;background:color-mix(in srgb,var(--card) 70%,transparent);color:inherit;border:1.5px solid color-mix(in srgb,var(--acc) 70%,transparent)}nav a.navme svg{background:#f4ead2;border-radius:50%;padding:2px}
+#accmenu{position:fixed;z-index:50;min-width:220px;padding:8px;border-radius:14px;background:#1e2350;color:#f4ead2;box-shadow:0 16px 40px #0008;border:1px solid #f4ead22e;animation:authin .2s ease-out;display:grid}
+#accmenu a,#accmenu button{display:block;text-align:left;padding:11px 12px;border-radius:10px;color:inherit;text-decoration:none;font:inherit;font-weight:700;background:none;border:0;cursor:pointer}#accmenu a:hover,#accmenu button:hover,#accmenu a:focus-visible,#accmenu button:focus-visible{background:#f4ead21a;outline:none}
+.amhead{margin:2px 12px 8px;display:grid;font-size:14px}.amhead span{opacity:.7;font-size:12px;overflow:hidden;text-overflow:ellipsis}#am-out{border-top:1px solid #f4ead222!important;border-radius:0 0 10px 10px;margin-top:4px;color:#ff9db4!important}
+@media (prefers-reduced-motion:reduce){#auth[open] .apanel,#accmenu{animation:none}}
 .duwrap{padding-top:6px}body:has(.duhud) header{position:static}.duhud{position:sticky;top:calc(env(safe-area-inset-top) + 6px);z-index:4;display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;margin-top:12px;padding:10px 12px;border-radius:16px;background:color-mix(in srgb,var(--card) 92%,transparent);box-shadow:0 6px 20px #0004}
 .duplate{padding:6px 10px;border-radius:12px;transition:background .25s,box-shadow .25s;min-width:0}.duplate:last-of-type{text-align:right}.duplate.on{background:color-mix(in srgb,var(--acc) 22%,transparent);box-shadow:inset 0 0 0 2px var(--acc)}
 .dunm{display:block;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.duplate.me .dunm{color:var(--acc)}.dupts{font-size:13px;font-variant-numeric:tabular-nums}.dupts b{display:inline-block;font-size:16px}.dupts b.pop{animation:ptspop .5s ease-out}
@@ -496,7 +514,7 @@ html{touch-action:manipulation}.fbn{font-weight:600;margin:8px 0 2px}
     <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M2 10h26M2 17h26M2 24h26" stroke="currentColor" stroke-width="1.5" opacity=".45"/><path d="M15 2v17" stroke="#ff5c9a" stroke-width="3" stroke-linecap="round"/><path d="M10 18h10l-2 9h-6z" fill="#ff5c9a"/></svg>
     Tidsdykk</a>
   <nav aria-label="Hovedmeny">
-    <a href="#utforsk">Velg tema</a><a href="#lag">Graveteam</a><a href="#journal">Feltjournal</a><a href="#venner">Venner</a><a href="#konto" class="navacc" id="nav-acc" hidden>Logg inn</a><a href="#regler" class="navq" aria-label="Slik spiller du" title="Slik spiller du">?</a>
+    <a href="#utforsk">Velg tema</a><a href="#lag">Graveteam</a><a href="#journal">Feltjournal</a><a href="#venner">Venner</a><a href="#konto" class="navacc" id="nav-acc" role="button" hidden>Logg inn</a><a href="#regler" class="navq" aria-label="Slik spiller du" title="Slik spiller du">?</a>
   </nav>
 </div></header>
 
@@ -12028,7 +12046,7 @@ function show(v){S.view=v;if((v==='spill'||v==='resultat')&&location.hash!=='#'+
 function route(){const h=location.hash.slice(1);
   if(/^(lag|duell)(\/|$)/.test(h))return show('lag');
   if(h==='spill'){if(!resume())show('hjem');return}
-  if(h==='resultat'){if(S.run?.done)return show('resultat');const res=st.get('res',{})['daily:'+today.d];if(res?.run){S.run=res.run;return show('resultat')}return show('hjem')}if(h==='konto'){show('venner');setTimeout(()=>{$('#profile')?.scrollIntoView({behavior:RM?'auto':'smooth'});$('#ac-mail')?.focus({preventScroll:true})},60);return}show(h==='tema'?'utforsk':['hjem','utforsk','journal','redaktor','venner','regler'].includes(h)?h:'hjem')}
+  if(h==='resultat'){if(S.run?.done)return show('resultat');const res=st.get('res',{})['daily:'+today.d];if(res?.run){S.run=res.run;return show('resultat')}return show('hjem')}if(h==='logginn'){show('hjem');return authOpen(isUser()?'newpw':'login')}if(h==='konto'){show('venner');setTimeout(()=>{$('#profile')?.scrollIntoView({behavior:RM?'auto':'smooth'});$('#ac-new,#ac-pw')?.focus({preventScroll:true})},60);return}show(h==='tema'?'utforsk':['hjem','utforsk','journal','redaktor','venner','regler'].includes(h)?h:'hjem')}
 
 /* ---------- FORSIDE ---------- */
 /* ---------- FORSIDE: illustrert utgravningsfelt ----------
@@ -12459,7 +12477,7 @@ function rJournal(){
    <p class="small wlead">Funnene er spillillustrasjoner, ikke ekte gjenstander. Tekstene forteller kort om den typen gjenstand.</p>
    <div class="drawer">${allFinds.map(([n,shape,c])=>{const f=coll[n];return `<div class="cell${f?'':' locked'}"><svg viewBox="-14 -14 28 28" aria-hidden="true">${f?SH[shape](c):'<circle r="9" fill="none" stroke="currentColor" stroke-dasharray="3 3" opacity=".5"/>'}</svg><b>${f?esc(n):'Ikke funnet ennå'}</b>${f?`<span class="small">${esc(FINDTXT[n]||'')}</span><span class="small cmut">Funnet ${f.count} ${f.count===1?'gang':'ganger'}</span>`:''}</div>`}).join('')}</div></section>
   <section class="wsec"><h3 class="wh">Prestasjoner</h3><div class="stamps">${ACH.map((a,i)=>{const ok=a.ok(J);return `<div class="ach2${ok?' ok':''}" style="--r:${(i%3-1)*2}deg"><span class="stamp">${ok?'Oppnådd':'Ikke ennå'}</span><b>${esc(a.n)}</b><span class="small">${esc(a.d)}</span></div>`}).join('')}</div></section>
-  <section class="wsec"><h3 class="wh">Tidligere runder</h3><div class="page logp">
+  ${mpHTML()}<section class="wsec" id="jr-log"><h3 class="wh">Tidligere runder</h3><div class="page logp">
   ${J.log.length?`<ol class="small hist">${J.log.slice().reverse().slice(0,30).map(l=>`<li><b>${esc(l.label)}</b> · ${l.d} · ${depthTxt(l.total)}</li>`).join('')}</ol>`:'<p class="pmut">Ingen runder ennå.</p>'}</div></section>`;
   document.querySelectorAll('[data-sp]').forEach(b=>b.onclick=()=>{st.set('spade',b.dataset.sp);applySpade();rJournal()})}
 
@@ -12723,7 +12741,7 @@ function rTBoard(){const el=$('#tboard');if(!el)return;const key=el.dataset.k,[t
   el.querySelectorAll('[data-per]').forEach(b=>b.onclick=()=>{TPER=b.dataset.per;rTBoard();el.querySelector(`[data-per="${TPER}"]`)?.focus()});
   if(BACKEND)BACKEND.themeBoard(key,TPER).then(rows=>{$('#tb-list').innerHTML=boardHTML(rows,'me')}).catch(()=>{$('#tb-list').innerHTML='<p class="bempty">Lista kunne ikke hentes akkurat nå.</p>'})}
 // Spillerprofil: visningsnavn, personvern, overføring av progresjon. Innlogging kobles på via BACKEND.
-const PKEYS=['res','best','days','bridged','cards','bestStreak','career','golds','rares','coll','log','spade','revealed','profile','seenRules'];
+const PKEYS=['res','best','days','bridged','cards','bestStreak','career','golds','rares','coll','log','spade','revealed','profile','seenRules','group','mp'];
 function rProfile(){const el=$('#profile');if(!el)return;const p=profile();
   el.innerHTML=`<section class="wsec"><h3 class="wh">Spillerprofil</h3><div class="page prof">
    <label for="pf-name"><b>Visningsnavn</b> <span class="small pmut">– vises på leaderboard. E-post og fullt navn vises aldri.</span></label>
@@ -12794,6 +12812,7 @@ function rRegler(){$('#rule-scale').innerHTML=scaleHTML()}
    Kjører bare på eget nettsted (Claude-artifacten blokkerer andre servere). Publishable-nøkkelen er offentlig med vilje;
    all tilgang styres av reglene i supabase.sql. Gjester logges inn anonymt, og en konto knyttes til samme bruker-id,
    så gjesteprogresjonen følger med. */
+const RECOV=/type=recovery/.test(location.hash);
 const SB_URL='https://kmenfavmejuyeconfhmm.supabase.co',SB_KEY='sb_publishable_JI6EmxGC6q4NwyXDgMhPUA_PUCMp-xE';
 const AUTHERR=e=>{const m=(e&&e.message||'')+'',sec=m.match(/(\d+)\s*(seconds|sekunder)/);
   return sec?`Vent ${sec[1]} sekunder før du ber om en ny lenke. Sjekk innboksen (og søppelpost) – lenken kan allerede ha kommet.`
@@ -12820,24 +12839,15 @@ async function initBackend(){
     themeBoard:async(key,per)=>{const[t,l]=key.split(':');return(await rpc('theme_board',{p_theme:t,p_lvl:l,p_period:per})).map((x,i)=>({id:x.me?'me':'r'+i,name:x.name,total:x.total}))},
     started:async day=>{await sb.from('starts').upsert({user_id:sbUid,day},{ignoreDuplicates:true})},
     push:async()=>{const p=profile();await sb.from('profiles').upsert({id:sbUid,name:p.name,hidden:!!p.hidden,progress:progressSnap(),updated_at:new Date().toISOString()})}};
-  sb.auth.onAuthStateChange((ev,s)=>{session=s;const id=s?.user?.id||null;if(id&&id!==sbUid){sbUid=id;setTimeout(()=>syncProgress().catch(console.warn),0)}
+  sb.auth.onAuthStateChange((ev,s)=>{session=s;if(ev==='PASSWORD_RECOVERY')setTimeout(()=>authOpen('newpw'),0);const id=s?.user?.id||null;if(id&&id!==sbUid){sbUid=id;setTimeout(()=>syncProgress().catch(console.warn),0)}
     if(!s&&ev==='SIGNED_OUT')sb.auth.signInAnonymously();navAcc();if(S.view==='venner')rVenner()});
   sbUid=session.user.id;navAcc();homeAct();$('#ft-store').textContent='dagens resultater og leaderboard ligger på serveren';$('#jr-store').textContent='Lagres i nettleseren og på kontoen din når du er logget inn.';await syncProgress();
   // Et resultat spilt før tilkoblingen var klar (eller offline) sendes nå
   sendThemes();
   const res=st.get('res',{})['daily:'+today.d];if(res&&!st.get('sent:'+today.d))sendDaily(res.run||{total:res.total,ans:[],t0:Date.now()});
   if(S.view==='venner')rVenner();
+  if(RECOV)authOpen('newpw');
 }
-// Ved innlogging: hent kontoens progresjon. Ulik progresjon på konto og i nettleseren → spilleren velger.
-async function syncProgress(){S.conflict=null;
-  // Samme bruker som sist på denne enheten: nettleserens progresjon er fasit
-  if(st.get('sbuid',null)===sbUid){await BACKEND.push();return}
-  const{data,error}=await BACKEND.sb.from('profiles').select('name,hidden,progress').eq('id',sbUid).maybeSingle();if(error)throw error;
-  const local=Object.keys(st.get('res',{})).length>0,remote=data?.progress&&Object.keys(data.progress.res||{}).length>0;
-  // Kontoen har ingenting nettleseren mangler (f.eks. samme gjest før denne versjonen): bare lagre
-  const lr=st.get('res',{});if(!remote||Object.keys(data.progress.res).every(k=>k in lr)){st.set('sbuid',sbUid);await BACKEND.push();return}
-  if(!local){PKEYS.forEach(k=>{if(data.progress[k]!=null)st.set(k,data.progress[k])});st.set('profile',{name:data.name,hidden:data.hidden});st.set('sbuid',sbUid);return}
-  S.conflict=data;if(S.view==='venner')rVenner()}
 // Temaresultater som ikke er sendt ennå (første forsøk per tema og nivå)
 async function sendThemes(){if(!BACKEND)return;const q=st.get('tpend',{});for(const k of Object.keys(q)){try{await BACKEND.submitTheme(k,q[k]);delete q[k];st.set('tpend',q)}catch(e){console.warn('Kunne ikke sende temaresultatet',e)}}
   if($('#tboard'))rTBoard()}
@@ -12850,26 +12860,146 @@ function homeAct(){const el=$('#h-act');if(!el||!BACKEND)return;clearTimeout(act
     el.setAttribute('aria-label',`${n} har spilt dagens utgravning i dag`);
     if(RM||from===n)return;const t0=performance.now(),D=1100,hn=el.querySelector('.hn');
     const step=t=>{const k=Math.min(1,(t-t0)/D),e=1-(1-k)**3;hn.textContent=fmt(Math.round(from+(n-from)*e));if(k<1)requestAnimationFrame(step);else{hn.classList.remove('pop');void hn.offsetWidth;hn.classList.add('pop')}};requestAnimationFrame(step)}).catch(()=>{el.hidden=true})}
-function navAcc(){const a=$('#nav-acc');if(!a)return;a.hidden=!BACKEND;const u=BACKEND?.user();a.textContent=u&&!u.is_anonymous?'Konto':'Logg inn'}
-function accountHTML(){if(!BACKEND)return `<p class="small">Innlogging er ikke tilgjengelig i denne versjonen. Du kan spille uten konto – progresjonen ligger i denne nettleseren.</p>`;
-  const u=BACKEND.user();if(S.conflict)return `<div class="rnote" role="status"><b>Kontoen har annen lagret progresjon enn denne nettleseren.</b> Hvilken vil du beholde? Den andre blir erstattet.</div>
-    <div class="field"><button class="btn pri" id="cf-acc" type="button">Bruk kontoens progresjon</button><button class="btn" id="cf-loc" type="button">Bruk denne nettleserens</button></div>`;
-  if(u&&!u.is_anonymous)return `<p class="small">Innlogget som <b>${esc(u.email||'')}</b>. Streak, karrieredybde, funn, rekorder og tidligere runder lagres på kontoen. E-posten vises aldri for andre.</p>
-    <div class="field"><button class="btn" id="ac-out" type="button">Logg ut</button></div>`;
-  return `<p class="small">Spill videre på mobil og PC og ta vare på streaken din. Skriv e-posten din, så får du en innloggingslenke – ingen passord. Progresjonen du har nå, blir med.</p>
-    <label for="ac-mail" class="small">E-post</label><form class="field" id="ac-form"><input id="ac-mail" type="email" required autocomplete="email" inputmode="email" placeholder="navn@eksempel.no">
-    <button class="btn pri" id="ac-go">Send innloggingslenke</button></form>`}
-function bindAccount(ok){if(!BACKEND)return;const sb=BACKEND.sb,to=location.origin+location.pathname+'#venner';
-  const f=$('#ac-form');if(f)f.onsubmit=async e=>{e.preventDefault();const mail=$('#ac-mail').value.trim(),btn=$('#ac-go');
-    if(!/^\S+@\S+\.\S+$/.test(mail))return ok('E-postadressen ser ikke riktig ut.');btn.disabled=true;ok('Sender …');
-    let{error}=await sb.auth.updateUser({email:mail},{emailRedirectTo:to});
-    if(error&&/already|registered|exists/i.test(error.message+(error.code||'')))({error}=await sb.auth.signInWithOtp({email:mail,options:{shouldCreateUser:false,emailRedirectTo:to}}));
-    if(error){btn.disabled=false;return ok(AUTHERR(error))}
-    ok(`Lenken er sendt til ${mail}. Åpne e-posten fra Supabase (sjekk også søppelpost) og trykk på lenken.`);
-    let n=60;const t=setInterval(()=>{btn.textContent=--n>0?`Send på nytt (${n})`:'Send på nytt';if(n<=0){clearInterval(t);btn.disabled=false}},1000)};
-  $('#ac-out')&&($('#ac-out').onclick=async()=>{await sb.auth.signOut();ok('Du er logget ut. Progresjonen er fortsatt lagret på kontoen.')});
-  $('#cf-acc')&&($('#cf-acc').onclick=()=>{const d=S.conflict;PKEYS.forEach(k=>{if(d.progress[k]!=null)st.set(k,d.progress[k])});st.set('profile',{name:d.name,hidden:d.hidden});st.set('sbuid',sbUid);S.conflict=null;rVenner()});
-  $('#cf-loc')&&($('#cf-loc').onclick=async()=>{S.conflict=null;st.set('sbuid',sbUid);await BACKEND.push();rVenner()})}
+
+/* ---------- KONTO: registrering, innlogging, glemt passord, profilmeny ----------
+   Supabase Auth (samme brukere som leaderboard og venner). Passord sendes bare til Supabase, som lagrer dem hashet (bcrypt);
+   spillet lagrer aldri passord. Økten holdes av Supabase-klienten. En gjest som logger inn eller oppretter konto
+   tar med seg progresjonen: lokalt slås den sammen uten duplikater, og serverresultatene flyttes med en engangsbillett. */
+const AUTHMSG=e=>{const m=((e&&e.message)||'')+' '+((e&&e.code)||'');
+  return /invalid login|invalid_credentials/i.test(m)?'Feil e-post eller passord. Har du brukt innloggingslenke før? Velg «Glemt passord?» for å lage et passord.'
+   :/not confirmed|email_not_confirmed/i.test(m)?'Du må bekrefte e-postadressen først. Sjekk innboksen (og søppelpost) for e-posten fra Tidsdykk.'
+   :/weak|password should|at least/i.test(m)?'Passordet er for svakt. Bruk minst 8 tegn, gjerne en kombinasjon av ord og tall.'
+   :/already|exists|registered/i.test(m)?'Det finnes allerede en konto med denne e-postadressen. Logg inn i stedet.'
+   :/fetch|network|failed to|load failed|timeout/i.test(m)?'Fikk ikke kontakt med innloggingstjenesten. Sjekk nettet og prøv igjen.'
+   :/same_password|different from the old/i.test(m)?'Det nye passordet må være forskjellig fra det gamle.'
+   :AUTHERR(e)};
+const okMail=m=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m);
+const isUser=()=>{const u=BACKEND?.user();return !!(u&&!u.is_anonymous)};
+const ylvaMini=()=>`<svg class="aylva" viewBox="-18 -70 40 74" aria-hidden="true">${ARCH.replace(/<path class="lamp"[^>]*\/>/,'')}</svg>`;
+const eye=`<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg>`;
+const pwField=(id,ac,label,hint='')=>`<label for="${id}">${label}</label><div class="apw"><input id="${id}" type="password" required autocomplete="${ac}" minlength="${ac==='new-password'?8:1}"${hint?` aria-describedby="${id}-h"`:''}><button type="button" class="aeye" data-eye="${id}" aria-label="Vis passord" aria-pressed="false">${eye}</button></div>${hint?`<p class="ahint" id="${id}-h">${hint}</p>`:''}`;
+
+function authOpen(view='login',msg=''){let d=$('#auth');
+  if(!d){d=document.createElement('dialog');d.id='auth';d.setAttribute('aria-labelledby','auth-h');document.body.append(d);
+    d.addEventListener('click',e=>{if(e.target===d)d.close()});d.addEventListener('close',()=>{if(location.hash==='#logginn')history.replaceState(null,'','#hjem')})}
+  const mail=$('#a-mail')?.value||'';
+  const head=(h,p)=>`<div class="ahead">${ylvaMini()}<div><h2 id="auth-h">${h}</h2>${p?`<p>${p}</p>`:''}</div><button type="button" class="ax" aria-label="Lukk">×</button></div>`;
+  const note=`<p class="aerr" id="a-msg" role="alert">${esc(msg)}</p>`;
+  const V={
+   login:()=>`${head('Logg inn','Fortsett der du slapp – på mobil og Mac.')}<form id="a-form" novalidate>
+     <label for="a-mail">E-postadresse</label><input id="a-mail" type="email" required autocomplete="username" inputmode="email" autocapitalize="off" spellcheck="false" value="${esc(mail)}">
+     ${pwField('a-pw','current-password','Passord')}${note}<button class="btn pri big" id="a-go">Logg inn</button></form>
+     <p class="alinks"><button type="button" class="alnk" data-av="forgot">Glemt passord?</button><span>Ny i Tidsdykk? <button type="button" class="alnk" data-av="signup">Opprett konto</button></span></p>`,
+   signup:()=>`${head('Opprett konto','Tar få sekunder. Progresjonen din som gjest blir med.')}<form id="a-form" novalidate>
+     <label for="a-mail">E-postadresse</label><input id="a-mail" type="email" required autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" value="${esc(mail)}">
+     ${pwField('a-pw','new-password','Passord','Minst 8 tegn.')}
+     <label for="a-name">Visningsnavn <span class="aopt">(valgfritt – vises på topplistene)</span></label><div class="arow"><input id="a-name" maxlength="24" autocomplete="nickname" placeholder="${esc(profile().name)}"><button type="button" class="btn" id="a-rand" aria-label="Lag tilfeldig navn">🎲</button></div>
+     ${note}<button class="btn pri big" id="a-go">Opprett konto</button><p class="ahint">E-postadressen er privat og vises aldri for andre.</p></form>
+     <p class="alinks"><span>Har du konto? <button type="button" class="alnk" data-av="login">Logg inn</button></span></p>`,
+   forgot:()=>`${head('Glemt passord','Vi sender en lenke der du kan velge nytt passord.')}<form id="a-form" novalidate>
+     <label for="a-mail">E-postadresse</label><input id="a-mail" type="email" required autocomplete="username" inputmode="email" autocapitalize="off" spellcheck="false" value="${esc(mail)}">
+     ${note}<button class="btn pri big" id="a-go">Send lenke</button></form><p class="alinks"><button type="button" class="alnk" data-av="login">← Tilbake til innlogging</button></p>`,
+   sent:()=>`${head('Sjekk e-posten','')}<div class="aok"><p>${msg}</p><p class="ahint">Finner du den ikke? Se i søppelpost, eller vent et minutt og prøv igjen.</p></div>
+     <p class="alinks"><button type="button" class="alnk" data-av="login">← Tilbake til innlogging</button></p>`,
+   newpw:()=>`${head('Velg nytt passord','Du er nesten ferdig.')}<form id="a-form" novalidate>${pwField('a-pw','new-password','Nytt passord','Minst 8 tegn.')}${note}<button class="btn pri big" id="a-go">Lagre passord</button></form>`};
+  d.innerHTML=`<div class="apanel">${V[view]()}</div>`;d.dataset.v=view;
+  if(!d.open){try{d.showModal()}catch{d.setAttribute('open','')}}
+  d.querySelector('.ax').onclick=()=>d.close();
+  d.querySelectorAll('[data-av]').forEach(b=>b.onclick=()=>authOpen(b.dataset.av));
+  d.querySelectorAll('[data-eye]').forEach(b=>b.onclick=()=>{const i=$('#'+b.dataset.eye),on=i.type==='password';i.type=on?'text':'password';b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',on?'Skjul passord':'Vis passord')});
+  $('#a-rand')&&($('#a-rand').onclick=()=>{$('#a-name').value=randName()});
+  const f=$('#a-form');if(f)f.onsubmit=e=>{e.preventDefault();authSubmit(view)};
+  const first=d.querySelector(view==='newpw'?'#a-pw':mail&&view==='login'?'#a-pw':'#a-mail');if(first&&!MOB.matches)first.focus()}
+
+async function authSubmit(view){const say=t=>{const m=$('#a-msg');if(m)m.textContent=t},btn=$('#a-go');
+  if(!BACKEND)return say(/claude/.test(location.hostname)?'Innlogging virker bare på tidsdykk.no.':'Innloggingstjenesten er ikke tilgjengelig akkurat nå. Prøv igjen om litt.');
+  const sb=BACKEND.sb,mail=($('#a-mail')?.value||'').trim(),pw=$('#a-pw')?.value||'',back=location.origin+location.pathname;
+  if(view!=='newpw'&&!okMail(mail))return say('Skriv en gyldig e-postadresse, for eksempel navn@eksempel.no.'),$('#a-mail').focus();
+  if((view==='login')&&!pw)return say('Skriv passordet ditt.');
+  if((view==='signup'||view==='newpw')&&pw.length<8)return say('Passordet er for kort. Bruk minst 8 tegn.'),$('#a-pw').focus();
+  if((view==='signup'||view==='newpw')&&/^(.)\1+$|^(12345678|passord|password|qwertyui)/i.test(pw))return say('Passordet er for lett å gjette. Velg noe annet.');
+  const label=btn.textContent;btn.disabled=true;btn.textContent='Vent litt …';say('');
+  try{
+    if(view==='login'){await guestTicket();const{error}=await sb.auth.signInWithPassword({email:mail,password:pw});if(error)throw error;
+      $('#auth').close();toast('Du er logget inn');}
+    else if(view==='signup'){await guestTicket();const nm=($('#a-name').value||'').trim().replace(/\s+/g,' ');if(nm.length>=2){st.set('profile',{...profile(),name:nm});st.set('pname',1)}
+      const{data,error}=await sb.auth.signUp({email:mail,password:pw,options:{emailRedirectTo:back,data:{name:profile().name}}});if(error)throw error;
+      if(data.user&&!(data.user.identities||[]).length)throw{message:'already registered'};   // Supabase skjuler om e-posten finnes; tom identitetsliste betyr at den gjør det
+      if(data.session){$('#auth').close();toast('Kontoen er opprettet')}
+      else authOpen('sent',`Vi har sendt en bekreftelse til <b>${esc(mail)}</b>. Trykk på lenken i e-posten, så er kontoen klar og progresjonen din flyttes over.`)}
+    else if(view==='forgot'){const{error}=await sb.auth.resetPasswordForEmail(mail,{redirectTo:back});if(error)throw error;
+      authOpen('sent',`Hvis det finnes en konto for <b>${esc(mail)}</b>, har vi sendt en lenke for å velge nytt passord.`)}
+    else if(view==='newpw'){const{error}=await sb.auth.updateUser({password:pw});if(error)throw error;$('#auth').close();toast('Passordet er lagret – du er logget inn')}}
+  catch(e){say(AUTHMSG(e));if(btn.isConnected){btn.disabled=false;btn.textContent=label}}}
+
+// Engangsbillett fra gjesteøkten, så serverresultatene kan flyttes til kontoen etter innlogging (også når e-postlenken åpnes i en ny fane)
+async function guestTicket(){if(!BACKEND||isUser())return;try{const t=await BACKEND.rpc('guest_ticket');if(t)st.set('gticket',{t,at:Date.now()})}catch(e){console.warn('Gjestebillett',e)}}
+async function claimGuest(){const g=st.get('gticket',null);if(!g||!isUser())return;st.set('gticket',null);if(Date.now()-g.at>2*864e5)return;
+  try{await BACKEND.rpc('claim_guest',{p_token:g.t})}catch(e){console.warn('Kunne ikke flytte gjesteresultater',e)}}
+
+// Slår sammen progresjon fra to steder uten å telle samme runde to ganger. Runder (res) er nøklet per dag/tema,
+// og tellere som karrieredybde og gullsvar regnes opp bare for runder den ene siden mangler.
+function mergeProgress(L,R){L=L||{};R=R||{};const U=(a,b)=>[...new Set([...(a||[]),...(b||[])])],mx=k=>Math.max(L[k]||0,R[k]||0);
+  const base=(L.career||0)>=(R.career||0)?L:R,oth=base===L?R:L,bres=base.res||{},ores=oth.res||{};
+  const extra=Object.keys(ores).filter(k=>!(k in bres)).map(k=>ores[k]),tiers=x=>(x?.run?.ans||[]).map(a=>a.tier);
+  const coll=JSON.parse(JSON.stringify(base.coll||{}));
+  for(const x of extra)for(const f of x?.run?.finds||[]){const c=coll[f.n]||{n:f.n,shape:f.shape,c:f.c,first:todayKey,count:0};c.count++;coll[f.n]=c}
+  for(const[n,c]of Object.entries(oth.coll||{}))if(!coll[n])coll[n]=c;
+  const lk=l=>[l.d,l.kind,l.key].join('|'),logs={};for(const l of[...(R.log||[]),...(L.log||[])])logs[lk(l)]=l;
+  const mp={};for(const m of[...(R.mp||[]),...(L.mp||[])])mp[m.id]=m;
+  return{v:1,res:{...ores,...bres},coll,
+    career:(base.career||0)+extra.reduce((s,x)=>s+(x?.total||0),0),
+    golds:(base.golds||0)+extra.reduce((s,x)=>s+tiers(x).filter(t=>t==='gull').length,0),
+    rares:(base.rares||0)+extra.reduce((s,x)=>s+tiers(x).filter(t=>t==='gull'||t==='sjelden').length,0),
+    best:mx('best'),bestStreak:mx('bestStreak'),cards:mx('cards'),
+    days:U(L.days,R.days).sort(),bridged:U(L.bridged,R.bridged).sort(),revealed:U(R.revealed,L.revealed).slice(-300),
+    log:Object.values(logs).sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:0).slice(-200),mp:Object.values(mp).sort((a,b)=>a.at-b.at).slice(-100),
+    spade:L.spade??R.spade,seenRules:L.seenRules||R.seenRules,group:L.group??R.group,profile:L.profile??R.profile}}
+// Ved hver oppstart og innlogging: slå sammen kontoens og nettleserens progresjon og lagre resultatet begge steder.
+async function syncProgress(){S.conflict=null;await claimGuest();
+  const{data,error}=await BACKEND.sb.from('profiles').select('name,hidden,progress').eq('id',sbUid).maybeSingle();if(error)throw error;
+  const switched=st.get('sbuid',null)!==sbUid,m=mergeProgress(progressSnap(),data?.progress);
+  PKEYS.forEach(k=>{if(m[k]!==undefined&&k!=='profile')st.set(k,m[k])});
+  if(switched&&data?.name&&!st.get('pname',null))st.set('profile',{name:data.name,hidden:!!data.hidden});st.set('pname',null);
+  st.set('sbuid',sbUid);await BACKEND.push();
+  if(S.view==='journal')rJournal();else if(S.view==='hjem')homeAct();else if(S.view==='venner')rVenner()}
+
+// Toppmenyen: «Logg inn» for gjester, profilknapp med meny for innloggede
+function navAcc(){const a=$('#nav-acc');if(!a)return;a.hidden=!BACKEND;const on=isUser(),p=profile();
+  a.classList.toggle('navme',on);a.setAttribute('aria-haspopup',on?'menu':'dialog');a.setAttribute('aria-expanded','false');
+  a.innerHTML=on?`<svg viewBox="-12 -30 24 32" width="22" height="26" aria-hidden="true">${gtFig('#2f7fbf')}</svg><span>${esc(p.name.split(' ')[0].slice(0,12))}</span>`:'Logg inn';
+  a.setAttribute('aria-label',on?`Profil: ${p.name}`:'Logg inn eller opprett konto')}
+function accMenu(btn){let m=$('#accmenu');if(m){m.remove();btn.setAttribute('aria-expanded','false');return}
+  const u=BACKEND.user(),r=btn.getBoundingClientRect();m=document.createElement('div');m.id='accmenu';m.setAttribute('role','menu');
+  m.style.top=Math.round(r.bottom+6)+'px';m.style.right=Math.max(8,Math.round(innerWidth-r.right))+'px';
+  m.innerHTML=`<p class="amhead"><b>${esc(profile().name)}</b><span>${esc(u?.email||'')}</span></p>
+   <a role="menuitem" href="#journal">Min feltjournal</a><a role="menuitem" href="#journal" data-to="jr-log">Mine resultater</a><a role="menuitem" href="#venner">Mine grupper</a><a role="menuitem" href="#konto">Innstillinger</a>
+   <button role="menuitem" type="button" id="am-out">Logg ut</button>`;
+  document.body.append(m);btn.setAttribute('aria-expanded','true');m.querySelector('a').focus();
+  const close=()=>{m.remove();btn.setAttribute('aria-expanded','false');removeEventListener('click',out,true);removeEventListener('keydown',esc1)},
+    out=e=>{if(!m.contains(e.target)&&e.target!==btn&&!btn.contains(e.target))close()},esc1=e=>{if(e.key==='Escape'){close();btn.focus()}};
+  setTimeout(()=>{addEventListener('click',out,true);addEventListener('keydown',esc1)},0);
+  m.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{close();if(a.dataset.to)setTimeout(()=>$('#'+a.dataset.to)?.scrollIntoView({behavior:RM?'auto':'smooth'}),120)}));
+  $('#am-out').onclick=()=>{close();logOut()}}
+async function logOut(){try{await BACKEND.sb.auth.signOut()}catch{}
+  // Progresjonen ligger på kontoen; nettleseren starter som ny gjest, så neste person på enheten ikke ser den
+  PKEYS.forEach(k=>localStorage.removeItem('tdg-'+k));['sbuid','active','tpend'].forEach(k=>localStorage.removeItem('tdg-'+k));
+  toast('Du er logget ut. Progresjonen er lagret på kontoen.');setTimeout(()=>{location.hash='#hjem';location.reload()},700)}
+
+function accountHTML(){if(!BACKEND)return `<p class="small">Innlogging er ikke tilgjengelig ${/claude/.test(location.hostname)?'her – bruk <a href="https://tidsdykk.no/#konto">tidsdykk.no</a>':'akkurat nå'}. Du kan spille uten konto – progresjonen ligger i denne nettleseren.</p>`;
+  const u=BACKEND.user();
+  if(isUser())return `<p class="small">Innlogget som <b>${esc(u.email||'')}</b> (vises aldri for andre). Streak, karrieredybde, rekorder, funn, feltjournal, grupper og resultater fra Graveteam og Graveduell lagres på kontoen.</p>
+    <div class="field"><button class="btn" id="ac-pw" type="button">Bytt passord</button><button class="btn" id="ac-out" type="button">Logg ut</button></div>`;
+  return `<p class="small">Du spiller som gjest. Med konto tar du med deg streak, feltjournal og funn mellom mobil og Mac. Progresjonen du har nå, blir med.</p>
+    <div class="field"><button class="btn pri" id="ac-new" type="button">Opprett konto</button><button class="btn" id="ac-in" type="button">Logg inn</button></div>`}
+function bindAccount(){if(!BACKEND)return;
+  $('#ac-new')&&($('#ac-new').onclick=()=>authOpen('signup'));$('#ac-in')&&($('#ac-in').onclick=()=>authOpen('login'));
+  $('#ac-pw')&&($('#ac-pw').onclick=()=>authOpen('newpw'));$('#ac-out')&&($('#ac-out').onclick=logOut)}
+
+// Resultater fra Graveteam og Graveduell i feltjournalen (lagres på kontoen sammen med resten)
+function mpRecord(o){const l=st.get('mp',[]);if(l.some(x=>x.id===o.id))return;l.push({...o,d:todayKey,at:Date.now()});st.set('mp',l.slice(-100));BACKEND?.push().catch(()=>{})}
+function mpHTML(){const l=st.get('mp',[]);if(!l.length)return '';
+  return `<section class="wsec"><h3 class="wh">Graveteam og Graveduell</h3><div class="page logp"><ol class="small hist">${l.slice().reverse().slice(0,20).map(x=>`<li><b>${x.t==='duell'?(x.won?'Vant duell':'Tapte duell'):'Graveteam'}</b> · ${esc(x.label)}${x.vs?` mot ${esc(x.vs)}`:''} · ${x.d} · ${x.pts} p${x.n!=null?` · ${x.n} svar`:''}${x.place?` · ${x.place}. plass av ${x.of}`:''}</li>`).join('')}</ol></div></section>`}
 
 
 /* ---------- GRAVETEAM: flerspiller med felles, serverstyrt klokke ----------
@@ -13005,6 +13135,7 @@ function gtNum(el,to,fmtF,delay=0,ms=1400){if(!el)return;if(RM||!to){el.textCont
 const gtCm=c=>c<100?c+' cm':(c/100).toLocaleString('nb-NO',{maximumFractionDigits:2})+' m';
 
 function gtRender(){const s=GT.s,el=$('#lag'),host=gtHost(s),shut=gtShut(s),sc=gtScore(s);
+  if(s.state==='done'&&sc.R[s.me]){const P=[...s.players].sort((a,b)=>sc.R[b.id].pts-sc.R[a.id].pts);mpRecord({id:'lag:'+s.code+':'+s.round,t:'lag',label:s.label,pts:sc.R[s.me].pts,place:P.findIndex(p=>p.id===s.me)+1,of:P.length})}
   if(!$('#gt-main')){el.innerHTML=`${gtScene()}<div class="gtwrap"><div id="gt-away"></div><p class="rnote" id="gt-net" hidden role="status">Mistet forbindelsen – prøver igjen. Svaret du allerede har sendt er lagret.</p><div id="gt-main"></div></div><div id="gt-flash" class="gtflash" role="status"></div>`;GT.key='';GT.shown={}}
   const sent=s.answers.some(a=>a.u===s.me&&a.i===s.idx)||!!GT.sent[s.round+':'+s.idx];
   const key=[s.state,s.round,s.idx,s.state==='q'?(shut?'s':'o'):'',host?'h':'',sent?'a':''].join('|');
@@ -13195,7 +13326,7 @@ async function duPoll(){clearTimeout(DU.poll);if(S.view!=='lag'||!DU.code)return
 function duEnd(msg){DU.code=null;clearInterval(DU.tick);$('#lag').innerHTML=`${gtScene()}<section class="qcard gtin" style="margin-top:30px"><h2>${esc(msg)}</h2><p><a class="btn pri" href="#duell">Ny duell</a> <a class="btn" href="#hjem">Til forsiden</a></p></section>`;gtEmpty()}
 async function duCtl(a,extra={}){try{await BACKEND.rpc('du_ctl',{p_code:DU.code,p_action:a,...extra});duPoll()}catch(e){toast('Det gikk ikke: '+(e.message||'prøv igjen'))}}
 
-function duRender(){const s=DU.s,el=$('#lag');
+function duRender(){const s=DU.s,el=$('#lag');if(s.state==='done'&&s.winner){const r=duScore(s).R[s.me];mpRecord({id:'duell:'+s.code+':'+s.round,t:'duell',label:s.label,won:s.winner===s.me,pts:r?.pts||0,n:r?.n||0,vs:duRaw(s,duOther(s,s.me))})}
   if(!$('#du-main')){el.innerHTML=`${gtScene()}<div class="gtwrap duwrap"><p class="rnote" id="du-net" hidden role="status">Mistet forbindelsen – prøver igjen. Turen og poengene ligger trygt på serveren.</p><div id="du-away"></div><div id="du-main"></div></div><div id="gt-flash" class="gtflash" role="status"></div>`;DU.key='';GT.shown={}}
   const key=[s.state,s.round,s.state==='lobby'?[s.cat,s.b,s.b_name,s.ready_a,s.ready_b].join():''].join('|');
   const fresh=s.answers.length-1>DU.seen&&DU.seen>=0;
@@ -13293,6 +13424,7 @@ function gtQR(el,url){const draw=()=>{try{const q=qrcode(0,'M');q.addData(url);q
   if(window.qrcode)return draw();const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js';sc.onload=draw;sc.onerror=()=>el.hidden=true;document.head.append(sc)}
 
 initBackend().catch(e=>{BACKEND=null;console.warn('Supabase utilgjengelig',e)});
+$('#nav-acc').addEventListener('click',e=>{e.preventDefault();if(!BACKEND)return toast('Innloggingstjenesten er ikke tilgjengelig akkurat nå');isUser()?accMenu(e.currentTarget):authOpen('login')});
 
 addEventListener('pagehide',saveRun);document.addEventListener('visibilitychange',()=>{if(document.hidden)saveRun()});
 addEventListener('hashchange',()=>{if(location.hash===S.hashSkip){S.hashSkip=null;return}if(location.hash)route()});
