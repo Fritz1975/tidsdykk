@@ -406,3 +406,144 @@ begin
     update public.rooms set state = 'closed' where code = p_code;
   else raise exception 'ugyldig handling nå'; end if;
 end $$;
+-- Graveduell: to spillere på tur, 10 sekunder per tur, serverens klokke er fasit. Tabellene er lukket; alt går via funksjonene.
+-- Klokka: deadline settes til nå + 10,4 s ved hvert turbytte (0,4 s dekker forsinkelsen før motstanderen ser turen; vises aldri over 10).
+-- Duellen avgjøres av serveren: kommer ikke et godkjent svar før deadline (+0,3 s nettslakk), vinner motstanderen.
+create table if not exists public.duels(
+  code text primary key,
+  a uuid not null references auth.users on delete cascade,
+  b uuid references auth.users on delete set null,
+  a_name text not null, b_name text,
+  cat text not null, cat_label text not null default '',
+  state text not null default 'lobby' check (state in ('lobby','play','done','closed')),
+  round int not null default 1,
+  ready_a boolean not null default false, ready_b boolean not null default false,
+  turn uuid, deadline timestamptz, winner uuid, reason text,
+  a_seen timestamptz not null default now(), b_seen timestamptz,
+  created_at timestamptz not null default now()
+);
+create table if not exists public.duel_answers(
+  code text not null references public.duels on delete cascade,
+  round int not null, n int not null,
+  user_id uuid not null references auth.users on delete cascade,
+  key text not null check (char_length(key) <= 80),
+  answer text not null check (char_length(answer) <= 80),
+  pts int not null check (pts in (50,150,300,500)),
+  at timestamptz not null default now(),
+  primary key(code, round, n),
+  unique(code, round, key)
+);
+alter table public.duels enable row level security;
+alter table public.duel_answers enable row level security;
+revoke all on public.duels, public.duel_answers from anon, authenticated;
+
+create or replace function public.du_create(p_cat text, p_label text, p_name text)
+returns text language plpgsql security definer set search_path = '' as $$
+declare c text; al text := 'ACDEFHJKLMNPRTUVWXY34679'; i int;
+begin
+  if auth.uid() is null then raise exception 'ikke innlogget'; end if;
+  delete from public.duels where created_at < now() - interval '24 hours';
+  loop
+    c := ''; for i in 1..5 loop c := c || substr(al, 1 + floor(random() * length(al))::int, 1); end loop;
+    exit when not exists(select 1 from public.duels where code = c) and not exists(select 1 from public.rooms where code = c);
+  end loop;
+  insert into public.duels(code, a, a_name, cat, cat_label) values (c, auth.uid(), left(trim(p_name), 20), left(p_cat, 30), left(p_label, 80));
+  return c;
+end $$;
+
+create or replace function public.du_join(p_code text, p_name text)
+returns text language plpgsql security definer set search_path = '' as $$
+declare d public.duels;
+begin
+  if auth.uid() is null then raise exception 'ikke innlogget'; end if;
+  select * into d from public.duels where code = upper(trim(p_code)) for update;
+  if d is null or d.state = 'closed' then raise exception 'duellen finnes ikke'; end if;
+  if d.a = auth.uid() then return d.code; end if;
+  if d.b = auth.uid() then
+    if d.state = 'lobby' then update public.duels set b_name = left(trim(p_name), 20) where code = d.code; end if;
+    return d.code;
+  end if;
+  if d.b is not null then raise exception 'duellen er full'; end if;
+  update public.duels set b = auth.uid(), b_name = left(trim(p_name), 20), b_seen = now(), ready_a = false where code = d.code;
+  return d.code;
+end $$;
+
+-- Avgjør tid ute. Kalles fra state og answer, så begge enheter får samme utfall.
+create or replace function public.du_settle(p_code text)
+returns void language plpgsql security definer set search_path = '' as $$
+begin
+  update public.duels set state = 'done', winner = case when turn = a then b else a end, reason = 'tid'
+  where code = p_code and state = 'play' and now() > deadline + interval '300 milliseconds';
+end $$;
+
+create or replace function public.du_state(p_code text)
+returns json language plpgsql security definer set search_path = '' as $$
+declare d public.duels; me uuid := auth.uid();
+begin
+  perform public.du_settle(p_code);
+  select * into d from public.duels where code = p_code;
+  if d is null then return json_build_object('gone', true); end if;
+  if me is distinct from d.a and me is distinct from d.b then return json_build_object('notin', true, 'state', d.state, 'full', d.b is not null); end if;
+  if me = d.a then update public.duels set a_seen = now() where code = p_code; else update public.duels set b_seen = now() where code = p_code; end if;
+  return json_build_object('code', d.code, 'state', d.state, 'round', d.round, 'cat', d.cat, 'label', d.cat_label,
+    'me', me, 'a', d.a, 'b', d.b, 'a_name', d.a_name, 'b_name', d.b_name, 'ready_a', d.ready_a, 'ready_b', d.ready_b,
+    'turn', d.turn, 'deadline', d.deadline, 'now', now(), 'winner', d.winner, 'reason', d.reason,
+    'a_away', d.a_seen < now() - interval '15 seconds', 'b_away', d.b is not null and d.b_seen < now() - interval '15 seconds',
+    'answers', (select coalesce(json_agg(json_build_object('n', x.n, 'u', x.user_id, 'k', x.key, 't', x.answer, 'p', x.pts) order by x.n), '[]')
+      from public.duel_answers x where x.code = p_code and x.round = d.round));
+end $$;
+
+-- Ett godkjent svar. p_n er antall svar klienten har sett: et dobbeltklikk eller gjentatt sending har feil p_n og avvises uten å telle.
+create or replace function public.du_answer(p_code text, p_n int, p_key text, p_answer text, p_pts int)
+returns json language plpgsql security definer set search_path = '' as $$
+declare d public.duels; c int;
+begin
+  perform public.du_settle(p_code);
+  select * into d from public.duels where code = p_code for update;
+  if d is null or d.state <> 'play' then return json_build_object('err', 'over'); end if;
+  if d.turn is distinct from auth.uid() then return json_build_object('err', 'ikke din tur'); end if;
+  if now() < d.deadline - interval '10.4 seconds' then return json_build_object('err', 'ikke startet'); end if;
+  select count(*) into c from public.duel_answers where code = p_code and round = d.round;
+  if p_n <> c then return json_build_object('err', 'dobbel'); end if;
+  if exists(select 1 from public.duel_answers where code = p_code and round = d.round and key = lower(trim(p_key))) then
+    return json_build_object('err', 'brukt'); end if;
+  if p_pts not in (50,150,300,500) then raise exception 'ugyldige poeng'; end if;
+  insert into public.duel_answers(code, round, n, user_id, key, answer, pts) values (p_code, d.round, c, auth.uid(), lower(trim(p_key)), left(trim(p_answer), 80), p_pts);
+  update public.duels set turn = case when d.turn = d.a then d.b else d.a end, deadline = now() + interval '10.4 seconds' where code = p_code;
+  return json_build_object('ok', true, 'n', c);
+end $$;
+
+-- ready: jeg godtar kategorien og er klar (begge klare = start, tilfeldig hvem som begynner).
+-- cat: bytt kategori i lobbyen (nullstiller klar). again: tilbake til lobbyen etter en duell. leave: forlat (motstanderen vinner på walkover).
+create or replace function public.du_ctl(p_code text, p_action text, p_cat text default null, p_label text default null)
+returns void language plpgsql security definer set search_path = '' as $$
+declare d public.duels; me uuid := auth.uid();
+begin
+  select * into d from public.duels where code = p_code for update;
+  if d is null then raise exception 'duellen finnes ikke'; end if;
+  if me is distinct from d.a and me is distinct from d.b then raise exception 'ikke med i duellen'; end if;
+  if p_action = 'cat' and d.state = 'lobby' then
+    update public.duels set cat = left(p_cat, 30), cat_label = left(p_label, 80), ready_a = false, ready_b = false where code = p_code;
+  elsif p_action = 'ready' and d.state = 'lobby' then
+    if me = d.a then update public.duels set ready_a = true where code = p_code returning * into d;
+    else update public.duels set ready_b = true where code = p_code returning * into d; end if;
+    if d.ready_a and d.ready_b and d.b is not null then
+      delete from public.duel_answers where code = p_code and round = d.round;
+      update public.duels set state = 'play', winner = null, reason = null,
+        turn = case when random() < .5 then d.a else d.b end,
+        deadline = now() + interval '13.4 seconds'   -- 3 sekunders «klar» før første tur
+      where code = p_code;
+    end if;
+  elsif p_action = 'again' and d.state = 'done' then
+    update public.duels set state = 'lobby', round = d.round + 1, ready_a = false, ready_b = false, turn = null, deadline = null where code = p_code;
+  elsif p_action = 'leave' then
+    if d.state = 'play' then
+      update public.duels set state = 'done', winner = case when me = d.a then d.b else d.a end, reason = 'forlot' where code = p_code;
+    elsif me = d.a then update public.duels set state = 'closed' where code = p_code;
+    elsif d.state = 'lobby' then update public.duels set b = null, b_name = null, ready_a = false, ready_b = false where code = p_code;
+    end if;
+  else raise exception 'ugyldig handling nå'; end if;
+end $$;
+
+revoke execute on function public.du_create, public.du_join, public.du_settle, public.du_state, public.du_answer, public.du_ctl from public, anon;
+grant execute on function public.du_create, public.du_join, public.du_state, public.du_answer, public.du_ctl to authenticated;
