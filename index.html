@@ -509,12 +509,14 @@ body.noanim header,body.noanim .navtog svg,body.noanim #v-hjem .xhero{transition
  header nav a:not(.sister):not(.navacc):not(.navq){display:none}
  header nav a.sister{order:0;margin:0}nav a.navacc{position:static;padding:7px 12px}
  header .wrap{flex-wrap:nowrap}.logo{font-size:23px}#v-hjem .xtext{margin-top:80px}
- body:not([data-v=spill]){padding-bottom:calc(70px + env(safe-area-inset-bottom))}
+ body{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
  nav.tabbar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;position:fixed;left:0;right:0;bottom:0;z-index:6;margin:0;width:auto;border-radius:0;overflow:visible;background:color-mix(in srgb,var(--xs1) 95%,transparent);box-shadow:0 -1px 0 color-mix(in srgb,var(--ink) 14%,transparent);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
  nav.tabbar a{display:grid;justify-items:center;gap:2px;padding:6px 0;min-height:52px;border-radius:14px;font-size:12px;font-weight:700;opacity:.78;color:var(--ink);text-align:center}
  nav.tabbar a svg{width:24px;height:24px}nav.tabbar a[aria-current]{opacity:1;color:var(--acc);background:color-mix(in srgb,var(--ink) 9%,transparent)}nav.tabbar a[aria-current]::after{display:none}
  nav.tabbar a.play{opacity:1}nav.tabbar a.play svg{width:30px;height:30px;color:var(--acc)}
- body[data-v=spill] .tabbar,body:has(.duhud) .tabbar{display:none}}
+ body:is([data-v=spill],:has(#gt-ring),:has(.duhud)){padding-bottom:0}}
+/* under quiz: ingen menyer, bare spillet */
+body:is([data-v=spill],:has(#gt-ring),:has(.duhud)) :is(header,.tabbar){display:none!important}
 </style>
 </head>
 <body>
@@ -12283,7 +12285,7 @@ function heroSVG(mob,def,res){
   for(let x=mob?14:30;x<W;x+=mob?37:61){if(x>t0-12&&x<t1+12)continue;const y=G(x)-3;s+=`<path d="M${x} ${f(y)}l-3-7M${x+3} ${f(y)}l1-9M${x+6} ${f(y)}l4-6" style="stroke:var(--tuft)" stroke-width="2" stroke-linecap="round"/>`}
   // periodenavn langs profilen
   LAYERS.forEach((l,i)=>{if(!i)return;const y=f(G(mob?10:1430)+D[i]+(mob?16:22));if(y>H-8)return;
-    s+=mob?`<text x="10" y="${y}" class="xln" style="font-size:14px">${l.n}</text>`:`<text x="1428" y="${y}" text-anchor="end" class="xln">${l.n}</text><text x="1428" y="${f(y+14)}" text-anchor="end" class="xlp">${l.p}</text>`});
+    s+=mob?`<text x="10" y="${y}" class="xln" style="font-size:14px">${l.n}</text>`:`<text x="1396" y="${y}" text-anchor="end" class="xln">${l.n}</text><text x="1396" y="${f(y+14)}" text-anchor="end" class="xlp">${l.p}</text>`});
   // halvveis skjulte spor (samme gjenstandstyper som spillets funn)
   const objs=mob?[[1,60],[2,128],[3,48],[4,118],[5,70],[6,130]]:[[1,330],[2,690],[3,210],[4,470],[4,1260],[5,780],[6,330],[7,590]];
   objs.forEach(([i,x],k)=>{const y=f(G(x)+(D[i]+(D[i+1]??D[i]+70))/2),[,sh,c]=FINDS[i][0];if(y>H-10)return;
@@ -12295,7 +12297,7 @@ function heroSVG(mob,def,res){
    <path d="M${t0} ${f(gT)}V${f(dug)}H${t1}V${f(gT)}" fill="none" stroke="#fff6e2" stroke-opacity=".45" stroke-dasharray="4 4"/>`;
   for(let y=gT,k=0;y<dug-2;y+=mob?14:20,k++)s+=`<rect x="${t0+5}" y="${f(y)}" width="${mob?4:6}" height="${f(Math.min(mob?14:20,dug-y))}" fill="${k%2?'#f6ecd4':'#c81e63'}"/>`;
   // dagens fem temaer som etiketter festet i profilen (bare temaer – ingen svar)
-  const tx=mob?262:1160,tw=mob?132:176;
+  const tx=mob?262:1116,tw=mob?132:176;
   def.qs.forEach((id,i)=>{const t=Q[id].tag,txt=`${i+1} · ${t.length>(mob?15:21)?t.slice(0,mob?14:20)+'…':t}`,y=f(G(tx)+(D[i+1]+D[i+2])/2-12);
     s+=`<g transform="translate(${tx} ${y}) rotate(${i%2?1.5:-1.5})"><g class="xtag" style="animation-delay:${.15+i*.12}s"><title>${esc(t)}</title><circle cx="6" cy="13" r="3" fill="#c81e63"/><rect x="12" y="1" width="${tw-12}" height="25" rx="3" fill="#f6ecd4" stroke="#17254a" stroke-width=".8"/><text x="20" y="19" class="xtt"${mob?' style="font-size:15px"':''}>${esc(txt)}</text></g></g>`});
   // overflaten: staker med flagg, snor, jordhaug, bøtte og sikt
