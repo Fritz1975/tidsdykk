@@ -444,10 +444,24 @@ nav a.navme{display:inline-flex;align-items:center;gap:6px;padding:4px 12px 4px 
 .duturn{grid-column:1/-1;margin:2px 0 0;text-align:center;font-weight:700;font-size:14px}
 .duans{margin-top:10px}.duans input{font-size:18px}.dufb{min-height:24px;margin:8px 4px 0;font-weight:700;text-align:center}.dufb.ok{color:#2f9a5e}.dufb.no{color:#e5484d}.dufb.go{animation:fadein .25s ease-out}
 .duused{margin-top:12px;max-height:34vh;overflow:auto;overscroll-behavior:contain}@media (max-width:700px){.duused{max-height:20vh}}.dulist{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:5px}.dulist li{display:grid;grid-template-columns:18px 1fr auto auto;gap:8px;align-items:center;padding:6px 10px;border-radius:10px;background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.duqh{display:flex;align-items:center;justify-content:space-between;gap:8px}.durnd{list-style:none;display:flex;gap:6px;margin:0;padding:0;font-size:12px;font-weight:800}
+.durnd li{display:flex;align-items:center;gap:4px;padding:3px 8px 3px 5px;border-radius:999px;background:color-mix(in srgb,var(--ink) 7%,transparent);opacity:.6}
+.durnd i{width:12px;height:16px;background:linear-gradient(#e9e1cf 0 55%,#8a5a2b 55%);clip-path:polygon(50% 0,100% 30%,100% 100%,0 100%,0 30%)}.durnd li.on{opacity:1;box-shadow:inset 0 0 0 2px var(--acc)}.durnd li.done{opacity:.85}.durnd li.done i{background:#2f9a5e}
+.duqc{display:block;margin-top:10px;padding:12px 16px}.duqc h2{margin:4px 0 2px;font-size:clamp(19px,4.6vw,28px);line-height:1.15}.dufoot{display:flex;align-items:flex-start;gap:12px;margin-top:12px}.dufoot .duused{flex:1;margin:0}.dufoot .lnk{padding:12px 4px}
+@media (max-width:700px){.dufoot{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:5;align-items:flex-end}.dufoot .duused{padding:10px 14px;max-height:45vh}.dufoot .lnk{background:var(--card);border-radius:12px;padding:12px}.duqc h2{font-size:19px}.duqc .muted{display:none}}
+.duused summary{cursor:pointer;font-weight:800}.duused:not([open]){max-height:none}
+.duov{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:20px;background:#0007;backdrop-filter:blur(2px)}.duov[hidden]{display:none}
+.ducard{max-width:440px;width:100%;padding:22px;border-radius:18px;background:var(--card);box-shadow:0 18px 50px #0008;text-align:center;animation:dupop .35s ease-out}.ducard h2{margin:8px 0;font-size:24px;line-height:1.2}
+.dukick{margin:8px 0 0;font:900 20px Archivo,system-ui;color:#ffb43a;text-transform:uppercase;letter-spacing:.05em}@keyframes dupop{from{transform:scale(.85);opacity:0}}
+.dusum{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.dusum div{display:grid;gap:2px;padding:10px;border-radius:12px;background:color-mix(in srgb,var(--ink) 7%,transparent)}.dusum b{font:900 26px Archivo,system-ui;color:var(--acc)}
+.dutab{width:100%;border-collapse:collapse;margin:12px 0;font-variant-numeric:tabular-nums}.dutab th,.dutab td{padding:6px 8px;text-align:right;border-bottom:1px solid color-mix(in srgb,var(--ink) 12%,transparent)}.dutab th:first-child,.dutab td:first-child{text-align:left}.dutab th.w{color:var(--acc)}.dutab .tot td{font-weight:900;border-bottom:0}
+.gobar.dubtns{position:static;display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:420px;margin:14px auto 0;padding:0;background:none}.gobar.dubtns .btn{width:100%;max-width:none}.dubtns #du-same{grid-column:1/-1}.dubtns p{grid-column:1/-1}.dufacts{margin:10px 0 4px;font-size:14px}
+.gtpt[data-t=mindre]{fill:#9ee6d8}.gtpt[data-t=sjelden]{fill:#fff;font-size:22px}.gtpt[data-t=gull]{fill:#ffd23f;font-size:28px;stroke-width:5px}.gtf.gold .gtb{filter:drop-shadow(0 0 8px #ffd23f)}
+@media (prefers-reduced-motion:reduce){.ducard{animation:none}}
 .dulist li.me{box-shadow:inset 3px 0 0 var(--acc)}.dulist li.new{animation:gtli .4s ease-out}
 .duslots{list-style:none;padding:0;margin:8px 0 14px;display:grid;gap:8px}.duslot{display:grid;grid-template-columns:30px 1fr auto;gap:10px;align-items:center;padding:8px 10px;border-radius:12px;background:color-mix(in srgb,var(--ink) 6%,transparent)}.duslot.me{box-shadow:inset 0 0 0 2px var(--acc)}
 .duok{font-size:12px;font-weight:800;padding:2px 8px;border-radius:99px;background:color-mix(in srgb,var(--ink) 12%,transparent)}.duok.on{background:#2f7a52;color:#fff;animation:dotpop .4s cubic-bezier(.3,1.6,.5,1)}
-.ducat{display:grid;gap:4px;font-weight:700}.ducat select{min-height:44px;font-size:16px}.duq{columns:2;column-gap:20px}@media (max-width:600px){.duq{columns:1}.duclock{width:56px;height:56px}.duhud{padding:8px}}
+.ducat{display:grid;gap:4px;font-weight:700}.ducat select{min-height:44px;font-size:16px}@media (max-width:600px){.duclock{width:56px;height:56px}.duhud{padding:8px}}
 .gtprof .gtf.act .gtb{animation:gtbob .8s ease-in-out infinite}.gtprof .gtf.act .gtn{fill:#ffe680}
 @media (prefers-reduced-motion:reduce){.duclock.low b,.gtprof .gtf.act .gtb{animation:none}}
 @media (max-width:700px){.gtlobby{grid-template-columns:1fr}.gtset{grid-template-columns:1fr 1fr}.gtset label:first-child{grid-column:1/-1}.gtbig{font-size:46px}.gtclock{font-size:34px}}
@@ -13221,7 +13235,7 @@ function bindAccount(){if(!BACKEND)return;
 // Resultater fra Graveteam og Graveduell i feltjournalen (lagres på kontoen sammen med resten)
 function mpRecord(o){const l=st.get('mp',[]);if(l.some(x=>x.id===o.id))return;l.push({...o,d:todayKey,at:Date.now()});st.set('mp',l.slice(-100));BACKEND?.push().catch(()=>{})}
 function mpHTML(){const l=st.get('mp',[]);if(!l.length)return '';
-  return `<section class="wsec"><h3 class="wh">Graveteam og Graveduell</h3><div class="page logp"><ol class="small hist">${l.slice().reverse().slice(0,20).map(x=>`<li><b>${x.t==='duell'?(x.won?'Vant duell':'Tapte duell'):'Graveteam'}</b> · ${esc(x.label)}${x.vs?` mot ${esc(x.vs)}`:''} · ${x.d} · ${x.pts} p${x.n!=null?` · ${x.n} svar`:''}${x.place?` · ${x.place}. plass av ${x.of}`:''}</li>`).join('')}</ol></div></section>`}
+  return `<section class="wsec"><h3 class="wh">Graveteam og Graveduell</h3><div class="page logp"><ol class="small hist">${l.slice().reverse().slice(0,20).map(x=>`<li><b>${x.t==='duell'?(x.tie?'Uavgjort duell':x.won?'Vant duell':'Tapte duell'):'Graveteam'}</b> · ${esc(x.label)}${x.vs?` mot ${esc(x.vs)}`:''} · ${x.d} · ${x.pts} p${x.n!=null?` · ${x.n} svar`:''}${x.place?` · ${x.place}. plass av ${x.of}`:''}</li>`).join('')}</ol></div></section>`}
 
 
 /* ---------- GRAVETEAM: flerspiller med felles, serverstyrt klokke ----------
@@ -13267,7 +13281,7 @@ function gtFig(c,me){return `<ellipse cx="0" cy="1" rx="10" ry="2.6" fill="#0005
 // Felles utgravning som bakgrunn over hele skjermen, som i vanlig spill: himmel, snøkant og jordlagene.
 // Hver graver har sin egen sjakt. Når et spørsmål avsløres graver alle samtidig, og poengene stiger opp over figuren.
 function gtProfile(s,sc,dig){const el=$('#gt-prof');if(!el)return;const P=s.players,N=s.qids.length||5,W=Math.round(innerWidth),H=Math.max(560,Math.round(innerHeight)),many=P.length>12,mob=W<700;
-  const G=Math.round(H*(mob?.52:.48)),D=H-G-24,y=p=>G+Math.min(p,MAXP)/MAXP*D,key=P.map(p=>p.id).join()+'|'+W;
+  const G=Math.round(H*(s.state==='duel'?(mob?.62:.5):mob?.52:.48)),D=H-G-24,y=p=>G+Math.min(p,MAXP)/MAXP*D,key=P.map(p=>p.id).join()+'|'+W;
   if(el.dataset.k!==key){el.dataset.k=key;
     const bands=LAYERS.map((l,i)=>{const y0=y(l.at),y1=i<LAYERS.length-1?y(LAYERS[i+1].at):H;return `<rect x="0" y="${y0}" width="${W}" height="${y1-y0+1}" fill="${l.c}"/>${y1-y0>22?`<text x="${W-14}" y="${y0+Math.min(28,(y1-y0)/2+8)}" text-anchor="end" class="gtdl">${esc(l.n)}</text>`:''}`}).join('');
     const stars=[...Array(26)].map((_,i)=>`<circle cx="${(i*137.5+20)%W}" cy="${(i*53)%Math.max(40,G-60)+14}" r="${i%3?1:1.7}" fill="#fff8e6" class="star" style="animation-delay:${i%7*.6}s"/>`).join('');
@@ -13464,48 +13478,48 @@ function gtLive(s,host,shut){gtChips(s,host,shut);
     if(l<=0){clearInterval(GT.tick);const i=$('#gt-in');if(i){i.disabled=true;i.placeholder='Tiden er ute – svarene låses …';const f2=$('#gt-form button');if(f2)f2.disabled=true}setTimeout(gtPoll,1300)}};tick();GT.tick=setInterval(tick,250)}}
 addEventListener('resize',()=>{if(S.view==='lag'&&GT.s&&$('#gt-main'))gtProfile(GT.s,gtScore(GT.s),false)});
 
-/* ---------- GRAVEDUELL: én mot én på tur, 10 sekunder per tur ----------
-   Serveren eier tur, klokke, brukte svar og vinner (du_*-funksjonene). Nettleseren vurderer bare svaret mot de
-   forhåndskontrollerte svarbankene (samme stavehjelp og aliaser som ellers) og sender det kanoniske svaret med fast poengverdi. */
-const DU={code:null,s:null,off:0,poll:0,tick:0,key:'',busy:false,seen:-1,ended:null,msg:null,pre:''};
-const DUSECS=10;
-const duCats=()=>CATS.map(c=>({c,ids:duIds(c)})).filter(x=>x.ids.length>=8);
+/* ---------- GRAVEDUELL: én mot én på tur, tre runder med hvert sitt spørsmål, 15 sekunder per tur ----------
+   Serveren eier runde, tur, klokke, brukte svar og vinner (du_*-funksjonene, supabase-duell3.sql). Nettleseren vurderer bare svaret mot
+   rundens spørsmål (samme stavehjelp og aliaser som ellers) og sender det kanoniske svaret med fast poengverdi. */
+const DU={code:null,s:null,off:0,poll:0,tick:0,key:'',busy:false,seen:-1,ended:null,msg:null,pre:'',ov:'',lead:null,lt:false,fix:null};
+const DUSECS=15,DURNDS=3;
+// Bare spørsmål med mange godkjente svar passer i en duell. Store personbanker lastes først ved behov og står utenfor.
+const duOk=id=>!Q[id].bank&&Q[id].a.length>=20;
+const duCats=()=>CATS.map(c=>({c,ids:duIds(c).filter(duOk)})).filter(x=>x.ids.length>=DURNDS);
 function duIds(c){return [...new Set(c.themes.filter(t=>t&&t.lv).flatMap(t=>Object.values(t.lv).flat()))].filter(id=>Q[id]?.status==='publisert')}
-const duCat=id=>CATS.find(c=>c.id===id);
-// Fast poengverdi per kanonisk svar, ut fra redaksjonell andel (pct) i svarbanken. Samme svar i flere spørsmål: den vanligste andelen teller.
+const duCat=id=>id==='mix'?{id:'mix',n:'Blandet'}:CATS.find(c=>c.id===id);
+const duMix=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+// Tre spørsmål: fra én kategori, eller fra tre ulike kategorier (Blandet). Forrige duells spørsmål unngås når det går.
+function duQs(cat,avoid=[]){const pick=(a,n)=>{const f=a.filter(x=>!avoid.includes(x));return duMix(f.length>=n?f:a).slice(0,n)};
+  if(cat!=='mix')return pick(duCats().find(x=>x.c.id===cat)?.ids||[],DURNDS);
+  return duMix(duCats()).slice(0,DURNDS).map(x=>pick(x.ids,1)[0])}
+// Fast poengverdi per svar, ut fra redaksjonell andel (pct) i rundens svarbank.
 const DUPTS=[[15,50,'vanlig','Vanlig svar'],[5,150,'mindre','Mindre vanlig svar'],[2,300,'sjelden','Sjeldent svar'],[-1,500,'gull','Nisjesvar']];
 const duTier=p=>DUPTS.find(x=>x[1]===p)||DUPTS[0];
-const DUPOOL={};
-function duPool(cat){if(DUPOOL[cat])return DUPOOL[cat];const c=duCat(cat),ids=c?duIds(c):[],pct={};
-  for(const id of ids)for(const a of Q[id].a){const k=norm(a.name);pct[k]=Math.max(pct[k]??-1,a.pct)}
-  return DUPOOL[cat]={c,ids,pct}}
-// Vurderer mot alle spørsmål i kategorien. Et stavetreff må være entydig på tvers av spørsmålene.
-function duJudge(cat,text){const P=duPool(cat),hits=[];
-  for(const id of P.ids){const r=judge(Q[id],text);if(r)hits.push({a:r.a,k:norm(r.a.name),rank:r.exact?0:r.fuzzy?1:2})}
-  if(!hits.length)return{err:'kat'};
-  const best=Math.min(...hits.map(h=>h.rank)),top=hits.filter(h=>h.rank===best),keys=new Set(top.map(h=>h.k));
-  if(best>0&&keys.size>1)return{err:'uklar'};
-  const h=top[0],p=DUPTS.find(x=>P.pct[h.k]>=x[0]);return{a:h.a,k:h.k,pts:p[1]}}
+function duJudge(qid,text){const r=Q[qid]&&judge(Q[qid],text);if(!r)return{err:'kat'};
+  return{a:r.a,k:norm(r.a.name),pts:DUPTS.find(x=>r.a.pct>=x[0])[1],fix:r.fuzzy&&norm(text)!==norm(r.a.name)}}
 const duLink=c=>location.origin+location.pathname+'#duell/'+c;
 const duLeft=()=>{const s=DU.s;return s?.deadline?(Date.parse(s.deadline)-(Date.now()+DU.off))/1000:0};
 const duOther=(s,id)=>id===s.a?s.b:s.a;
 const duRaw=(s,id)=>(id===s.a?s.a_name:s.b_name)||'Motstanderen',duNm=(s,id)=>esc(duRaw(s,id));
-function duScore(s){const R={};for(const id of [s.a,s.b])if(id)R[id]={pts:0,rows:[],n:0,best:null};
-  for(const x of s.answers){const r=R[x.u];if(!r)continue;r.pts+=x.p;r.n++;r.rows.push({i:x.n,pts:x.p});if(!r.best||x.p>r.best.p)r.best=x}return{R}}
+function duScore(s){const R={};for(const id of [s.a,s.b])if(id)R[id]={pts:0,rows:[],n:0,best:null,rs:[0,0,0]};
+  for(const x of s.answers){const r=R[x.u];if(!r)continue;r.pts+=x.p;r.n++;r.rs[(x.r||1)-1]+=x.p;r.rows.push({i:x.n,pts:x.p});if(!r.best||x.p>r.best.p)r.best=x}return{R}}
 const duDepth=p=>p/2;   // dybden i jordprofilet: 5000 poeng = bunnen
 function duProfile(s,dig){const P=[s.a,s.b].filter(Boolean).map(id=>({id,name:id===s.a?s.a_name:s.b_name||'',away:id===s.a?s.a_away:s.b_away}));
   const sc=duScore(s);gtProfile({players:P,qids:Array(10),state:'duel',idx:s.answers.length-1,me:s.me},sc,dig);
-  const act=s.state==='play'&&duLeft()<=DUSECS+.5?s.turn:null;
-  document.querySelectorAll('#gt-prof .gtf').forEach(g=>g.classList.toggle('act',g.dataset.u===act))}
+  const act=s.state==='play'&&duLeft()<=DUSECS+.5?s.turn:null,last=s.answers[s.answers.length-1];
+  document.querySelectorAll('#gt-prof .gtf').forEach(g=>{g.classList.toggle('act',g.dataset.u===act);
+    if(dig&&last&&g.dataset.u===last.u){g.querySelector('.gtpt').dataset.t=duTier(last.p)[2];g.classList.toggle('gold',last.p===500)}})}
 
-function duRules(cat){const P=duPool(cat);if(!P.c)return '';
-  return `<details class="gtrules"><summary>Hva teller i ${esc(P.c.n)}?</summary><p class="small">Alt som står i Tidsdykks kontrollerte svarbanker for ${esc(P.c.n)} – ${P.ids.length} spørsmål, blant annet:</p>
-   <ul class="small duq">${P.ids.slice(0,8).map(id=>`<li>${esc(Q[id].q)}</li>`).join('')}${P.ids.length>8?`<li>… og ${P.ids.length-8} til</li>`:''}</ul>
-   <ul class="small"><li>Dere svarer annenhver gang og har <b>${DUSECS} sekunder</b> per tur. Godkjent svar sender turen over, og motstanderen får nye ${DUSECS} sekunder – aldri mer.</li>
-   <li>Feil eller allerede brukt svar: prøv igjen, klokka går videre. Rekker du ikke et godkjent svar, vinner motstanderen.</li>
-   <li>Hvert svar kan bare brukes én gang i duellen. Vanlige skrivemåter og stavehjelp godtas, som ellers i spillet.</li>
-   <li>Poeng etter hvor sjeldent svaret er: ${DUPTS.map(x=>`${x[3].toLowerCase()} ${x[1]} p`).join(', ')}. Fart gir ingen poeng.</li></ul></details>`}
-const duCatSel=(sel)=>`<select id="du-cat">${duCats().map(x=>`<option value="${x.c.id}"${x.c.id===sel?' selected':''}>${esc(x.c.n)}</option>`).join('')}</select>`;
+function duRules(){return `<details class="gtrules"><summary>Regler for Graveduell</summary><ul class="small">
+   <li><b>Tre runder</b>, hver med sitt eget spørsmål. Poengene fra alle rundene legges sammen.</li>
+   <li>Dere svarer annenhver gang og har <b>${DUSECS} sekunder</b> per tur. Godkjent svar sender turen videre – ubrukt tid følger ikke med.</li>
+   <li>Feil eller allerede brukt svar: prøv igjen, klokka går videre.</li>
+   <li>Går den som startet runden tom for tid, får motstanderen én siste tur. Går den andre tom, er runden over.</li>
+   <li>Hvert svar kan bare brukes én gang per runde. Vanlige skrivemåter og stavehjelp godtas, som ellers i spillet.</li>
+   <li>Poeng etter hvor sjeldent svaret er: ${DUPTS.map(x=>`${x[3].toLowerCase()} ${x[1]} p`).join(', ')}. Fart gir ingen poeng.</li>
+   <li>Likt etter tre runder er uavgjort – ingen vinner trekkes tilfeldig.</li></ul></details>`}
+const duCatSel=(sel)=>`<select id="du-cat"><option value="mix"${sel==='mix'?' selected':''}>Blandet – tre kategorier</option>${duCats().map(x=>`<option value="${x.c.id}"${x.c.id===sel?' selected':''}>${esc(x.c.n)}</option>`).join('')}</select>`;
 
 function rDuel(){const el=$('#lag');clearTimeout(DU.poll);clearInterval(DU.tick);
   const m=location.hash.match(/^#duell\/([A-Za-z0-9]{4,8})/),code=m?m[1].toUpperCase():null;
@@ -13513,30 +13527,29 @@ function rDuel(){const el=$('#lag');clearTimeout(DU.poll);clearInterval(DU.tick)
     ?'Graveduell trenger spillets server og virker bare på <a href="https://tidsdykk.no/#duell">tidsdykk.no</a>. Her finnes ingen demo med oppdiktet motstander.'
     :'Kobler til serveren …'}</p></section>`;gtEmpty();if(!/claude/.test(location.hostname))DU.poll=setTimeout(()=>S.view==='lag'&&rDuel(),800);return}
   if(!code){DU.code=null;DU.s=null;return duStart(el)}
-  if(DU.code!==code){DU.code=code;DU.s=null;DU.key='';DU.seen=-1;DU.ended=null;DU.msg=null;GT.shown={}}
+  if(DU.code!==code){DU.code=code;DU.s=null;DU.key='';DU.seen=-1;DU.ended=null;DU.msg=null;DU.ov='';DU.lastN=undefined;DU.lead=null;GT.shown={}}
   duPoll()}
 
 function duStart(el,joinCode,err){const p=profile();DU.key='';
   el.innerHTML=`${gtScene()}<div class="gthead"><span class="stamp">Graveduell</span><h1>Én mot én</h1>
-    <p class="lead">Dere nevner svar annenhver gang i samme kategori, med ${DUSECS} sekunder per tur. Den som går tom, taper – og sjeldne svar graver dypest.</p></div>
+    <p class="lead">Tre runder, ett nytt spørsmål per runde og ${DUSECS} sekunder per tur. Dere svarer annenhver gang – sjeldne svar graver dypest.</p></div>
    ${err?`<p class="rnote" role="alert">${esc(err)}</p>`:''}
    <div class="gtcols">
     <section class="qcard"><h2>Bli med</h2><form id="du-join" class="gtform">
       <label>Duellkode<input id="du-code" class="gtcode" required maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCDE" value="${esc(joinCode||'')}"></label>
       <label>Visningsnavn<input id="du-name" required maxlength="20" value="${esc(p.name.slice(0,20))}"></label>
       <button class="btn pri big">Bli med</button></form></section>
-    <section class="qcard"><h2>Utfordre noen</h2><form id="du-new" class="gtform"><label>Kategori${duCatSel('antikken')}</label>
+    <section class="qcard"><h2>Utfordre noen</h2><form id="du-new" class="gtform"><label>Spørsmål${duCatSel('mix')}</label>
       <label>Ditt navn<input id="du-hname" required maxlength="20" value="${esc(p.name.slice(0,20))}"></label>
       <button class="btn big">Opprett duell</button><p class="small muted">Du får en kode og en lenke du kan sende. Ingen trenger konto.</p></form></section>
-   </div><div id="du-rules">${duRules('antikken')}</div><p class="small gtfoot">Vil dere være flere? <a href="#lag">Graveteam</a> passer for hele gjengen.</p>`;
+   </div><div id="du-rules">${duRules()}</div><p class="small gtfoot">Vil dere være flere? <a href="#lag">Graveteam</a> passer for hele gjengen.</p>`;
   gtEmpty();
-  $('#du-cat').onchange=e=>$('#du-rules').innerHTML=duRules(e.target.value);
   $('#du-code').oninput=e=>{e.target.value=e.target.value.toUpperCase().replace(/[^A-Z0-9]/g,'')};
   $('#du-join').onsubmit=async e=>{e.preventDefault();const c=$('#du-code').value.trim();
     try{const code=await BACKEND.rpc('du_join',{p_code:c,p_name:$('#du-name').value.trim()});if(location.hash==='#duell/'+code){DU.code=null;rDuel()}else location.hash='#duell/'+code}
     catch(x){duStart(el,c,/full/.test(x.message)?'Duellen har allerede to spillere.':'Fant ingen duell med den koden. Sjekk koden og prøv igjen.')}};
   $('#du-new').onsubmit=async e=>{e.preventDefault();const c=duCat($('#du-cat').value);
-    try{location.hash='#duell/'+await BACKEND.rpc('du_create',{p_cat:c.id,p_label:c.n,p_name:$('#du-hname').value.trim()})}catch(x){toast('Kunne ikke opprette duellen akkurat nå')}}}
+    try{location.hash='#duell/'+await BACKEND.rpc('du_create',{p_cat:c.id,p_label:c.n,p_name:$('#du-hname').value.trim(),p_qids:duQs(c.id)})}catch(x){toast('Kunne ikke opprette duellen akkurat nå')}}}
 
 async function duPoll(){clearTimeout(DU.poll);if(S.view!=='lag'||!DU.code)return;let err=0;
   try{const s=await BACKEND.rpc('du_state',{p_code:DU.code});if(S.view!=='lag'||!DU.code)return;
@@ -13544,22 +13557,22 @@ async function duPoll(){clearTimeout(DU.poll);if(S.view!=='lag'||!DU.code)return
     if(s.notin)return s.full?duEnd('Duellen har allerede to spillere.'):duStart($('#lag'),DU.code);
     DU.off=Date.parse(s.now)-Date.now();DU.s=s;$('#du-net')&&($('#du-net').hidden=true);duRender()}
   catch(e){err=1;const n=$('#du-net');if(n)n.hidden=false}
-  DU.poll=setTimeout(duPoll,err?2000:DU.s?.state==='play'?350:1200)}
+  DU.poll=setTimeout(duPoll,err?2000:/play|pause/.test(DU.s?.state)?350:1200)}
 function duEnd(msg){DU.code=null;clearInterval(DU.tick);$('#lag').innerHTML=`${gtScene()}<section class="qcard gtin" style="margin-top:30px"><h2>${esc(msg)}</h2><p><a class="btn pri" href="#duell">Ny duell</a> <a class="btn" href="#hjem">Til forsiden</a></p></section>`;gtEmpty()}
 async function duCtl(a,extra={}){try{await BACKEND.rpc('du_ctl',{p_code:DU.code,p_action:a,...extra});duPoll()}catch(e){toast('Det gikk ikke: '+(e.message||'prøv igjen'))}}
 
-function duRender(){const s=DU.s,el=$('#lag');if(s.state==='done'&&s.winner){const r=duScore(s).R[s.me];mpRecord({id:'duell:'+s.code+':'+s.round,t:'duell',label:s.label,won:s.winner===s.me,pts:r?.pts||0,n:r?.n||0,vs:duRaw(s,duOther(s,s.me))})}
+function duRender(){const s=DU.s,el=$('#lag');if(s.state==='done'&&(s.winner||s.reason==='lik')){const r=duScore(s).R[s.me];mpRecord({id:'duell:'+s.code+':'+s.round,t:'duell',label:s.label,won:s.winner===s.me,tie:!s.winner,pts:r?.pts||0,n:r?.n||0,vs:duRaw(s,duOther(s,s.me))})}
   if(!$('#du-main')){el.innerHTML=`${gtScene()}<div class="gtwrap duwrap"><p class="rnote" id="du-net" hidden role="status">Mistet forbindelsen – prøver igjen. Turen og poengene ligger trygt på serveren.</p><div id="du-away"></div><div id="du-main"></div></div><div id="gt-flash" class="gtflash" role="status"></div>`;DU.key='';GT.shown={}}
-  const key=[s.state,s.round,s.state==='lobby'?[s.cat,s.b,s.b_name,s.ready_a,s.ready_b].join():''].join('|');
-  const fresh=s.answers.length-1>DU.seen&&DU.seen>=0;
+  const st=s.state==='pause'?'play':s.state,key=[st,s.round,s.state==='lobby'?[s.cat,s.b,s.b_name,s.ready_a,s.ready_b].join():st==='play'?s.rq:''].join('|');
+  const fresh=s.answers.length-1>DU.seen&&DU.key!=='';   // ikke ved første innlasting
   if(key!==DU.key){const was=DU.key;DU.key=key;const m=$('#du-main');
     if(s.state==='done'&&was.startsWith('play')&&!RM){duFinish(s);return}
-    m.innerHTML=s.state==='lobby'?duLobby(s):s.state==='done'?duDone(s):duPlay(s);
+    m.innerHTML=st==='lobby'?duLobby(s):st==='done'?duDone(s):duPlay(s);DU.ov='';
     m.classList.remove('gtin');void m.offsetWidth;m.classList.add('gtin','gtshow');duBind(s);DU.seen=-1;if(s.state==='play'&&!was.startsWith('play'))scrollTo(0,0)}
-  if(s.state==='play')duLive(s);
+  if(st==='play')duLive(s);
   duProfile(s,fresh);DU.seen=s.answers.length-1;
   const op=duOther(s,s.me),away=op&&(op===s.a?s.a_away:s.b_away),aw=$('#du-away');
-  const h=away&&s.state!=='done'?`<p class="rnote" role="status">${duNm(s,op)} ser ut til å ha mistet forbindelsen.${s.state==='play'?` Er ${duNm(s,op)} ikke tilbake når turen kommer, vinner du på tid.`:''}</p>`:'';
+  const h=away&&s.state!=='done'?`<p class="rnote" role="status">${duNm(s,op)} ser ut til å ha mistet forbindelsen.${s.state==='play'?` Er ${duNm(s,op)} ikke tilbake når turen kommer, går turen ut på tid.`:''}</p>`:'';
   if(aw.dataset.h!==h){aw.dataset.h=h;aw.innerHTML=h}}
 
 const duBar=s=>`<div class="gtbar"><span class="stamp">Graveduell</span><span class="gtlab">${esc(s.label)}</span></div>`;
@@ -13569,78 +13582,100 @@ function duLobby(s){const me=s.me===s.a?'a':'b',ready=s['ready_'+me],both=!!s.b;
     ${both?'':`<p class="small">Send lenken, eller be motstanderen gå til <b>${esc(location.host+location.pathname.replace(/\/$/,''))}</b> → Graveteam → Graveduell.</p><div id="gt-qr" class="gtqr"></div>`}
     <p><button class="btn" id="du-copy">Kopier lenke til duellen</button></p></section>
    <section class="qcard"><span class="stlab">Duellantene</span><ul class="duslots">${slot(s.a,s.a_name,s.ready_a)}${slot(s.b,s.b_name,s.ready_b)}</ul>
-    <label class="ducat">Kategori ${duCatSel(s.cat)}</label><p class="small muted">Begge kan bytte kategori. Da må begge trykke klar på nytt.</p>
+    <p class="dufacts"><b>${esc(s.label)}</b> · tre runder · ${DUSECS} sekunder per tur</p>
+    <label class="ducat">Spørsmål ${duCatSel(s.cat)}</label><p class="small muted">Begge kan bytte. Da trekkes tre nye spørsmål, og begge må trykke klar på nytt.</p>
     ${!both?'<p class="gtwaitpill"><i></i>Venter på at noen blir med</p>':ready?`<p class="gtwaitpill"><i></i>Venter på at ${duNm(s,duOther(s,s.me))} godtar og trykker klar</p>`
-      :'<button class="btn pri big" id="du-ready">Godta kategorien – jeg er klar</button>'}
-    <p class="small" style="margin-top:14px"><button class="lnk" id="du-leave">${s.me===s.a?'Avslutt duellen':'Forlat duellen'}</button></p></section></div>${duRules(s.cat)}`}
+      :'<button class="btn pri big" id="du-ready">Godta – jeg er klar</button>'}
+    <p class="small" style="margin-top:14px"><button class="lnk" id="du-leave">${s.me===s.a?'Avslutt duellen':'Forlat duellen'}</button></p></section></div>${duRules()}`}
 
-function duPlay(s){const sc=duScore(s),P=[s.a,s.b];
+const duQid=s=>s.qids?.[(s.rq||1)-1],duQ=s=>Q[duQid(s)];
+function duPlay(s){const sc=duScore(s),P=[s.a,s.b],q=duQ(s);
   return `<div class="duhud" id="du-hud">${P.map(id=>`<div class="duplate${id===s.me?' me':''}" data-u="${id}"><span class="dunm">${duNm(s,id)}${id===s.me?' (deg)':''}</span>
-      <span class="dupts"><b data-p="${id}">${sc.R[id].pts}</b> p · <span data-n="${id}">${sc.R[id].n}</span> svar</span></div>`).join('<div class="duclock" id="du-clock" aria-live="off"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="19"/><circle class="dur" cx="22" cy="22" r="19" pathLength="1"/></svg><b id="du-sec">10</b></div>')}
+      <span class="dupts"><b data-p="${id}">${sc.R[id].pts}</b> p · runden <span data-n="${id}">${sc.R[id].rs[s.rq-1]}</span></span></div>`).join(`<div class="duclock" id="du-clock" aria-live="off"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="19"/><circle class="dur" cx="22" cy="22" r="19" pathLength="1"/></svg><b id="du-sec">${DUSECS}</b></div>`)}
     <p class="duturn" id="du-turn" aria-live="polite"></p></div>
+   <section class="qcard duqc"><div class="duqh"><span class="stlab">Runde ${s.rq} av ${DURNDS}${s.rq===DURNDS?' · siste runde':''}</span><ol class="durnd" aria-hidden="true">${[1,2,3].map(i=>`<li class="${i<s.rq?'done':i===s.rq?'on':''}"><i></i>${i}</li>`).join('')}</ol></div><h2 id="du-qt">${q?esc(q.q):'Spørsmålet mangler – last siden på nytt.'}</h2>${q?.type?`<p class="small muted">Svar med: ${esc(q.type)}</p>`:''}</section>
    <form id="du-form" class="ans duans" autocomplete="off"><input id="du-in" type="text" enterkeyhint="send" autocapitalize="sentences" spellcheck="false" maxlength="80" placeholder="Skriv et svar …" aria-label="Ditt svar" value="${esc(DU.pre)}"><button class="btn pri" id="du-send">Send</button></form>
    <p class="dufb" id="du-fb" role="status" aria-live="assertive"></p>
-   <section class="qcard duused"><h3>Brukte svar <span class="gtpill" id="du-cnt">0</span></h3><ol class="dulist" id="du-list"></ol></section>
-   <p class="small" style="text-align:center"><button class="lnk" id="du-leave">Gi opp duellen</button></p>`}
+   <div class="dufoot"><details class="qcard duused"><summary>Svarene i runden <span class="gtpill" id="du-cnt">0</span></summary><ol class="dulist" id="du-list"></ol></details>
+    <button class="lnk small" id="du-leave">Gi opp</button></div>
+   <div class="duov" id="du-ov" hidden></div>`}
 
 // Oppdateres hver gang uten å bygge kortet på nytt, så svarfeltet og tastaturet blir stående.
-function duLive(s){const sc=duScore(s),mine=s.turn===s.me;
-  for(const id of [s.a,s.b]){const p=document.querySelector(`.duplate[data-u="${id}"]`);if(!p)continue;p.classList.toggle('on',s.turn===id&&duLeft()<=DUSECS+.5);
+function duLive(s){const sc=duScore(s),mine=s.state==='play'&&s.turn===s.me,A=s.answers.filter(x=>(x.r||1)===s.rq);
+  for(const id of [s.a,s.b]){const p=document.querySelector(`.duplate[data-u="${id}"]`);if(!p)continue;p.classList.toggle('on',s.state==='play'&&s.turn===id&&duLeft()<=DUSECS+.5);
     const b=p.querySelector('[data-p]');if(b.textContent!==String(sc.R[id].pts)){b.textContent=sc.R[id].pts;b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')}
-    p.querySelector('[data-n]').textContent=sc.R[id].n}
-  const ul=$('#du-list');if(ul&&+ul.dataset.n!==s.answers.length){const old=+ul.dataset.n||0;ul.dataset.n=s.answers.length;$('#du-cnt').textContent=s.answers.length;
-    ul.innerHTML=[...s.answers].reverse().map(x=>{const t=duTier(x.p);return `<li class="${x.n>=old?'new':''}${x.u===s.me?' me':''}"><span class="sq">${sq(t[2])}</span><b>${esc(x.t)}</b><span class="small muted">${duNm(s,x.u)}</span><span class="gtp">+${x.p}</span></li>`}).join('')}
+    p.querySelector('[data-n]').textContent=sc.R[id].rs[s.rq-1]}
+  const ul=$('#du-list');if(ul&&+ul.dataset.n!==A.length){const old=+ul.dataset.n||0;ul.dataset.n=A.length;$('#du-cnt').textContent=A.length;
+    ul.innerHTML=A.map((x,k)=>[x,k]).reverse().map(([x,k])=>{const t=duTier(x.p);return `<li class="${k>=old?'new':''}${x.u===s.me?' me':''}"><span class="sq">${sq(t[2])}</span><b>${esc(x.t)}</b><span class="small muted">${duNm(s,x.u)}</span><span class="gtp">+${x.p}</span></li>`}).join('')}
   const last=s.answers[s.answers.length-1];
-  if(last&&last.n!==DU.lastN){DU.lastN=last.n;if(last.u===s.me){const t=duTier(last.p);duFb(`+${last.p} · ${t[3]}${last.p===500?' – du fant noe i jorda!':''}`,'ok')}}
-  $('#du-turn').textContent=mine?'Din tur – skriv et svar!':`${duRaw(s,s.turn)} svarer …`;
+  if(!last)DU.lastN=-1;else if(last.n!==DU.lastN){const first=DU.lastN===undefined;DU.lastN=last.n;if(!first&&last.u===s.me){const t=duTier(last.p);duFb(`${DU.fix?`Rettet til ${last.t} · `:''}+${last.p} · ${t[3]}${last.p===500?' – du fant noe i jorda!':''}`,'ok');DU.fix=null}}
+  // Ledelsen skifter: kort beskjed til begge
+  const pa=sc.R[s.a].pts,pb=sc.R[s.b]?.pts||0,ld=pa>pb?s.a:pb>pa?s.b:null;
+  if(DU.lead!==null&&ld&&ld!==DU.lead)toast(`${duRaw(s,ld)} tar ledelsen!`);if(ld||DU.lead===null)DU.lead=ld||'';
+  if(s.last_turn&&!DU.lt&&s.state==='play')duFb(`Tiden er ute! ${duRaw(s,s.turn)} får en siste tur.`,'');DU.lt=!!s.last_turn;
+  $('#du-turn').textContent=s.state!=='play'?'Runden er ferdig':mine?(s.last_turn?'Siste tur – ett svar til!':'Din tur – skriv et svar!'):`${duRaw(s,s.turn)} svarer${s.last_turn?' (siste tur)':''} …`;
   const send=$('#du-send');if(send){send.disabled=!mine||DU.busy;send.textContent=mine?'Send':'Vent'}
   clearInterval(DU.tick);DU.tick=setInterval(()=>duClock(),100);duClock()}
-function duClock(){const s=DU.s;if(!s||s.state!=='play'){clearInterval(DU.tick);return}
-  const l=duLeft(),c=$('#du-clock');if(!c)return;
-  if(l>DUSECS+.5){c.classList.add('pre');$('#du-sec').textContent=Math.ceil(l-DUSECS-.4);$('#du-turn').textContent=`Klar … ${duRaw(s,s.turn)} begynner`;return}
+function duClock(){const s=DU.s;if(!s||!/play|pause/.test(s.state)){clearInterval(DU.tick);return}
+  const l=duLeft(),c=$('#du-clock');if(!c)return;duOver(s,l);
+  if(s.state==='pause'){c.classList.add('pre');$('#du-sec').textContent='–';return}
+  if(l>DUSECS+.5){c.classList.add('pre');$('#du-sec').textContent=Math.ceil(l-DUSECS-.4);$('#du-turn').textContent=`Les spørsmålet … ${duRaw(s,s.turn)} begynner`;return}
   c.classList.remove('pre');const v=Math.max(0,Math.min(DUSECS,l));$('#du-sec').textContent=Math.ceil(v);
   c.style.setProperty('--p',v/DUSECS);c.classList.toggle('low',v<=3);c.classList.toggle('mine',s.turn===s.me);
   if(v<=0){const b=$('#du-send');if(b)b.disabled=true}}
+// Overlegg: rundeintro i lesetiden, oppsummering i pausen mellom rundene.
+function duOver(s,l){const o=$('#du-ov');if(!o)return;const k=s.state==='pause'?'sum'+s.rq:l>DUSECS+.5?'in'+s.rq:'';
+  if(k!==DU.ov){DU.ov=k;o.hidden=!k;if(!k)return;const R=duScore(s).R,a=s.a,b=s.b,q=duQ(s);
+    if(k.startsWith('in'))o.innerHTML=`<div class="ducard"><span class="stamp">Runde ${s.rq} av ${DURNDS}</span>${s.rq===DURNDS?'<p class="dukick">Siste runde!</p>':''}<p class="small">Nytt spørsmål</p><h2>${q?esc(q.q):''}</h2><p><b>${duNm(s,s.turn)}</b> starter.</p></div>`;
+    else{const ta=R[a].pts,tb=R[b].pts,d=Math.abs(ta-tb);
+      o.innerHTML=`<div class="ducard"><span class="stamp">Runde ${s.rq} ferdig</span><div class="dusum">${[a,b].map(id=>`<div><span>${duNm(s,id)}</span><b>+${R[id].rs[s.rq-1]}</b><span class="small muted">${R[id].pts} p totalt</span></div>`).join('')}</div>
+        <p>${d?`${duNm(s,ta>tb?a:b)} leder med ${d} p.`:'Helt likt så langt.'}</p><p class="small muted" id="du-next">Neste runde starter straks …</p></div>`}}
+  if(k.startsWith('sum')&&s.next_at){const n=$('#du-next'),t=Math.max(0,Math.ceil((Date.parse(s.next_at)-(Date.now()+DU.off))/1000));if(n)n.textContent=`Neste runde om ${t} s`}}
 function duFb(t,k){const f=$('#du-fb');if(!f)return;f.textContent=t;f.className='dufb '+(k||'');void f.offsetWidth;f.classList.add('go')}
 
 async function duSubmit(){const s=DU.s,i=$('#du-in');if(!s||s.state!=='play'||DU.busy)return;const v=i.value.trim();if(!v)return;
   if(s.turn!==s.me)return duFb('Vent på din tur – du kan skrive svaret klart.','');
-  if(duLeft()>DUSECS+.5)return duFb('Duellen har ikke startet ennå.','');
-  const r=duJudge(s.cat,v);
-  if(r.err){i.select();return duFb(r.err==='uklar'?'Uklart – skriv svaret litt mer nøyaktig.':`Passer ikke til kategorien – eller står ikke i svarbanken.`,'no')}
-  if(s.answers.some(x=>x.k===r.k)){i.select();return duFb(`«${r.a.name}» er allerede brukt.`,'no')}
+  if(duLeft()>DUSECS+.5)return duFb('Runden har ikke startet ennå.','');
+  const r=duJudge(duQid(s),v);
+  if(r.err){i.select();return duFb(`Fant ikke «${v}» i svarbanken. Prøv igjen – klokka går.`,'no')}
+  if(s.answers.some(x=>x.k===r.k&&(x.r||1)===s.rq)){i.select();return duFb(`«${r.a.name}» er allerede brukt. Klokka går.`,'no')}
   DU.busy=true;$('#du-send').disabled=true;
   try{const res=await BACKEND.rpc('du_answer',{p_code:s.code,p_n:s.answers.length,p_key:r.k,p_answer:r.a.name,p_pts:r.pts});
-    if(res.ok){i.value='';DU.pre=''}else if(res.err==='brukt'){i.select();duFb(`«${r.a.name}» er allerede brukt.`,'no')}}
+    if(res.ok){i.value='';DU.pre='';DU.fix=r.fix}else if(res.err==='brukt'){i.select();duFb(`«${r.a.name}» er allerede brukt. Klokka går.`,'no')}
+    else if(res.err==='ikke din tur'||res.err==='over')duFb('Tiden rakk ikke – svaret kom for sent.','no')}
   catch(e){duFb('Fikk ikke sendt svaret – prøv igjen.','no')}
   DU.busy=false;duPoll()}
 
 function duBind(s){
   $('#du-copy')&&($('#du-copy').onclick=()=>copy(duLink(s.code)));
   if($('#gt-qr'))gtQR($('#gt-qr'),duLink(s.code));
-  $('#du-cat')&&($('#du-cat').onchange=e=>{const c=duCat(e.target.value);duCtl('cat',{p_cat:c.id,p_label:c.n})});
-  $('#du-ready')&&($('#du-ready').onclick=e=>{e.target.disabled=true;duCtl('ready')});
-  $('#du-leave')&&($('#du-leave').onclick=()=>{if(confirm(s.state==='play'?'Gi opp? Motstanderen vinner duellen.':'Forlate duellen?'))duCtl('leave').then(()=>{if(s.state!=='play'){DU.code=null;location.hash='#duell'}})});
+  $('#du-cat')&&($('#du-cat').onchange=e=>{const c=duCat(e.target.value);duCtl('cat',{p_cat:c.id,p_label:c.n,p_qids:duQs(c.id)})});
+  $('#du-ready')&&($('#du-ready').onclick=async e=>{e.target.disabled=true;if((s.qids||[]).length!==DURNDS)await duCtl('cat',{p_cat:s.cat,p_label:s.label,p_qids:duQs(s.cat)});duCtl('ready')});
+  $('#du-leave')&&($('#du-leave').onclick=()=>{const live=/play|pause/.test(s.state);if(confirm(live?'Gi opp? Motstanderen vinner duellen.':'Forlate duellen?'))duCtl('leave').then(()=>{if(!live){DU.code=null;location.hash='#duell'}})});
   const f=$('#du-form');if(f){f.onsubmit=e=>{e.preventDefault();duSubmit()};$('#du-in').oninput=e=>DU.pre=e.target.value;if(!MOB.matches)$('#du-in').focus()}
-  $('#du-same')&&($('#du-same').onclick=async e=>{e.target.disabled=true;await duCtl('again');duCtl('ready')});
-  $('#du-new')&&($('#du-new').onclick=()=>duCtl('again'))}
+  // Omkamp: samme motstander og kategori, tre nye spørsmål, rett i gang når begge har trykket
+  $('#du-same')&&($('#du-same').onclick=async e=>{e.target.disabled=true;DU.lead=null;await duCtl('again',{p_qids:duQs(s.cat,s.qids||[])});duCtl('ready')});
+  $('#du-new')&&($('#du-new').onclick=()=>{DU.lead=null;duCtl('again',{p_qids:duQs(s.cat,s.qids||[])})});
+  $('#du-share')&&($('#du-share').onclick=()=>{const R=duScore(s).R,t=`Graveduell (${s.label}): ${duRaw(s,s.a)} ${R[s.a].pts} – ${R[s.b]?.pts||0} ${duRaw(s,s.b)}. Utfordre meg på tidsdykk.no`;
+    navigator.share?navigator.share({text:t}).catch(()=>{}):copy(t)})}
 
-// Tid ute: vinneren tar et siste spadetak før resultatet avdekkes. Kort, så ingen venter unødig.
+// Tredje runde er over: vinneren tar et siste spadetak før resultatet avdekkes. Kort, så ingen venter unødig.
 function duFinish(s){const m=$('#du-main'),f=$('#gt-flash'),w=s.winner;document.activeElement?.blur?.();
-  m.classList.add('gtdig');f.innerHTML=`<span class="stamp">${s.reason==='forlot'?'Duellen er avgjort':'Tiden er ute!'}</span><p>${duNm(s,w)} tar det siste spadetaket …</p>`;f.classList.add('on');
-  const g=document.querySelector(`#gt-prof .gtf[data-u="${w}"]`);if(g){g.classList.remove('dig');void g.getBBox();g.classList.add('dig')}
+  m.classList.add('gtdig');f.innerHTML=`<span class="stamp">${s.reason==='forlot'?'Duellen er avgjort':'Tre runder ferdig!'}</span><p>${w?`${duNm(s,w)} tar det siste spadetaket …`:'Helt likt i jorda …'}</p>`;f.classList.add('on');
+  const g=w&&document.querySelector(`#gt-prof .gtf[data-u="${w}"]`);if(g){g.classList.remove('dig');void g.getBBox();g.classList.add('dig')}
   setTimeout(()=>{f.classList.remove('on');m.innerHTML=duDone(s);m.classList.remove('gtdig','gtin');void m.offsetWidth;m.classList.add('gtin','gtshow');duBind(s);scrollTo({top:0,behavior:'smooth'})},1800)}
 
-function duDone(s){const sc=duScore(s),w=s.winner,l=duOther(s,w),won=w===s.me,R=sc.R;
-  const why=s.reason==='forlot'?`${duNm(s,l)} forlot duellen, så ${duNm(s,w)} vinner på walkover.`:`${duNm(s,l)} rakk ikke et nytt svar på ${DUSECS} sekunder.`;
-  const row=id=>{const r=R[id]||{pts:0,n:0};return `<li${id===s.me?' class="me"':''}><span class="gtrank">${id===w?'🏆':''}</span><svg viewBox="-16 -34 32 38" width="24" height="28" aria-hidden="true">${gtFig(GTC[id===s.a?0:1])}</svg><span>${duNm(s,id)}<br><span class="small muted">${r.n} svar · ${r.pts} p</span></span><b>${depthTxt(duDepth(r.pts))}</b></li>`};
-  const best=[s.a,s.b].map(id=>R[id]?.best).filter(Boolean).sort((a,b)=>b.p-a.p)[0];
-  return `${duBar(s)}<section class="qcard gtsum"><span class="stamp">${won?'Du vant duellen!':'Godt gravd!'}</span>
-    <p class="gtteam">${won?'Motstanderen gikk tom – jorda er din denne gangen.':`${duNm(s,w)} vant denne gangen. Revansje?`}</p><p class="small">${why}</p>
-    <ol class="gtpod">${row(w)}${row(l)}</ol>
+function duDone(s){const R=duScore(s).R,w=s.winner,l=w&&duOther(s,w),won=w===s.me,P=[s.a,s.b],tot=id=>R[id]?.pts||0,d=Math.abs(tot(s.a)-tot(s.b));
+  const why=s.reason==='forlot'?`${duNm(s,l)} forlot duellen, så ${duNm(s,w)} vinner på walkover.`:!w?`Begge endte på ${tot(s.a)} p. Ingen vinner trekkes tilfeldig – ta en omkamp.`:`${duNm(s,w)} vant med ${d} p etter tre runder.`;
+  const best=P.map(id=>R[id]?.best).filter(Boolean).sort((a,b)=>b.p-a.p)[0];
+  return `${duBar(s)}<section class="qcard gtsum"><span class="stamp">${!w?'Uavgjort':won?'Du vant duellen!':'Godt gravd!'}</span>
+    <p class="gtteam">${!w?'Like dypt i jorda – ingen vinner denne gangen.':won?'Du gravde dypest denne gangen.':`${duNm(s,w)} vant denne gangen. Revansje?`}</p><p class="small">${why}</p>
+    <table class="dutab"><thead><tr><th>Runde</th>${P.map(id=>`<th${id===w?' class="w"':''}>${id===w?'🏆 ':''}${duNm(s,id)}</th>`).join('')}</tr></thead>
+     <tbody>${[0,1,2].map(i=>`<tr><td>${i+1}</td>${P.map(id=>`<td>${R[id]?.rs[i]||0}</td>`).join('')}</tr>`).join('')}<tr class="tot"><td>Totalt</td>${P.map(id=>`<td>${tot(id)}</td>`).join('')}</tr></tbody></table>
     ${best?`<p>Duellens beste svar: <b>${esc(best.t)}</b> (${duNm(s,best.u)}, +${best.p} p).</p>`:''}</section>
-   <section class="qcard"><h3>Alle svarene (${s.answers.length})</h3>${s.answers.length?`<ol class="dulist gtres">${s.answers.map((x,k)=>`<li style="--i:${Math.min(k,12)}" class="${x.u===s.me?'me':''}"><span class="sq">${sq(duTier(x.p)[2])}</span><b>${esc(x.t)}</b><span class="small muted">${duNm(s,x.u)}</span><span class="gtp">+${x.p}</span></li>`).join('')}</ol>`:'<p class="small">Ingen svar ble gitt.</p>'}</section>
-   <div class="gobar"><button class="btn pri big" id="du-same">Ny duell i ${esc(s.label)}</button><p style="margin:8px 0 0;text-align:center"><button class="lnk" id="du-new">Velg ny kategori</button> · <button class="lnk" id="du-leave">Avslutt</button></p></div>`}
+   <details class="qcard"><summary>Alle svarene (${s.answers.length})</summary>${s.answers.length?`<ol class="dulist gtres">${s.answers.map((x,k)=>`<li style="--i:${Math.min(k,12)}" class="${x.u===s.me?'me':''}"><span class="sq">${sq(duTier(x.p)[2])}</span><b>${esc(x.t)}</b><span class="small muted">R${x.r||1} · ${duNm(s,x.u)}</span><span class="gtp">+${x.p}</span></li>`).join('')}</ol>`:'<p class="small">Ingen svar ble gitt.</p>'}</details>
+   <div class="gobar dubtns"><button class="btn pri big" id="du-same">Omkamp</button><button class="btn" id="du-new">Ny duell</button><a class="btn" href="#hjem">Til forsiden</a><button class="btn" id="du-share">Del resultat</button>
+    <p style="margin:8px 0 0;text-align:center;width:100%"><button class="lnk" id="du-leave">Avslutt</button></p></div>`}
 
 function gtQR(el,url){const draw=()=>{try{const q=qrcode(0,'M');q.addData(url);q.make();el.innerHTML=q.createSvgTag({cellSize:4,margin:2,scalable:true});el.querySelector('svg').setAttribute('aria-label','QR-kode til rommet')}catch{el.hidden=true}};
   if(window.qrcode)return draw();const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js';sc.onload=draw;sc.onerror=()=>el.hidden=true;document.head.append(sc)}
