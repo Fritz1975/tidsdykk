@@ -572,11 +572,11 @@ html{touch-action:manipulation}.fbn{font-weight:600;margin:8px 0 2px}
 
 <section id="v-regler" class="view"><div class="wrap rules" style="max-width:860px">
   <h2>Slik spiller du</h2>
-  <p>Du får fem spørsmål, ett om gangen, og 25 sekunder på hvert. Alle har mange riktige svar. Gjett så mange ganger du vil – et svar som ikke står i fasiten, koster 3 sekunder. Du taper bare hvis tiden går ut.</p>
+  <p>Du får fem spørsmål, ett om gangen, og 25 sekunder på hvert. Alle har mange riktige svar. Gjett så mange ganger du vil – feil svar koster ingenting. Du taper bare hvis tiden går ut.</p>
   <h3>Poeng og graving</h3>
   <div id="rule-scale"></div>
   <p><b>Poengene handler om hvor uvanlig svaret ditt er blant spillerne – ikke om hvor viktig det er i historien.</b> Et svar nesten ingen andre gir, er sjeldent selv om det gjelder en verdenskjent person.</p>
-  <p>Gullsvaret er det sjeldneste godkjente svaret noen har gitt på spørsmålet. Svarer du noe som ikke står i fasiten, treffer spaden en stein og du mister 3 sekunder – men du kan prøve igjen. Går tiden ut uten treff, blir Ylva stående.</p>
+  <p>Gullsvaret er det sjeldneste godkjente svaret noen har gitt på spørsmålet. Svarer du noe som ikke står i fasiten, treffer spaden en stein – men du kan prøve igjen med en gang. Går tiden ut uten treff, blir Ylva stående.</p>
   <h3>Kategori, tema og vanskelighetsgrad</h3>
   <p>Under <a href="#utforsk">Velg utgravning</a> finner du kategorier som Antikken og Vikingtid. Hver kategori har avgrensede temaer, og hvert tema har tre nivåer:</p>
   <dl><dt><b>Lett</b></dt><dd>Kjente personer, steder og hendelser i tydelig avgrensede spørsmål.</dd><dt><b>Middels</b></dt><dd>Mer spesifikke spørsmål – du må kjenne temaet litt.</dd><dt><b>Vanskelig</b></dt><dd>Mindre kjente sider ved temaet, men fortsatt mange riktige svar.</dd></dl>
@@ -589,7 +589,7 @@ html{touch-action:manipulation}.fbn{font-weight:600;margin:8px 0 2px}
     <dt><b>Stavehjelp</b></dt><dd>Ser svaret ut som en skrivefeil av ett bestemt godkjent svar, spør vi: «Mente du Amundsen?» Velg <i>Bruk rettingen</i> (Enter) eller <i>Behold svaret</i>. Du kan angre en retting før den låses. Vi retter aldri automatisk, og klokka går mens du velger. Går tiden ut, vurderes svaret slik det er skrevet.</dd>
     <dt><b>Språk og bøyning</b></dt><dd>Columbus, Colón og Kolumbus er samme mann. «Franske revolusjonen» og «Den franske revolusjon» likeså.</dd>
     <dt><b>Årstall</b></dt><dd>Må stemme helt.</dd>
-    <dt><b>Ikke i fasiten?</b></dt><dd>Du mister 3 sekunder og kan prøve igjen med en gang – det eneste du kan tape på, er tid. Fasiten kan mangle riktige svar – trykk «Meld det inn», så havner svaret i en liste under Arkiv som du kan sende videre.</dd>
+    <dt><b>Ikke i fasiten?</b></dt><dd>Ingen straff – prøv igjen med en gang. Det eneste du kan tape på, er at tiden går ut. Fasiten kan mangle riktige svar – trykk «Meld det inn», så havner svaret i en liste under Arkiv som du kan sende videre.</dd>
     <dt><b>Omdiskutert</b></dt><dd>Der historikere er uenige, står det en merknad ved svaret.</dd>
   </dl>
   <p class="muted small">Tidsdykk har ennå ingen ekte spillerdata. Hvor vanlig hvert svar er, bygger på demotall.</p>
@@ -12191,7 +12191,7 @@ const DIGTXT={vanlig:'Et tynt jordlag fjernes',mindre:'Ylva graver seg tydelig d
 
 /* ---------- TILSTAND ---------- */
 let S={view:'hjem',run:null},timer=null;
-const SECS=25,PEN=3;   // sekunder per spørsmål, og tidstrekk per feil gjetning
+const SECS=25,PEN=0;   // sekunder per spørsmål; feil gjetning gir ingen tidsstraff
 /* Hver runde har alltid ROUND spørsmål. Mangler nivået publiserte spørsmål, fylles det fra nærmeste nivå i samme tema, så fra samme kategori. */
 const ROUND=5,NEAR={lett:['lett','middels','vanskelig'],middels:['middels','lett','vanskelig'],vanskelig:['vanskelig','middels','lett']};
 function fill(own,pool,seed,n=ROUND){const out=[...new Set(pub(own))];
@@ -12301,7 +12301,7 @@ function heroSVG(mob,def,res){
   return s+'</svg>'}
 function xdust(){const fx=$('#xscene .xfx');if(!fx||RM)return;for(let i=0;i<7;i++){const c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('r',1.5+Math.random()*2.5);c.setAttribute('class','puff');
   c.style.setProperty('--dx',((Math.random()-.5)*30)+'px');c.style.setProperty('--dy',(-6-Math.random()*16)+'px');c.style.animationDelay=(i*25)+'ms';fx.append(c);setTimeout(()=>c.remove(),900)}}
-const STEPS=[['Svar på et åpent spørsmål','Alle spørsmål har mange riktige svar. Et svar som ikke står i fasiten, koster bare 3 sekunder.','<circle cx="24" cy="22" r="17" fill="var(--card)" stroke="var(--ink)" stroke-width="2"/><path d="M14 36l-4 8 10-5" fill="var(--card)" stroke="var(--ink)" stroke-width="2"/><text x="24" y="29" text-anchor="middle" font-weight="800" font-size="20" fill="var(--acc)">?</text>'],
+const STEPS=[['Svar på et åpent spørsmål','Alle spørsmål har mange riktige svar. Et svar som ikke står i fasiten, koster ingenting – bare prøv igjen.','<circle cx="24" cy="22" r="17" fill="var(--card)" stroke="var(--ink)" stroke-width="2"/><path d="M14 36l-4 8 10-5" fill="var(--card)" stroke="var(--ink)" stroke-width="2"/><text x="24" y="29" text-anchor="middle" font-weight="800" font-size="20" fill="var(--acc)">?</text>'],
  ['Uvanlige svar gir mer','Poengene avhenger av hvor få andre spillere som ga samme svar.','<rect x="4" y="30" width="9" height="12" fill="var(--t-vanlig)"/><rect x="15" y="22" width="9" height="20" fill="var(--t-mindre)"/><rect x="26" y="13" width="9" height="29" fill="var(--t-sjelden)"/><rect x="37" y="4" width="9" height="38" fill="var(--t-gull)"/>'],
  ['Grav deg dypere','Poengene blir dybde. Sjeldne svar gir funn i feltkassa.','<rect x="2" y="6" width="44" height="9" fill="#5b3d25"/><rect x="2" y="15" width="44" height="11" fill="#86664a"/><rect x="2" y="26" width="44" height="18" fill="#a9824f"/><path d="M24 4v28m-7-7 7 8 7-8" stroke="var(--acc)" stroke-width="3" fill="none" stroke-linecap="round"/>']];
 function rHome(){homeAct();{const a=activeRun(),el=$('#h-res');el.hidden=!a||a.kind==='daily';
@@ -12359,7 +12359,7 @@ function rPlay(){
   const r=S.run;if(!r)return show('hjem');const el=$('#play');
   if(r.phase==='intro'){el.innerHTML=`<div style="max-width:760px;margin:0 auto"><span class="stamp">Før du graver</span><h2 style="margin-top:16px">Poeng blir dybde</h2>
     <p>Alle spørsmålene har mange riktige svar. Jo færre andre spillere som valgte det samme svaret, desto flere poeng – og desto dypere graver Ylva.</p>${scaleHTML()}
-    <p><b>Sjeldent betyr sjeldent blant spillerne – ikke mindre viktig i historien.</b> Til det finnes nok spillerdata, er sjeldenheten et fast redaksjonelt anslag – i de store svarbankene ut fra hvor kjent svaret er. Ved skrivefeil spør vi «Mente du …?» før svaret låses. Du har 25 sekunder per spørsmål. Feil svar koster 3 sekunder – prøv igjen så mange ganger du vil.</p>
+    <p><b>Sjeldent betyr sjeldent blant spillerne – ikke mindre viktig i historien.</b> Til det finnes nok spillerdata, er sjeldenheten et fast redaksjonelt anslag – i de store svarbankene ut fra hvor kjent svaret er. Ved skrivefeil spør vi «Mente du …?» før svaret låses. Du har 25 sekunder per spørsmål. Feil svar gir ingen straff – prøv igjen så mange ganger du vil.</p>
     <div class="gobar"><button class="btn pri big" id="go">Ta fram spaden</button></div></div>`;
     $('#go').onclick=()=>{st.set('seenRules',1);r.phase='q';r.left=SECS;rPlay()};$('#go').focus();return}
   const id=r.kind+r.key+r.t0;
@@ -12429,15 +12429,15 @@ function submit(text,timeout,j,corrected,kept){
     if(find?.gold&&!qo.solemn)goldFx(pit,find);
     if(now!==before)layerFx(pit,LAYERS.indexOf(now))},RM?0:380);
 }
-/* Feil gjetning: svaret står ikke i fasiten. Spilleren mister PEN sekunder og kan prøve igjen. */
+/* Feil gjetning: svaret står ikke i fasiten. Ingen tidsstraff; spilleren prøver bare igjen. */
 function miss(text){const r=S.run,qo=curQ(),t=text.trim(),k=norm(t);r.miss=r.miss||[];
   const rg=regnal(qo,k),amb=qo.amb?.[k]||(rg.length>1?rg.map(a=>a.name):null);if(amb){r.lastMiss={t,amb:amb.slice(0,3),more:amb.length>3};drawMiss();saveRun();return}
-  const again=r.miss.some(m=>norm(m)===k);if(!again){r.miss.push(t);r.end-=PEN*1000}
+  const again=r.miss.some(m=>norm(m)===k);if(!again)r.miss.push(t)
   r.lastMiss={t,again,why:rejOf(qo,t)?.why};r.draft='';
   const inp=$('#answer');if(inp){inp.value='';drawSg()}
-  drawMiss();saveRun();if(!again){clonk($('#pit'));flyPen()}}
+  drawMiss();saveRun();if(!again)clonk($('#pit'))}
 function drawMiss(){const r=S.run,el=$('#miss');if(!el)return;const m=r.lastMiss,list=r.miss||[];
-  el.innerHTML=m?`<p class="misst"><b>«${esc(m.t)}»</b> ${m.amb?`kan bety flere svar (${m.amb.map(esc).join(', ')}${m.more?' m.fl.':''}). Skriv mer presist, for eksempel med nummer, land eller årstall – ingen tidstrekk.`:m.again?'har du allerede prøvd – ingen tidstrekk.':`står ikke i fasiten. <b>−${PEN} s</b>`}${m.why?` <span class="muted">Avvist: ${esc(m.why)}.</span>`:''} Prøv igjen!</p>`+
+  el.innerHTML=m?`<p class="misst"><b>«${esc(m.t)}»</b> ${m.amb?`kan bety flere svar (${m.amb.map(esc).join(', ')}${m.more?' m.fl.':''}). Skriv mer presist, for eksempel med nummer, land eller årstall.`:m.again?'har du allerede prøvd.':'står ikke i fasiten.'}${m.why?` <span class="muted">Avvist: ${esc(m.why)}.</span>`:''} Prøv igjen!</p>`+
     (list.length>1?`<p class="small muted" style="margin:4px 0 0">Prøvd: ${list.map(esc).join(', ')}</p>`:''):''}
 const LADDER=['vanlig','mindre','sjelden','gull'];
 const ladder=t=>{const i=LADDER.indexOf(t);return `<div class="ladder" style="--f:${Math.max(i,0)/(LADDER.length-1)}" aria-hidden="true">${LADDER.map((k,j)=>`<span class="${j<i?'on':j===i?'on cur':''}"><i></i>${TIER[k].p}</span>`).join('')}</div>`};
@@ -12841,7 +12841,7 @@ function rUtforsk(focus){
     return `<button class="mlvl${k===SEL.l?' sel':''}" role="radio" data-l="${k}" aria-checked="${k===SEL.l}" ${n<1?'disabled':''}><svg viewBox="0 0 30 44" aria-hidden="true"><rect x="0" y="12" width="30" height="32" rx="3" fill="#86664a"/><rect x="0" y="8" width="30" height="6" fill="var(--grass,#6f8a3a)"/><rect class="lst" x="12" y="${2+STICK[k]*22}" width="6" height="16" fill="#c81e63"/></svg>
       <span><b>${LV[k].n}</b><span>${LVD[k]}</span><span class="small muted">${n?`${n} spørsmål på nivået${n<ROUND?`, fylles opp til ${ROUND} fra nærliggende nivå eller tema`:''}`:'Under utvikling – ingen spørsmål på dette nivået ennå'}${p?` · første forsøk: ${depthTxt(p.total)}`:''}</span></span></button>`}).join('')}</div>
     <p class="small muted mnote">Nivået sier hvor krevende det er å finne et gyldig svar. Poengene avhenger bare av hvor sjeldent svaret ditt er.</p>
-    ${SEL.l?`<div class="mgo${UA==='l'?' fresh':''}" id="u-g"><div><span class="small">Klar til å grave</span><b>${esc(c.n)} › ${esc(t.n)} › ${LV[SEL.l].n}</b><span class="small muted">${ROUND} spørsmål · 25 sekunder per spørsmål · feil gjetning koster 3 sekunder</span></div><button class="btn pri big" id="u-go">Start utgravningen</button></div><div id="tboard" data-k="${t.id}:${SEL.l}" style="margin-top:18px"></div>`:''}</section>`;
+    ${SEL.l?`<div class="mgo${UA==='l'?' fresh':''}" id="u-g"><div><span class="small">Klar til å grave</span><b>${esc(c.n)} › ${esc(t.n)} › ${LV[SEL.l].n}</b><span class="small muted">${ROUND} spørsmål · 25 sekunder per spørsmål · feil gjetning koster ingenting</span></div><button class="btn pri big" id="u-go">Start utgravningen</button></div><div id="tboard" data-k="${t.id}:${SEL.l}" style="margin-top:18px"></div>`:''}</section>`;
   {const a=activeRun();if(a&&a.kind!=='daily')h=`<div class="mresume"><span>Du har en runde i gang: <b>${esc(runDef(a).label)}</b> · spørsmål ${a.i+1} av ${runDef(a).qs.length}</span><button class="btn pri" id="u-res">Fortsett runden</button></div>`+h}
   const el=$('#utforsk-body');el.innerHTML=h;syncMap();$('#u-res')&&($('#u-res').onclick=resume);
   const lift=fn=>{if(RM)return fn();document.body.classList.add('lift');setTimeout(()=>{document.body.classList.remove('lift');fn()},260)};
