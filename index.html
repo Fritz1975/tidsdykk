@@ -363,6 +363,7 @@ nav{gap:2px;padding:4px;border-radius:99px;background:color-mix(in srgb,var(--in
 nav a{position:relative;padding:8px 14px;border-radius:99px;opacity:.82;font-size:15px}
 nav a:hover{opacity:1;background:color-mix(in srgb,var(--ink) 10%,transparent)}
 nav a[aria-current]{opacity:1;box-shadow:none;background:color-mix(in srgb,var(--ink) 16%,transparent)}
+nav a.sister{opacity:1;margin-left:4px;color:#A4E9F5;background:#08213B;font-weight:700}nav a.sister:hover{background:#0A3B66}@media(max-width:700px){nav a.sister{order:-1;margin:0 4px 0 0}}.sisterline{margin:.8em 0 0;font-size:15px}.sisterline a{color:inherit;font-weight:700}
 nav a[aria-current]::after{content:'';position:absolute;left:50%;bottom:2px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--acc)}
 nav a.navq{width:34px;height:34px;padding:0!important;margin:0 0 0 4px;border:1.5px solid color-mix(in srgb,var(--ink) 50%,transparent)}
 @media(max-width:700px){header .wrap{min-height:52px;padding-top:6px;padding-bottom:6px;row-gap:6px}nav{margin:0;width:100%;justify-content:space-between;padding:3px}nav a{padding:7px 10px;font-size:14px}nav a.navq{width:30px;height:30px}}
@@ -515,7 +516,7 @@ html{touch-action:manipulation}.fbn{font-weight:600;margin:8px 0 2px}
     <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M2 10h26M2 17h26M2 24h26" stroke="currentColor" stroke-width="1.5" opacity=".45"/><path d="M15 2v17" stroke="#ff5c9a" stroke-width="3" stroke-linecap="round"/><path d="M10 18h10l-2 9h-6z" fill="#ff5c9a"/></svg>
     Tidsdykk</a>
   <nav aria-label="Hovedmeny">
-    <a href="#utforsk">Velg tema</a><a href="#lag">Graveteam</a><a href="#journal">Feltjournal</a><a href="#venner">Venner</a><a href="#konto" class="navacc" id="nav-acc" role="button" hidden>Logg inn</a><a href="#regler" class="navq" aria-label="Slik spiller du" title="Slik spiller du">?</a>
+    <a href="#utforsk">Velg tema</a><a href="#lag">Graveteam</a><a href="#journal">Feltjournal</a><a href="#venner">Venner</a><a href="#konto" class="navacc" id="nav-acc" role="button" hidden>Logg inn</a><a href="#regler" class="navq" aria-label="Slik spiller du" title="Slik spiller du">?</a><a href="https://fritz1975.github.io/dypdykk/" class="sister" title="Dypdykk – kunnskapsspillet fra samme verksted">Dypdykk <span aria-hidden="true">↗</span></a>
   </nav>
 </div></header>
 
@@ -597,6 +598,7 @@ html{touch-action:manipulation}.fbn{font-weight:600;margin:8px 0 2px}
 
 <footer><div class="wrap">
   Tidsdykk · førsteversjon. Andeler, gullsvar og venner er <b>demodata</b>; <span id="ft-store">resultatene dine lagres bare i denne nettleseren</span>. Jordlagene viser omtrentlige perioder, ikke en nøyaktig tidsmåling. · <a href="#redaktor">Redaktørverktøy</a>
+  <p class="sisterline">Prøv også <a href="https://fritz1975.github.io/dypdykk/"><b>Dypdykk</b></a> – fem spørsmål om alt mulig. Hvor dypt kommer du?</p>
 </div></footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
