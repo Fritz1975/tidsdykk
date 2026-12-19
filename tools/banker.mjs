@@ -15,7 +15,7 @@ const contOf = v => `OPTIONAL{ ${v} wdt:P30 ?c0 } OPTIONAL{ ${v} wdt:P17/wdt:P30
 const B = {
   hersker: { cap: 2000, min: 12, y: 'død',
     def: 'Monarker og andre statsoverhoder (konger, dronninger, keisere, sultaner, faraoer, khaner, diktatorer, presidenter o.l.) som døde før 1900.',
-    where: `?i wdt:P31 wd:Q5; wdt:P570 ?d. { ?i wdt:P39 ?pos. ?pos wdt:P279* wd:Q116 } UNION { ?i wdt:P39 ?pos. ?pos wdt:P279* wd:Q48352 } UNION { ?i wdt:P106 ?pos. VALUES ?pos { wd:Q116 wd:Q1097498 wd:Q2304859 } }
+    where: `?i wdt:P31 ?hum. VALUES ?hum {wd:Q5 wd:Q21070568}; wdt:P570 ?d. { ?i wdt:P39 ?pos. ?pos wdt:P279* wd:Q116 } UNION { ?i wdt:P39 ?pos. ?pos wdt:P279* wd:Q48352 } UNION { ?i wdt:P106 ?pos. VALUES ?pos { wd:Q116 wd:Q1097498 wd:Q2304859 } }
       BIND(YEAR(?d) AS ?y) FILTER(?y<1900)
       OPTIONAL{ ?pos wdt:P1001 ?j. ${contOf('?j')} } OPTIONAL{ ?i wdt:P27/wdt:P30 ?c2 }` },
   slag: { cap: 2000, min: 6, y: 'år',
@@ -25,15 +25,15 @@ const B = {
       OPTIONAL{ ?i wdt:P17/wdt:P30 ?c0 } OPTIONAL{ ?i wdt:P276/wdt:P17/wdt:P30 ?c1 } OPTIONAL{ ?i wdt:P30 ?c2 }` },
   forfatter: { cap: 1800, min: 35, y: 'født',
     def: 'Forfattere, poeter og dramatikere født før 1900.',
-    where: `?i wdt:P31 wd:Q5. VALUES ?o { wd:Q36180 wd:Q49757 wd:Q6625963 wd:Q214917 } ?i wdt:P106 ?o. OPTIONAL{ ?i wdt:P569 ?d0 } OPTIONAL{ ?i wdt:P570 ?d1 } OPTIONAL{ ?i wdt:P1317 ?d2 } BIND(COALESCE(?d0, ?d1, ?d2) AS ?d) FILTER(BOUND(?d))
+    where: `?i wdt:P31 ?hum. VALUES ?hum {wd:Q5 wd:Q21070568}. VALUES ?o { wd:Q36180 wd:Q49757 wd:Q6625963 wd:Q214917 } ?i wdt:P106 ?o. OPTIONAL{ ?i wdt:P569 ?d0 } OPTIONAL{ ?i wdt:P570 ?d1 } OPTIONAL{ ?i wdt:P1317 ?d2 } BIND(COALESCE(?d0, ?d1, ?d2) AS ?d) FILTER(BOUND(?d))
       BIND(YEAR(?d) AS ?y) FILTER(?y<1900) OPTIONAL{ ?i wdt:P27/wdt:P30 ?c0 }` },
   vitenskap: { cap: 1800, min: 30, y: 'født',
     def: 'Vitenskapspersoner (naturvitere, matematikere, leger som forsket o.l.) født før 1900, altså aktive før 1950.',
-    where: `?i wdt:P31 wd:Q5; wdt:P569 ?d; wdt:P106 ?o. ?o wdt:P279* wd:Q901.
+    where: `?i wdt:P31 ?hum. VALUES ?hum {wd:Q5 wd:Q21070568}; wdt:P569 ?d; wdt:P106 ?o. ?o wdt:P279* wd:Q901.
       BIND(YEAR(?d) AS ?y) FILTER(?y<1900) OPTIONAL{ ?i wdt:P27/wdt:P30 ?c0 }` },
   kunstner: { cap: 1800, min: 30, y: 'født',
     def: 'Malere og billedhuggere født før 1900.',
-    where: `?i wdt:P31 wd:Q5; wdt:P569 ?d. VALUES ?o { wd:Q1028181 wd:Q1281618 } ?i wdt:P106 ?o.
+    where: `?i wdt:P31 ?hum. VALUES ?hum {wd:Q5 wd:Q21070568}; wdt:P569 ?d. VALUES ?o { wd:Q1028181 wd:Q1281618 } ?i wdt:P106 ?o.
       BIND(YEAR(?d) AS ?y) FILTER(?y<1900) OPTIONAL{ ?i wdt:P27/wdt:P30 ?c0 }` },
   traktat: { cap: 1500, min: 6, y: 'år',
     def: 'Traktater og fredsavtaler inngått før 1950.',
@@ -45,13 +45,13 @@ const B = {
       OPTIONAL{ ?i wdt:P30 ?c0 } OPTIONAL{ ?i wdt:P36/wdt:P17/wdt:P30 ?c1 }` },
   filosof: { cap: 1200, min: 30, y: 'født',
     def: 'Filosofer født før 1900.',
-    where: `?i wdt:P31 wd:Q5; wdt:P106 wd:Q4964182; wdt:P569 ?d. BIND(YEAR(?d) AS ?y) FILTER(?y<1900) OPTIONAL{ ?i wdt:P27/wdt:P30 ?c0 }` },
+    where: `?i wdt:P31 ?hum. VALUES ?hum {wd:Q5 wd:Q21070568}; wdt:P106 wd:Q4964182; wdt:P569 ?d. BIND(YEAR(?d) AS ?y) FILTER(?y<1900) OPTIONAL{ ?i wdt:P27/wdt:P30 ?c0 }` },
   komponist: { cap: 1500, min: 25, y: 'født',
     def: 'Komponister født før 1900.',
-    where: `?i wdt:P31 wd:Q5; wdt:P106 wd:Q36834; wdt:P569 ?d. BIND(YEAR(?d) AS ?y) FILTER(?y<1900) OPTIONAL{ ?i wdt:P27/wdt:P30 ?c0 }` },
+    where: `?i wdt:P31 ?hum. VALUES ?hum {wd:Q5 wd:Q21070568}; wdt:P106 wd:Q36834; wdt:P569 ?d. BIND(YEAR(?d) AS ?y) FILTER(?y<1900) OPTIONAL{ ?i wdt:P27/wdt:P30 ?c0 }` },
   person: { cap: 2000, min: 60, y: 'død',
     def: 'Virkelige personer som døde før 1800. Nålevende og nyere personer teller ikke.',
-    where: `?i wdt:P31 wd:Q5; wdt:P570 ?d. BIND(YEAR(?d) AS ?y) FILTER(?y<1800) OPTIONAL{ ?i wdt:P27/wdt:P30 ?c0 } OPTIONAL{ ?i wdt:P19/wdt:P17/wdt:P30 ?c1 }` },
+    where: `?i wdt:P31 ?hum. VALUES ?hum {wd:Q5 wd:Q21070568}; wdt:P570 ?d. BIND(YEAR(?d) AS ?y) FILTER(?y<1800) OPTIONAL{ ?i wdt:P27/wdt:P30 ?c0 } OPTIONAL{ ?i wdt:P19/wdt:P17/wdt:P30 ?c1 }` },
   by: { cap: 1500, min: 40, y: 'grunnlagt',
     def: 'Byer som er dokumentert grunnlagt før 1500 (kan også være byer som ikke finnes lenger).',
     where: `?i wdt:P31/wdt:P279* wd:Q515; wdt:P571 ?d. BIND(YEAR(?d) AS ?y) FILTER(?y<1500) OPTIONAL{ ?i wdt:P17/wdt:P30 ?c0 }` },
