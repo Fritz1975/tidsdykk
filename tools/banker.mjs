@@ -15,7 +15,7 @@ const contOf = v => `OPTIONAL{ ${v} wdt:P30 ?c0 } OPTIONAL{ ${v} wdt:P17/wdt:P30
 const B = {
   hersker: { cap: 2000, min: 12, y: 'død',
     def: 'Monarker og andre statsoverhoder (konger, dronninger, keisere, sultaner, faraoer, khaner, diktatorer, presidenter o.l.) som døde før 1900.',
-    where: `?i wdt:P31 ?hum. VALUES ?hum {wd:Q5 wd:Q21070568}; wdt:P570 ?d. { ?i wdt:P39 ?pos. ?pos wdt:P279* wd:Q116 } UNION { ?i wdt:P39 ?pos. ?pos wdt:P279* wd:Q48352 } UNION { ?i wdt:P106 ?pos. VALUES ?pos { wd:Q116 wd:Q1097498 wd:Q2304859 } }
+    where: `VALUES ?hum {wd:Q5 wd:Q21070568} ?i wdt:P31 ?hum; wdt:P570 ?d. { ?i wdt:P39 ?pos. ?pos wdt:P279* wd:Q116 } UNION { ?i wdt:P39 ?pos. ?pos wdt:P279* wd:Q48352 } UNION { ?i wdt:P106 ?pos. VALUES ?pos { wd:Q116 wd:Q1097498 wd:Q2304859 } }
       BIND(YEAR(?d) AS ?y) FILTER(?y<1900)
       OPTIONAL{ ?pos wdt:P1001 ?j. ${contOf('?j')} } OPTIONAL{ ?i wdt:P27/wdt:P30 ?c2 }` },
   slag: { cap: 2000, min: 6, y: 'år',
@@ -27,13 +27,14 @@ const B = {
     def: 'Forfattere, poeter og dramatikere født før 1900.',
     where: `?i wdt:P31 ?hum. VALUES ?hum {wd:Q5 wd:Q21070568}. VALUES ?o { wd:Q36180 wd:Q49757 wd:Q6625963 wd:Q214917 } ?i wdt:P106 ?o. OPTIONAL{ ?i wdt:P569 ?d0 } OPTIONAL{ ?i wdt:P570 ?d1 } OPTIONAL{ ?i wdt:P1317 ?d2 } BIND(COALESCE(?d0, ?d1, ?d2) AS ?d) FILTER(BOUND(?d))
       BIND(YEAR(?d) AS ?y) FILTER(?y<1900) OPTIONAL{ ?i wdt:P27/wdt:P30 ?c0 }` },
+  // Konkrete vitenskapsyrker, ikke alt under «vitenskapsperson» (Q901): det treet fanget Jesus, Gandhi og Stalin
   vitenskap: { cap: 1800, min: 30, y: 'født',
     def: 'Vitenskapspersoner (naturvitere, matematikere, leger som forsket o.l.) født før 1900, altså aktive før 1950.',
-    where: `?i wdt:P31 ?hum. VALUES ?hum {wd:Q5 wd:Q21070568}; wdt:P569 ?d; wdt:P106 ?o. ?o wdt:P279* wd:Q901.
+    where: `VALUES ?hum {wd:Q5 wd:Q21070568} ?i wdt:P31 ?hum; wdt:P569 ?d; wdt:P106 ?o. ?o wdt:P279* ?vr. VALUES ?vr { wd:Q169470 wd:Q593644 wd:Q864503 wd:Q170790 wd:Q11063 wd:Q18805 wd:Q2374149 wd:Q350979 wd:Q520549 wd:Q39631 wd:Q205375 wd:Q901402 wd:Q2055046 wd:Q10872101 wd:Q2310145 wd:Q1225716 wd:Q3055126 }
       BIND(YEAR(?d) AS ?y) FILTER(?y<1900) OPTIONAL{ ?i wdt:P27/wdt:P30 ?c0 }` },
   kunstner: { cap: 1800, min: 30, y: 'født',
     def: 'Malere og billedhuggere født før 1900.',
-    where: `?i wdt:P31 ?hum. VALUES ?hum {wd:Q5 wd:Q21070568}; wdt:P569 ?d. VALUES ?o { wd:Q1028181 wd:Q1281618 } ?i wdt:P106 ?o.
+    where: `VALUES ?hum {wd:Q5 wd:Q21070568} ?i wdt:P31 ?hum; wdt:P569 ?d. VALUES ?o { wd:Q1028181 wd:Q1281618 } ?i wdt:P106 ?o.
       BIND(YEAR(?d) AS ?y) FILTER(?y<1900) OPTIONAL{ ?i wdt:P27/wdt:P30 ?c0 }` },
   traktat: { cap: 1500, min: 6, y: 'år',
     def: 'Traktater og fredsavtaler inngått før 1950.',
@@ -45,13 +46,13 @@ const B = {
       OPTIONAL{ ?i wdt:P30 ?c0 } OPTIONAL{ ?i wdt:P36/wdt:P17/wdt:P30 ?c1 }` },
   filosof: { cap: 1200, min: 30, y: 'født',
     def: 'Filosofer født før 1900.',
-    where: `?i wdt:P31 ?hum. VALUES ?hum {wd:Q5 wd:Q21070568}; wdt:P106 wd:Q4964182; wdt:P569 ?d. BIND(YEAR(?d) AS ?y) FILTER(?y<1900) OPTIONAL{ ?i wdt:P27/wdt:P30 ?c0 }` },
+    where: `VALUES ?hum {wd:Q5 wd:Q21070568} ?i wdt:P31 ?hum; wdt:P106 wd:Q4964182; wdt:P569 ?d. BIND(YEAR(?d) AS ?y) FILTER(?y<1900) OPTIONAL{ ?i wdt:P27/wdt:P30 ?c0 }` },
   komponist: { cap: 1500, min: 25, y: 'født',
     def: 'Komponister født før 1900.',
-    where: `?i wdt:P31 ?hum. VALUES ?hum {wd:Q5 wd:Q21070568}; wdt:P106 wd:Q36834; wdt:P569 ?d. BIND(YEAR(?d) AS ?y) FILTER(?y<1900) OPTIONAL{ ?i wdt:P27/wdt:P30 ?c0 }` },
+    where: `VALUES ?hum {wd:Q5 wd:Q21070568} ?i wdt:P31 ?hum; wdt:P106 wd:Q36834; wdt:P569 ?d. BIND(YEAR(?d) AS ?y) FILTER(?y<1900) OPTIONAL{ ?i wdt:P27/wdt:P30 ?c0 }` },
   person: { cap: 2000, min: 60, y: 'død',
     def: 'Virkelige personer som døde før 1800. Nålevende og nyere personer teller ikke.',
-    where: `?i wdt:P31 ?hum. VALUES ?hum {wd:Q5 wd:Q21070568}; wdt:P570 ?d. BIND(YEAR(?d) AS ?y) FILTER(?y<1800) OPTIONAL{ ?i wdt:P27/wdt:P30 ?c0 } OPTIONAL{ ?i wdt:P19/wdt:P17/wdt:P30 ?c1 }` },
+    where: `VALUES ?hum {wd:Q5 wd:Q21070568} ?i wdt:P31 ?hum; wdt:P570 ?d. BIND(YEAR(?d) AS ?y) FILTER(?y<1800) OPTIONAL{ ?i wdt:P27/wdt:P30 ?c0 } OPTIONAL{ ?i wdt:P19/wdt:P17/wdt:P30 ?c1 }` },
   by: { cap: 1500, min: 40, y: 'grunnlagt',
     def: 'Byer som er dokumentert grunnlagt før 1500 (kan også være byer som ikke finnes lenger).',
     where: `?i wdt:P31/wdt:P279* wd:Q515; wdt:P571 ?d. BIND(YEAR(?d) AS ?y) FILTER(?y<1500) OPTIONAL{ ?i wdt:P17/wdt:P30 ?c0 }` },
@@ -65,7 +66,7 @@ const LBL = { hersker: 'Hersker', slag: 'Slag', forfatter: 'Forfatter', vitenska
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 async function get(url, opt = {}) {
   for (let k = 0; k < 5; k++) {
-    try { const r = await fetch(url, { ...opt, headers: { 'User-Agent': UA, ...(opt.headers || {}) } }); if (r.ok) return r.json(); console.warn(r.status, url.slice(0, 80));
+    try { const r = await fetch(url, { ...opt, headers: { 'User-Agent': UA, ...(opt.headers || {}) } }); if (r.ok) return await r.json(); console.warn(r.status, url.slice(0, 80));
       // QLever har en tidskvote per time og sier hvor lenge vi må vente
       if (r.status === 429) { const m = (await r.text()).match(/retry in (\d+)s/); if (m) { await sleep((+m[1] + 5) * 1000); k-- ; continue } } }
     catch (e) { console.warn(e.message) }
@@ -94,15 +95,16 @@ function variants(s, person, surname) {
 }
 
 async function build(id) {
-  const b = B[id];
-  const q = `SELECT ?i (MAX(?sl) AS ?s) (MIN(?y) AS ?yy) (GROUP_CONCAT(DISTINCT STRAFTER(STR(COALESCE(?c0,?c1,?c2)),'entity/');separator=' ') AS ?cs) WHERE {
-    ${b.where} ?i wikibase:sitelinks ?sl. FILTER(?sl>=${Math.max(3, Math.ceil(b.min / 3))}) } GROUP BY ?i ORDER BY DESC(?s) LIMIT ${b.cap * 4}`;
-  let rows = (await sparql(q)).results.bindings.map(r => ({ q: r.i.value.split('/').pop(), s: +r.s.value, y: r.yy ? +r.yy.value : null, c: [...new Set((r.cs?.value || '').split(' ').map(x => CONT[x]).filter(Boolean))] }));
+  const b = B[id], hum = b.where.includes('?hum');
+  const q = `SELECT ?i (MAX(?sl) AS ?s) (MIN(?y) AS ?yy) (GROUP_CONCAT(DISTINCT STRAFTER(STR(COALESCE(?c0,?c1,?c2)),'entity/');separator=' ') AS ?cs)${hum ? ' (MAX(?n0) AS ?no)' : ''} WHERE {
+    ${b.where}${hum ? ' OPTIONAL{ ?i wdt:P27|wdt:P19/wdt:P17 wd:Q20. BIND(1 AS ?n0) }' : ''} ?i wikibase:sitelinks ?sl. FILTER(?sl>=${Math.max(3, Math.ceil(b.min / 3))}) } GROUP BY ?i ORDER BY DESC(?s) LIMIT ${b.cap * 4}`;
+  let rows = (await sparql(q)).results.bindings.map(r => ({ q: r.i.value.split('/').pop(), s: +r.s.value, y: r.yy ? +r.yy.value : null, c: [...new Set((r.cs?.value || '').split(' ').map(x => CONT[x]).filter(Boolean))], no: !!r.no }));
   // Verdensbalanse: Europa og resten konkurrerer ikke om de samme plassene. Europeiske svar må nå bankens vanlige
   // kjenthetsgrense; for Afrika, Asia, Amerika og Oseania holder en tredjedel, ellers ville europeiske navn dominert.
   const EUCAP = Math.round(b.cap * .6), OTHER = 700, n = {};
   const keep = rows.filter(r => { const out = r.c.filter(c => c !== 'eu');
-    if (!out.length) { if (r.s < b.min || (n.eu = (n.eu || 0) + 1) > EUCAP) return false; return true }
+    if (!out.length) { // Spillet er norsk: personer med tilknytning til Norge trenger bare en tredjedel av kjenthetsgrensen (f.eks. Olav den hellige)
+    if ((r.s < b.min && !(r.no && r.s >= b.min / 3)) || (n.eu = (n.eu || 0) + 1) > EUCAP) return false; return true }
     return out.some(c => (n[c] = (n[c] || 0) + 1) <= OTHER) });
   rows.length = 0; rows.push(...keep);
   console.log(id, rows.length, 'treff', JSON.stringify(n));
