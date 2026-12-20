@@ -519,7 +519,7 @@ body.navhid header{transform:translateY(-100%);margin-bottom:calc(-1 * var(--hh,
 body.noanim header,body.noanim .navtog svg,body.noanim #v-hjem .xhero{transition:none!important}
 /* mobil: fanelinje nederst, som i Dypdykk */
 .tabbar{display:none}
-@media(max-width:700px){
+@media(max-width:1080px){
  header nav{width:auto;margin:0 0 0 auto;padding:0;gap:6px;background:none;box-shadow:none;justify-content:flex-end}
  header nav a:not(.sister):not(.navacc):not(.navq){display:none}
  header nav a.sister{order:0;margin:0}nav a.navacc{position:static;padding:7px 12px}
@@ -530,6 +530,38 @@ body.noanim header,body.noanim .navtog svg,body.noanim #v-hjem .xhero{transition
  nav.tabbar a svg{width:24px;height:24px}nav.tabbar a[aria-current]{opacity:1;color:var(--acc);background:color-mix(in srgb,var(--ink) 9%,transparent)}nav.tabbar a[aria-current]::after{display:none}
  nav.tabbar a.play{opacity:1}nav.tabbar a.play svg{width:30px;height:30px;color:var(--acc)}
  body:is([data-v=spill],:has(#gt-ring),:has(.duhud)){padding-bottom:0}}
+/* Toppmeny og forside med samme oppbygning som Dypdykk */
+header .wrap{flex-wrap:nowrap;gap:14px}
+nav.top{margin-left:12px;flex:none}nav.top a{padding:8px 14px;transition:background .2s,opacity .2s}nav.top a.sister{margin-left:6px}
+#acct{margin-left:auto;display:flex;gap:8px;align-items:center}
+#acct a{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 14px;border-radius:12px;text-decoration:none;font-weight:700;font-size:15px;white-space:nowrap;color:inherit;transition:background .2s,transform .15s}
+#acct a:active{transform:scale(.97)}#acct a:focus-visible,nav.top a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+#acct a.navacc:not(.navme){box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--ink) 45%,transparent)}#acct a.navacc:not(.navme):hover{background:color-mix(in srgb,var(--ink) 10%,transparent)}
+#acct a.navnew{background:var(--acc);color:var(--acc-ink);box-shadow:0 3px 0 color-mix(in srgb,var(--acc) 55%,#000)}
+#acct a.navme{padding:4px 12px 4px 6px;border-radius:99px;background:color-mix(in srgb,var(--card) 70%,transparent);border:1.5px solid color-mix(in srgb,var(--acc) 70%,transparent)}#acct a.navme svg{background:#f4ead2;border-radius:50%;padding:2px}
+.sister-m{display:none}
+@media(max-width:1080px){nav.top{display:none}header .wrap{gap:8px}.sister-m{display:inline-flex;align-items:center;min-height:38px;padding:0 12px;border-radius:12px;white-space:nowrap;text-decoration:none;font-weight:800;font-size:14px;color:#A4E9F5;background:#08213B}#acct:not(:has(a:not([hidden])))+.sister-m{margin-left:auto}}
+@media(max-width:420px){.logo{font-size:20px!important}#acct a{padding:0 10px;font-size:14px}#acct a.navacc:not(.navme){display:none}}
+.xtag{display:inline-block;padding:6px 14px;border-radius:999px;background:#f3d27a;color:#17254a;font-weight:800;font-size:14px}
+#v-hjem .xword{font-size:clamp(52px,8vw,96px);line-height:.95;margin:.2em 0 .12em}
+.xslogan{font-weight:800;font-stretch:85%;font-size:clamp(20px,2.4vw,27px);line-height:1.2;margin:0 0 .6em;color:var(--acc)}
+.xlead{font-size:clamp(17px,1.6vw,19px);max-width:42ch;margin:0 0 1.2em}.xfelt{display:block;margin-top:.35em;font-size:.88em;opacity:.85}
+#v-hjem .xbtns .btn{min-height:52px;width:auto;padding:0 24px;border-radius:16px;font-size:17px;font-weight:800}
+.xsec{background:color-mix(in srgb,var(--xs1) 60%,transparent);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:transform .15s,background .2s}.xsec:hover{background:color-mix(in srgb,var(--xs1) 85%,transparent)}.xsec:active{transform:translateY(2px)}
+.xlinks{margin:14px 0 0;font-weight:600}.xlinks a{color:inherit}
+.hav{display:inline-flex}.hav svg{width:28px;height:28px;margin-left:-9px;border-radius:50%;background:#f4ead2;box-shadow:0 0 0 2px #0b1024}.hav svg:first-child{margin-left:0}
+@media(min-width:961px) and (max-width:1080px){#v-hjem .xtext{max-width:440px}#v-hjem .xword{font-size:72px}}
+/* Nettbrett: bildet øverst og teksten under, som Dypdykk under 860 px */
+@media(min-width:701px) and (max-width:960px){#v-hjem .xhero{height:auto!important;margin-top:calc(-1 * var(--hh,64px))!important;overflow:hidden;background:var(--xs1)}body.navhid #v-hjem .xhero{margin-top:0!important}
+ #v-hjem .xscene{position:relative;inset:auto;height:calc(100vw * 500 / 1440 + 10px + var(--hh,64px));overflow:hidden}#v-hjem .xscene svg{inset:auto;top:var(--hh,64px);left:0;width:100%;height:calc(100vw * 860 / 1440)}
+ #v-hjem .xcontent{height:auto}#v-hjem .xtext{margin-top:0!important;padding:24px 0 30px}}
+.logo svg{width:36px;height:36px}
+/* Mobil som Dypdykk: bildet øverst, teksten under på egen flate. SVG-en er 400×980 med bakken ved y=590 (60 %); den plasseres så bakken ligger ved 80 % av bildet */
+@media(max-width:700px){#v-hjem .xhero{height:auto!important;margin-top:calc(-1 * var(--hh,64px))!important;overflow:hidden;background:var(--xs1)}body.navhid #v-hjem .xhero{margin-top:0!important}
+ #v-hjem .xscene{position:relative;inset:auto;height:calc(min(46vh,380px) + var(--hh,56px));overflow:hidden}
+ #v-hjem .xscene svg{inset:auto;left:0;top:calc(.8 * min(46vh,380px) + var(--hh,56px) - 147.5vw);width:100%;height:245vw}
+ #v-hjem .xcontent{height:auto}#v-hjem .xtext{margin-top:0!important;padding:20px 0 26px;max-width:none}
+ #v-hjem .xbtns .btn{flex:1 1 auto}#v-hjem .xword{font-size:clamp(44px,14vw,64px)}}
 /* under quiz: ingen menyer, bare spillet */
 body:is([data-v=spill],:has(#gt-ring),:has(.duhud)) :is(header,.tabbar){display:none!important}
 </style>
@@ -553,16 +585,16 @@ body:is([data-v=spill],:has(#gt-ring),:has(.duhud)) :is(header,.tabbar){display:
   <a class="logo" href="#hjem" aria-label="Tidsdykk, til forsiden">
     <svg width="30" height="30" aria-hidden="true" viewBox="0 0 48 48"><defs><linearGradient id="td-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4C3549"/><stop offset="1" stop-color="#271E30"/></linearGradient><clipPath id="td-c"><rect width="48" height="48" rx="12"/></clipPath></defs><g clip-path="url(#td-c)"><rect width="48" height="48" fill="url(#td-bg)"/><path d="M0 29.5C10 25.5 18 32.5 28 29.5S42 25.5 48 27.5V48H0z" fill="#7B4A3B"/><path d="M0 34.5C10 31.5 19 37.5 29.5 34.5S43 31.5 48 33V48H0z" fill="#B97A52"/><path d="M0 39C10 36.5 19 42 30 39S43 36.5 48 38V48H0z" fill="#E3A963"/><path d="M0 43.5C10 41.5 19 46 30 43.5S43 41.5 48 42.5V48H0z" fill="#A65E45"/></g><g transform="translate(-2.5 1) rotate(27 24 20)" stroke="#3A2A2E" stroke-width="1.5" stroke-linejoin="round"><path d="M21 3h6a2.5 2.5 0 0 1 2.5 2.5v4a2.5 2.5 0 0 1-2.5 2.5h-1.5v9.5h-3V12H21a2.5 2.5 0 0 1-2.5-2.5v-4A2.5 2.5 0 0 1 21 3zm.8 2.8v3.4h4.4V5.8z" fill="#F6C453" fill-rule="evenodd"/><path d="M17.8 21h12.4v5c0 5-3 8.6-6.2 11.2-3.2-2.6-6.2-6.2-6.2-11.2z" fill="#F6C453"/><path d="M24 23.5v9.5" stroke="#C98F2E" stroke-width="1.4" stroke-linecap="round"/></g></svg>
     Tidsdykk</a>
-  <nav aria-label="Hovedmeny">
-    <a href="#utforsk">Velg tema</a><a href="#lag">Graveteam</a><a href="#journal">Feltjournal</a><a href="#venner">Venner</a><a href="#konto" class="navacc" id="nav-acc" role="button" hidden>Logg inn</a><a href="#regler" class="navq" aria-label="Slik spiller du" title="Slik spiller du">?</a><a href="https://fritz1975.github.io/dypdykk/" class="sister" title="Dypdykk – kunnskapsspillet fra samme verksted">Dypdykk <span aria-hidden="true">↗</span></a>
-  </nav>
+  <nav class="top" aria-label="Hovedmeny"><a href="#hjem">Dagens utgravning</a><a href="#utforsk">Velg tema</a><a href="#toppliste">Toppliste</a><a href="#lag">Graveteam</a><a href="#duell">Graveduell</a><a href="#journal">Feltjournal</a><a href="https://dypdykk.no/" class="sister" title="Dypdykk – kunnskapsspillet fra samme verksted">Dypdykk <span aria-hidden="true">↗</span></a></nav>
+  <div id="acct"><a href="#konto" class="navacc" id="nav-acc" role="button" hidden>Logg inn</a><a href="#konto" class="navnew" id="nav-new" role="button" hidden>Opprett konto</a></div>
+  <a class="sister-m" href="https://dypdykk.no/" title="Dypdykk – kunnskapsspillet">Dypdykk ↗</a>
 </div><button class="navtog" id="navtog" type="button" aria-label="Skjul menyen" aria-expanded="true"><svg viewBox="0 0 24 12" width="22" height="11" aria-hidden="true"><path d="M5 9l7-6 7 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></header>
 <nav class="tabbar" aria-label="Snarveier">
+  <a href="#hjem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Hjem</a>
   <a href="#utforsk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg>Tema</a>
-  <a href="#lag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="3.2"/><circle cx="16.5" cy="9" r="2.6"/><path d="M2.5 20c.8-3.6 3-5.5 5.5-5.5s4.7 1.9 5.5 5.5M14 15.2c.8-.5 1.6-.7 2.5-.7 2.2 0 4 1.6 4.7 4.5"/></svg>Graveteam</a>
   <a href="#spill" class="play" id="tgrav"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M12 5.5v8m0 0l-3-3m3 3l3-3M8 18h8" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Grav</a>
-  <a href="#venner"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 15a2 2 0 0 1-2 2H8l-4 4V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2z"/></svg>Venner</a>
-  <a href="#journal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11M9 8h6"/></svg>Journal</a>
+  <a href="#lag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="3.2"/><circle cx="16.5" cy="9" r="2.6"/><path d="M2.5 20c.8-3.6 3-5.5 5.5-5.5s4.7 1.9 5.5 5.5M14 15.2c.8-.5 1.6-.7 2.5-.7 2.2 0 4 1.6 4.7 4.5"/></svg>Graveteam</a>
+  <a href="#journal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8.5" r="4.5"/><path d="M4 21c1.4-3.6 4.4-5.5 8-5.5s6.6 1.9 8 5.5"/></svg>Profil</a>
 </nav>
 <script>(()=>{const h=document.querySelector('header'),b=document.getElementById('navtog'),K='tdg-navhid',R=document.documentElement,hh=()=>R.style.setProperty('--hh',h.offsetHeight+'px');
 const set=(hid,anim)=>{hh();if(!anim)document.body.classList.add('noanim');document.body.classList.toggle('navhid',hid);b.setAttribute('aria-expanded',String(!hid));b.setAttribute('aria-label',hid?'Vis menyen':'Skjul menyen');if(!anim)requestAnimationFrame(()=>requestAnimationFrame(()=>document.body.classList.remove('noanim')))};
@@ -575,11 +607,13 @@ document.getElementById('tgrav').onclick=e=>{e.preventDefault();document.getElem
   <div class="xscene" id="xscene"></div>
   <div class="wrap xcontent">
    <div class="xtext">
-    <p class="ftag"><span>Dagens felt</span><b id="h-theme"></b></p>
-    <h1 class="xh">Dagens utgravning</h1>
-    <div class="xbtns"><button class="btn pri big xgo" id="start-daily">Start dagens utgravning</button></div>
-    <div class="xbadges" id="h-badges"></div>
+    <span class="xtag" id="h-tag">Dagens utgravning</span>
+    <h1 class="xh xword">Tidsdykk</h1><p class="xslogan">Fem spørsmål. Hvor dypt graver du?</p>
+    <p class="xlead">Hvert spørsmål har mange riktige svar. Finn de sjeldneste, og grav deg dypere gjennom historien. <span class="xfelt">Dagens felt: <b id="h-theme"></b></span></p>
+    <div class="xbtns"><button class="btn pri big xgo" id="start-daily">Start dagens utgravning</button><a class="btn xsec" href="#utforsk">Velg tema</a></div>
+    <p class="xlinks"><a href="#lag">Grav med venner</a> · <a href="#duell">Graveduell</a></p>
     <p class="small xsub hact" id="h-act" hidden></p>
+    <div class="xbadges" id="h-badges"></div>
     <p class="hres" id="h-res" hidden></p>
    </div>
   </div>
@@ -596,6 +630,10 @@ document.getElementById('tgrav').onclick=e=>{e.preventDefault();document.getElem
 <section id="v-spill" class="view"><div class="wrap"><div id="play"></div></div></section>
 <section id="v-resultat" class="view"><div class="wrap" id="result"></div></section>
 <section id="v-lag" class="view"><div class="wrap" id="lag"></div></section>
+<section id="v-toppliste" class="view"><div class="wrap">
+  <h1 class="mh">Toppliste</h1><p class="mlead">Dagens utgravning. Bare første fullførte forsøk teller.</p>
+  <div id="tl-body"></div>
+</div></section>
 
 
 <section id="v-utforsk" class="view"><div class="wrap">
@@ -646,8 +684,8 @@ document.getElementById('tgrav').onclick=e=>{e.preventDefault();document.getElem
 </main>
 
 <footer><div class="wrap">
-  Tidsdykk · førsteversjon. Andeler, gullsvar og venner er <b>demodata</b>; <span id="ft-store">resultatene dine lagres bare i denne nettleseren</span>. Jordlagene viser omtrentlige perioder, ikke en nøyaktig tidsmåling. · <a href="#redaktor">Redaktørverktøy</a>
-  <p class="sisterline">Prøv også <a href="https://fritz1975.github.io/dypdykk/"><b>Dypdykk</b></a> – fem spørsmål om alt mulig. Hvor dypt kommer du?</p>
+  Tidsdykk · førsteversjon. Andeler, gullsvar og venner er <b>demodata</b>; <span id="ft-store">resultatene dine lagres bare i denne nettleseren</span>. Jordlagene viser omtrentlige perioder, ikke en nøyaktig tidsmåling. · <a href="#regler">Slik spiller du</a> · <a href="#venner">Venner</a> · <a href="#redaktor">Redaktørverktøy</a>
+  <p class="sisterline">Prøv også <a href="https://dypdykk.no/"><b>Dypdykk</b></a> – fem spørsmål om alt mulig. Hvor dypt kommer du?</p>
 </div></footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -12252,16 +12290,16 @@ function themeQs(t,l){const c=t.cat,same=NEAR[l].slice(1).flatMap(k=>t.lv[k]),ca
   return fill(t.lv[l],[...same,...cat],t.id+l)}
 const runDef=r=>{if(r.kind==='theme'){const[tid,l]=r.key.split(':'),t=THEME[tid];return{qs:r.qs||themeQs(t,l),label:`${t.n} · ${LV[l].n}`,lvl:l}}const d=DAILY.find(x=>x.d===r.key);return{qs:r.qs||fill(d.qs,[],d.d),label:`Utgravning nr. ${d.n} · ${dlabel(d.d)}`}};
 
-function show(v){S.view=v;if((v==='spill'||v==='resultat')&&location.hash!=='#'+v){S.hashSkip='#'+v;location.hash=v}{const W=['utforsk','journal','venner'].includes(v);document.body.classList.toggle('world',W);document.body.dataset.v=v;if(W)ensureMap()}document.body.classList.toggle('soil',v==='spill'||v==='resultat');document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));
-  document.querySelectorAll('nav a').forEach(a=>a.toggleAttribute('aria-current',a.hash==='#'+v));
+function show(v){S.view=v;if((v==='spill'||v==='resultat')&&location.hash!=='#'+v){S.hashSkip='#'+v;location.hash=v}{const W=['utforsk','journal','venner','toppliste'].includes(v);document.body.classList.toggle('world',W);document.body.dataset.v=v;if(W)ensureMap()}document.body.classList.toggle('soil',v==='spill'||v==='resultat');document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));
+  {const cur=v==='lag'&&/^#duell/.test(location.hash)?'#duell':'#'+v;document.querySelectorAll('nav a').forEach(a=>a.toggleAttribute('aria-current',a.hash===cur))}
   if(v!=='spill'){if(timer)saveRun();stopTimer()}
   if(v!=='lag'){clearTimeout(GT.poll);clearInterval(GT.tick);clearTimeout(DU.poll);clearInterval(DU.tick)}
   if(S.enter){S.enter=0;const el=$('#v-'+v);el.classList.remove('enter');void el.offsetWidth;el.classList.add('enter')}
-  ({hjem:rHome,utforsk:rUtforsk,journal:rJournal,redaktor:rRedaktor,venner:rVenner,regler:rRegler,spill:rPlay,resultat:rResult,lag:rLag})[v]?.();scrollTo(0,0)}
+  ({toppliste:rToppliste,hjem:rHome,utforsk:rUtforsk,journal:rJournal,redaktor:rRedaktor,venner:rVenner,regler:rRegler,spill:rPlay,resultat:rResult,lag:rLag})[v]?.();scrollTo(0,0)}
 function route(){const h=location.hash.slice(1);
   if(/^(lag|duell)(\/|$)/.test(h))return show('lag');
   if(h==='spill'){if(!resume())show('hjem');return}
-  if(h==='resultat'){if(S.run?.done)return show('resultat');const res=st.get('res',{})['daily:'+today.d];if(res?.run){S.run=res.run;return show('resultat')}return show('hjem')}if(h==='logginn'){show('hjem');return authOpen(isUser()?'newpw':'login')}if(h==='konto'){show('venner');setTimeout(()=>{$('#profile')?.scrollIntoView({behavior:RM?'auto':'smooth'});$('#ac-new,#ac-pw')?.focus({preventScroll:true})},60);return}show(h==='tema'?'utforsk':['hjem','utforsk','journal','redaktor','venner','regler'].includes(h)?h:'hjem')}
+  if(h==='resultat'){if(S.run?.done)return show('resultat');const res=st.get('res',{})['daily:'+today.d];if(res?.run){S.run=res.run;return show('resultat')}return show('hjem')}if(h==='logginn'){show('hjem');return authOpen(isUser()?'newpw':'login')}if(h==='konto'){show('venner');setTimeout(()=>{$('#profile')?.scrollIntoView({behavior:RM?'auto':'smooth'});$('#ac-new,#ac-pw')?.focus({preventScroll:true})},60);return}show(h==='tema'?'utforsk':['hjem','utforsk','journal','redaktor','venner','regler','toppliste'].includes(h)?h:'hjem')}
 
 /* ---------- FORSIDE ---------- */
 /* ---------- FORSIDE: illustrert utgravningsfelt ----------
@@ -12269,7 +12307,7 @@ function route(){const h=location.hash.slice(1);
 const MOB=matchMedia('(max-width:700px)');
 function heroSVG(mob,def,res){
   const W=mob?400:1440,H=mob?980:860,f=n=>Math.round(n*10)/10;
-  const G=mob?(x=>590+Math.sin(x/60)*3):(x=>x<560?612:x<840?612-142*(1-Math.cos(Math.PI*(x-560)/280))/2:470+Math.sin(x/70)*3);
+  const G=mob?(x=>590+Math.sin(x/60)*3):(x=>x<600?690:x<860?690-220*(1-Math.cos(Math.PI*(x-600)/260))/2:470+Math.sin(x/70)*3);
   const D=mob?[0,34,76,126,184,250,318,390]:[0,38,86,142,206,276,346,420];
   const ly=(x,i)=>G(x)+D[i]+(i?Math.sin(x/85+i*1.7)*4:0);
   const line=i=>{const o=[];for(let x=0;x<=W;x+=20)o.push(`${x} ${f(ly(x,i))}`);return o};
@@ -12356,11 +12394,11 @@ const STEPS=[['Svar på et åpent spørsmål','Alle spørsmål har mange riktige
 function rHome(){homeAct();{const a=activeRun(),el=$('#h-res');el.hidden=!a||a.kind==='daily';
   if(a&&a.kind!=='daily'){el.innerHTML=`<button class="btn" id="h-res-b">Fortsett temarunden · ${esc(runDef(a).label)} · spørsmål ${a.i+1} av ${runDef(a).qs.length}</button>`;$('#h-res-b').onclick=resume}}
   const def=runDef({kind:'daily',key:today.d}),res=st.get('res',{})['daily:'+today.d],best=st.get('best',0),k=streakInfo(),m=meters(st.get('career',0));
-  $('#h-theme').textContent=today.theme;
+  $('#h-theme').textContent=today.theme;$('#h-tag').textContent='Dagens utgravning · '+new Date(today.d+'T12:00').toLocaleDateString('nb-NO',{weekday:'long',day:'numeric',month:'long'});
   const tomorrow=DAILY.some(d=>d.d===dayAdd(todayKey,1));
   if($('#h-date'))$('#h-date').textContent=`Utgravning nr. ${today.n} · ${dlabel(today.d)}`+(today.d!==todayKey?' (demorunde)':'')+(tomorrow?' · Nytt felt åpner ved midnatt':'');
   {const a=activeRun();$('#start-daily').textContent=res?'Se dagens utgravning':a?.kind==='daily'?`Fortsett dagens utgravning · ${a.i+1} av ${runDef(a).qs.length}`:'Start dagens utgravning'}
-  $('#h-badges').innerHTML=[k.n?`<span class="xb">🔥 ${k.n} ${k.n===1?'dags':'dagers'} streak</span>`:'<span class="xb">🚩 Start en streak i dag</span>',
+  $('#h-badges').innerHTML=[k.n?`<span class="xb">🔥 ${k.n} ${k.n===1?'dags':'dagers'} streak</span>`:'',
     res?`<span class="xb">⛏ I dag: ${depthTxt(res.total)}</span>`:'',best?`<span class="xb">Dypeste graving: ${depthTxt(best)}</span>`:''].join('');
   $('#xscene').innerHTML=heroSVG(MOB.matches,def,res);
   $('#h-cats').innerHTML=CATS.filter(c=>c.themes.some(t=>t.cat===c&&t.lv&&nQ(t)>0)).map(c=>{const n=c.themes.filter(t=>t.lv&&nQ(t)>0).length;
@@ -12953,6 +12991,8 @@ function drawDist(rows,mine){const el=$('#b-dist');if(!el||mine==null)return;con
     <line x1="0" x2="${W}" y1="${my}" y2="${my}" class="dme"/><circle cx="${W*.12}" cy="${my}" r="11" class="dmeh"/><circle cx="${W*.12}" cy="${my}" r="6" class="dmec"/>
     <g transform="translate(${W*.12+18},${my})"><rect y="-15" width="60" height="30" rx="15" fill="#c8402e" stroke="#fff" stroke-width="2"/><text x="30" y="6" text-anchor="middle" class="dpt" style="fill:#fff">Deg</text></g></svg>
    <p class="dleg"><span class="lg me"></span>Deg <span class="lg ot"></span>${fmt(others.length)} ${others.length===1?'annen':'andre'}</p>`}
+// Topplista har samme innhold som etter runden; resultatsiden tegnes på nytt når den åpnes
+function rToppliste(){$('#result').innerHTML='';$('#tl-body').innerHTML='<div id="board"></div>';rBoard()}
 function rBoard(){const el=$('#board');if(!el)return;const res=st.get('res',{})['daily:'+today.d],s=boardStatus(res),p=profile();
   const you=s==='ikke-spilt'?'Du kommer på lista når du har fullført dagens runde. <a href="#hjem">Start dagens utgravning</a>.'
     :s==='kontroll'?'Dette resultatet blir kontrollert før det kan vises på leaderboardet.'
@@ -13092,8 +13132,8 @@ async function sendDaily(r){if(!BACKEND)return;try{const s=await BACKEND.submit(
 let actN=0,actT=0;
 function homeAct(){const el=$('#h-act');if(!el||!BACKEND)return;clearTimeout(actT);actT=setTimeout(homeAct,60000);
   BACKEND.activity(today.d).then(a=>{el.hidden=false;const n=a.done,from=actN;actN=n;
-    if(!n){el.innerHTML='<span class="live"></span><span>Ingen har fullført dagens utgravning ennå – bli den første!</span>';return}
-    el.innerHTML=`<span class="live" aria-hidden="true"></span><b class="hn">${fmt(RM?n:from)}</b><span>${n===1?'har':'har'} spilt dagens utgravning i dag</span>`;
+    if(!n){el.innerHTML='<span class="live"></span><span>Bli den første som fullfører dagens utgravning.</span>';return}
+    el.innerHTML=`<span class="hav" aria-hidden="true">${['#2f7fbf','#c81e63','#d98c2b'].slice(0,Math.min(3,n)).map(c=>`<svg viewBox="-13 -31 26 34">${gtFig(c)}</svg>`).join('')}</span><b class="hn">${fmt(RM?n:from)}</b><span>har fullført dagens utgravning</span>`;
     el.setAttribute('aria-label',`${n} har spilt dagens utgravning i dag`);
     if(RM||from===n)return;const t0=performance.now(),D=1100,hn=el.querySelector('.hn');
     const step=t=>{const k=Math.min(1,(t-t0)/D),e=1-(1-k)**3;hn.textContent=fmt(Math.round(from+(n-from)*e));if(k<1)requestAnimationFrame(step);else{hn.classList.remove('pop');void hn.offsetWidth;hn.classList.add('pop')}};requestAnimationFrame(step)}).catch(()=>{el.hidden=true})}
@@ -13202,7 +13242,7 @@ async function syncProgress(){S.conflict=null;await claimGuest();
   if(S.view==='journal')rJournal();else if(S.view==='hjem')homeAct();else if(S.view==='venner')rVenner()}
 
 // Toppmenyen: «Logg inn» for gjester, profilknapp med meny for innloggede
-function navAcc(){const a=$('#nav-acc');if(!a)return;a.hidden=!BACKEND;const on=isUser(),p=profile();
+function navAcc(){const a=$('#nav-acc');if(!a)return;a.hidden=!BACKEND;const on=isUser(),p=profile();$('#nav-new').hidden=!BACKEND||on;
   a.classList.toggle('navme',on);a.setAttribute('aria-haspopup',on?'menu':'dialog');a.setAttribute('aria-expanded','false');
   a.innerHTML=on?`<svg viewBox="-12 -30 24 32" width="22" height="26" aria-hidden="true">${gtFig('#2f7fbf')}</svg><span>${esc(p.name.split(' ')[0].slice(0,12))}</span>`:'Logg inn';
   a.setAttribute('aria-label',on?`Profil: ${p.name}`:'Logg inn eller opprett konto')}
@@ -13684,6 +13724,7 @@ function gtQR(el,url){const draw=()=>{try{const q=qrcode(0,'M');q.addData(url);q
 initBackend().catch(e=>{BACKEND=null;console.warn('Supabase utilgjengelig',e)});
 // De store svarbankene hentes i bakgrunnen etter at siden er tegnet
 setTimeout(()=>allBanks().then(()=>BANKS_OK=1).catch(e=>console.warn('Svarbank',e)),2500);
+$('#nav-new').addEventListener('click',e=>{e.preventDefault();if(!BACKEND)return toast('Innloggingstjenesten er ikke tilgjengelig akkurat nå');authOpen('signup')});
 $('#nav-acc').addEventListener('click',e=>{e.preventDefault();if(!BACKEND)return toast('Innloggingstjenesten er ikke tilgjengelig akkurat nå');isUser()?accMenu(e.currentTarget):authOpen('login')});
 
 addEventListener('pagehide',saveRun);document.addEventListener('visibilitychange',()=>{if(document.hidden)saveRun()});
