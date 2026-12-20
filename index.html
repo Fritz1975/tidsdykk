@@ -13090,6 +13090,8 @@ function rRegler(){$('#rule-scale').innerHTML=scaleHTML()}
    all tilgang styres av reglene i supabase.sql. Gjester logges inn anonymt, og en konto knyttes til samme bruker-id,
    så gjesteprogresjonen følger med. */
 const RECOV=/type=recovery/.test(location.hash);
+// Søsterlenken fra Dypdykk har med en engangsnøkkel (#sso=nøkkel.bruker-id) som logger inn samme konto her
+const SSO=location.hash.match(/sso=(\w+)\.([\w-]+)/),SISTER='https://dypdykk.no';if(SSO)history.replaceState(null,'',location.pathname+location.search);
 const SB_URL='https://kmenfavmejuyeconfhmm.supabase.co',SB_KEY='sb_publishable_JI6EmxGC6q4NwyXDgMhPUA_PUCMp-xE';
 const AUTHERR=e=>{const m=(e&&e.message||'')+'',sec=m.match(/(\d+)\s*(seconds|sekunder)/);
   return sec?`Vent ${sec[1]} sekunder før du ber om en ny lenke. Sjekk innboksen (og søppelpost) – lenken kan allerede ha kommet.`
@@ -13104,6 +13106,7 @@ async function initBackend(){
   let{data:{session}}=await sb.auth.getSession();
   // En lagret økt for en bruker som ikke finnes lenger (slettet) gir bare feil: start som ny gjest
   if(session&&(await sb.auth.getUser()).error){await sb.auth.signOut({scope:'local'});session=null}
+  if(SSO&&session?.user?.id!==SSO[2]){const{data,error}=await sb.auth.verifyOtp({token_hash:SSO[1],type:'magiclink'});if(error)console.warn('Engangsnøkkelen virket ikke',error);else session=data.session}
   if(!session){const r=await sb.auth.signInAnonymously();if(r.error)throw r.error;session=r.data.session}
   const rpc=async(f,a)=>{const{data,error}=await sb.rpc(f,a);if(error)throw error;return data};
   BACKEND={sb,rpc,
@@ -13237,7 +13240,7 @@ async function syncProgress(){S.conflict=null;await claimGuest();
   const{data,error}=await BACKEND.sb.from('profiles').select('name,hidden,progress').eq('id',sbUid).maybeSingle();if(error)throw error;
   const switched=st.get('sbuid',null)!==sbUid,m=mergeProgress(progressSnap(),data?.progress);
   PKEYS.forEach(k=>{if(m[k]!==undefined&&k!=='profile')st.set(k,m[k])});
-  if(switched&&data?.name&&!st.get('pname',null))st.set('profile',{name:data.name,hidden:!!data.hidden});st.set('pname',null);
+  if(data?.name&&!st.get('pname',null)&&(switched||isUser()))st.set('profile',{...profile(),name:data.name,hidden:!!data.hidden});st.set('pname',null);
   st.set('sbuid',sbUid);await BACKEND.push();
   if(S.view==='journal')rJournal();else if(S.view==='hjem')homeAct();else if(S.view==='venner')rVenner()}
 
@@ -13258,10 +13261,15 @@ function accMenu(btn){let m=$('#accmenu');if(m){m.remove();btn.setAttribute('ari
   setTimeout(()=>{addEventListener('click',out,true);addEventListener('keydown',esc1)},0);
   m.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{close();if(a.dataset.to)setTimeout(()=>$('#'+a.dataset.to)?.scrollIntoView({behavior:RM?'auto':'smooth'}),120)}));
   $('#am-out').onclick=()=>{close();logOut()}}
+// Søsterlenken: en innlogget bruker får med seg en engangsnøkkel, så Dypdykk åpner med samme konto. Gjester går rett videre.
+document.addEventListener('click',async e=>{const a=e.target.closest?.('a[href^="'+SISTER+'"]');
+  if(!a||!BACKEND||!isUser()||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();
+  try{const{data,error}=await BACKEND.sb.functions.invoke('sso',{method:'POST'});if(error||!data?.h)throw error||new Error('ingen nøkkel');
+    location.href=SISTER+'/#sso='+data.h+'.'+data.u}catch(err){console.warn('Engangsnøkkel mislyktes',err);location.href=a.href}});
 async function logOut(){try{await BACKEND.sb.auth.signOut()}catch{}
   // Progresjonen ligger på kontoen; nettleseren starter som ny gjest, så neste person på enheten ikke ser den
   PKEYS.forEach(k=>localStorage.removeItem('tdg-'+k));['sbuid','active','tpend'].forEach(k=>localStorage.removeItem('tdg-'+k));
-  toast('Du er logget ut. Progresjonen er lagret på kontoen.');setTimeout(()=>{location.hash='#hjem';location.reload()},700)}
+  toast('Du er logget ut av Tidsdykk og Dypdykk. Progresjonen er lagret på kontoen.');setTimeout(()=>{location.hash='#hjem';location.reload()},700)}
 
 function accountHTML(){if(!BACKEND)return `<p class="small">Innlogging er ikke tilgjengelig ${/claude/.test(location.hostname)?'her – bruk <a href="https://tidsdykk.no/#konto">tidsdykk.no</a>':'akkurat nå'}. Du kan spille uten konto – progresjonen ligger i denne nettleseren.</p>`;
   const u=BACKEND.user();
