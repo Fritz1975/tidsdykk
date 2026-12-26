@@ -12754,7 +12754,7 @@ function rRedaktor(){
   const ids=Object.keys(Q).filter(id=>{const q=Q[id],p=placeOf(id);return(!ED.cat||p.startsWith(ED.cat))&&(!ED.qf||(q.q+' '+id).toLowerCase().includes(ED.qf.toLowerCase()))});
   const reps=st.get('reports',[]);
   const stats={pub:Object.values(Q).filter(q=>q.status==='publisert').length,pause:Object.values(Q).filter(q=>q.status!=='publisert').length};
-  let h=`<div class="ed">${edOverviewHTML()}<div class="card" style="margin-top:12px"><b>${Object.keys(Q).length} spørsmål</b> · ${stats.pub} publisert · ${stats.pause} på pause/arkivert · krav: minst ${MIN} unike svar
+  let h=`<div class="ed"><div id="ed-visits"></div>${edOverviewHTML()}<div class="card" style="margin-top:12px"><b>${Object.keys(Q).length} spørsmål</b> · ${stats.pub} publisert · ${stats.pause} på pause/arkivert · krav: minst ${MIN} unike svar
    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><select id="ed-cat"><option value="">Alle kategorier</option>${CATS.map(c=>`<option ${ED.cat===c.n?'selected':''}>${esc(c.n)}</option>`).join('')}<option ${ED.cat==='Dagens'?'selected':''} value="Dagens">Dagens utgravning</option></select>
    <input id="ed-qf" placeholder="Søk i spørsmål" value="${esc(ED.qf)}"><button class="btn" id="ed-exp">Eksporter endringer og rapporter</button></div></div>
   <div class="card" style="margin-top:12px;overflow:auto"><table class="edt"><thead><tr><th>Spørsmål</th><th>Plassering</th><th>Unike</th><th>Varianter</th><th>Status</th></tr></thead><tbody>
@@ -13048,6 +13048,15 @@ function reviewHTML(){const q=st.get('review',[]);
    ${q.length?`<ul class="small rvq">${q.slice().reverse().map(x=>`<li><b>${esc(x.day)}</b> · ${fmt(x.total)} poeng · ${x.secs} s · ${x.ans.reduce((s,a)=>s+a.feil,0)} feil gjett · <i>${esc(x.status==='kontroll'?'under kontroll':x.status==='godkjent'?'godkjent – ikke på lista':'avvist: '+(x.reason||''))}</i>
      <details><summary>Svar</summary>${x.ans.map(a=>esc(a.svar)+' → '+esc(a.godkjent||'–')).join('<br>')}</details>
      ${x.status==='kontroll'?`<div class="field"><button class="btn" data-rv="ok" data-id="${esc(x.id)}">Godkjenn</button><input placeholder="Årsak til avvisning" data-rr="${esc(x.id)}" aria-label="Årsak til avvisning"><button class="btn" data-rv="no" data-id="${esc(x.id)}">Avvis</button></div>`:''}</li>`).join('')}</ul>`:'<p class="small">Ingen resultater venter på kontroll.</p>'}</div>`}
+// Besøkstall: bare serveren vet hvem som er administrator, så alle andre får en tom boks
+async function visitStats(){const box=$('#ed-visits');if(!BACKEND||!box)return;
+  try{if(!await BACKEND.rpc('is_admin'))return;const v=await BACKEND.rpc('visit_stats');
+   const P={day:['Per dag',d=>dlabel(d)],week:['Per uke',d=>`Uka fra ${dlabel(d)}`],month:['Per måned',d=>new Date(d+'T12:00:00').toLocaleDateString('nb-NO',{month:'long',year:'numeric'})]},
+    n=(s,p,d)=>v.find(x=>x.site===s&&x.period===p&&x.start===d)?.n||0;
+   box.innerHTML=`<div class="card" style="margin-bottom:12px"><h3 style="margin-top:0">Besøkende</h3><p class="small">Bare du ser dette. Hver nettleser telles én gang per dag, uke og måned. Samme person på mobil og Mac telles to ganger.</p>${Object.entries(P).map(([p,[t,f]],i)=>{
+     const ds=[...new Set(v.filter(x=>x.period===p).map(x=>x.start))];
+     return`<details${i?'':' open'}><summary><b>${t}</b></summary><div style="overflow:auto"><table class="edt"><thead><tr><th>Periode</th><th>Dypdykk</th><th>Tidsdykk</th></tr></thead><tbody>${ds.map(d=>`<tr><td>${esc(f(d))}</td><td><b>${fmt(n('dypdykk',p,d))}</b></td><td><b>${fmt(n('tidsdykk',p,d))}</b></td></tr>`).join('')||'<tr><td colspan="3">Ingen besøk telt ennå.</td></tr>'}</tbody></table></div></details>`}).join('')}</div>`}
+  catch(e){console.warn('Kunne ikke hente besøkstall',e)}}
 async function serverReview(){if(!BACKEND)return;const box=$('#rv-srv');if(!box)return;
   try{if(!await BACKEND.rpc('is_admin'))return box.textContent='Kontrollkøen på serveren vises bare for administratorer.';
    const q=await BACKEND.rpc('review_queue');
@@ -13058,7 +13067,7 @@ async function serverReview(){if(!BACKEND)return;const box=$('#rv-srv');if(!box)
      if(b.dataset.sv==='avvist'&&!why)return toast('Skriv en årsak før du avviser');
      try{await BACKEND.rpc('review',{p_user:x.user_id,p_day:x.day,p_status:b.dataset.sv,p_reason:why});serverReview()}catch{toast('Kunne ikke lagre vurderingen')}})}
   catch{box.textContent='Kontrollkøen kunne ikke hentes akkurat nå.'}}
-function bindReview(){serverReview();document.querySelectorAll('[data-rv]').forEach(b=>b.onclick=()=>{const q=st.get('review',[]),x=q.find(y=>y.id===b.dataset.id);if(!x)return;
+function bindReview(){visitStats();serverReview();document.querySelectorAll('[data-rv]').forEach(b=>b.onclick=()=>{const q=st.get('review',[]),x=q.find(y=>y.id===b.dataset.id);if(!x)return;
   if(b.dataset.rv==='no'){const why=document.querySelector(`[data-rr="${CSS.escape(x.id)}"]`).value.trim();if(!why)return toast('Skriv en årsak før du avviser');x.status='avvist';x.reason=why}else x.status='godkjent';
   st.set('review',q);rRedaktor()})}
 
@@ -13125,9 +13134,15 @@ async function initBackend(){
   // Et resultat spilt før tilkoblingen var klar (eller offline) sendes nå
   sendThemes();
   const res=st.get('res',{})['daily:'+today.d];if(res&&!st.get('sent:'+today.d))sendDaily(res.run||{total:res.total,ans:[],t0:Date.now()});
-  if(S.view==='venner')rVenner();
+  if(S.view==='venner')rVenner();else if(S.view==='redaktor')visitStats();
+  countVisit();document.addEventListener('visibilitychange',countVisit);
   if(RECOV)authOpen('newpw');
 }
+// Besøksteller: serveren får bare datoen for forrige besøk, aldri hvem det er. Ikke fra testkjøring på egen maskin.
+let visiting=false;
+async function countVisit(){if(visiting||document.hidden||navigator.webdriver||/^(localhost|127\.)/.test(location.hostname))return;
+  const last=st.get('visit',null);if(last===new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Oslo'}))return;
+  visiting=true;try{st.set('visit',await BACKEND.rpc('visit',{p_site:'tidsdykk',p_last:last}))}catch(e){console.warn('Besøket ble ikke talt',e)}visiting=false}
 // Temaresultater som ikke er sendt ennå (første forsøk per tema og nivå)
 async function sendThemes(){if(!BACKEND)return;const q=st.get('tpend',{});for(const k of Object.keys(q)){try{await BACKEND.submitTheme(k,q[k]);delete q[k];st.set('tpend',q)}catch(e){console.warn('Kunne ikke sende temaresultatet',e)}}
   if($('#tboard'))rTBoard()}
