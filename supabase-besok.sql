@@ -1,3 +1,4 @@
+-- NB: visit() er senere utvidet i supabase-sted.sql. Kjør den filen etter denne.
 -- Besøksstatistikk for Tidsdykk og Dypdykk. Bare antall lagres: ingen bruker-id, IP-adresse eller nettleserinfo.
 -- Nettleseren husker datoen for forrige talte besøk og sender den med; serveren avgjør om det er et nytt besøk i dag, denne uken og denne måneden.
 -- shortcut: hvem som helst kan kalle visit() og blåse opp tallene; bytt til en ekte statistikktjeneste hvis det skjer.

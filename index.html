@@ -685,10 +685,12 @@ document.getElementById('tgrav').onclick=e=>{e.preventDefault();document.getElem
 
 <footer><div class="wrap">
   Tidsdykk · førsteversjon. Andeler, gullsvar og venner er <b>demodata</b>; <span id="ft-store">resultatene dine lagres bare i denne nettleseren</span>. Jordlagene viser omtrentlige perioder, ikke en nøyaktig tidsmåling. · <a href="#regler">Slik spiller du</a> · <a href="#venner">Venner</a> · <a href="#redaktor">Redaktørverktøy</a>
+  <p class="small">Vi teller besøk og omtrentlig sted (by eller land) ut fra nettadressen din. IP-adressen lagres ikke i tellingen, og tallene kobles ikke til deg.</p>
   <p class="sisterline">Prøv også <a href="https://dypdykk.no/"><b>Dypdykk</b></a> – fem spørsmål om alt mulig. Hvor dypt kommer du?</p>
 </div></footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<script src="kart.js?v=1"></script>
 <script>
 {
 /* ======================================================================
@@ -13050,10 +13052,10 @@ function reviewHTML(){const q=st.get('review',[]);
      ${x.status==='kontroll'?`<div class="field"><button class="btn" data-rv="ok" data-id="${esc(x.id)}">Godkjenn</button><input placeholder="Årsak til avvisning" data-rr="${esc(x.id)}" aria-label="Årsak til avvisning"><button class="btn" data-rv="no" data-id="${esc(x.id)}">Avvis</button></div>`:''}</li>`).join('')}</ul>`:'<p class="small">Ingen resultater venter på kontroll.</p>'}</div>`}
 // Besøkstall: bare serveren vet hvem som er administrator, så alle andre får en tom boks
 async function visitStats(){const box=$('#ed-visits');if(!BACKEND||!box)return;
-  try{if(!await BACKEND.rpc('is_admin'))return;const v=await BACKEND.rpc('visit_stats');
+  try{if(!await BACKEND.rpc('is_admin'))return;const[v,m]=await Promise.all([BACKEND.rpc('visit_stats'),BACKEND.rpc('visit_map')]);
    const P={day:['Per dag',d=>dlabel(d)],week:['Per uke',d=>`Uka fra ${dlabel(d)}`],month:['Per måned',d=>new Date(d+'T12:00:00').toLocaleDateString('nb-NO',{month:'long',year:'numeric'})]},
     n=(s,p,d)=>v.find(x=>x.site===s&&x.period===p&&x.start===d)?.n||0;
-   box.innerHTML=`<div class="card" style="margin-bottom:12px"><h3 style="margin-top:0">Besøkende</h3><p class="small">Bare du ser dette. Hver nettleser telles én gang per dag, uke og måned. Samme person på mobil og Mac telles to ganger.</p>${Object.entries(P).map(([p,[t,f]],i)=>{
+   box.innerHTML=`<div class="card" style="margin-bottom:12px"><h3 style="margin-top:0">Besøkende</h3><p class="small">Bare du ser dette. Hver nettleser telles én gang per dag, uke og måned. Samme person på mobil og Mac telles to ganger.</p>${[['Tidsdykk','tidsdykk'],['Dypdykk','dypdykk']].map(([t,s],i)=>`<details${i?'':' open'}><summary><b>Hvor besøkene kommer fra: ${t}</b></summary>${stedskart(m.filter(x=>x.site===s))}</details>`).join('')}${Object.entries(P).map(([p,[t,f]],i)=>{
      const ds=[...new Set(v.filter(x=>x.period===p).map(x=>x.start))];
      return`<details${i?'':' open'}><summary><b>${t}</b></summary><div style="overflow:auto"><table class="edt"><thead><tr><th>Periode</th><th>Dypdykk</th><th>Tidsdykk</th></tr></thead><tbody>${ds.map(d=>`<tr><td>${esc(f(d))}</td><td><b>${fmt(n('dypdykk',p,d))}</b></td><td><b>${fmt(n('tidsdykk',p,d))}</b></td></tr>`).join('')||'<tr><td colspan="3">Ingen besøk telt ennå.</td></tr>'}</tbody></table></div></details>`}).join('')}</div>`}
   catch(e){console.warn('Kunne ikke hente besøkstall',e)}}
