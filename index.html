@@ -541,7 +541,10 @@ nav.top{margin-left:12px;flex:none}nav.top a{padding:8px 14px;transition:backgro
 #acct a.navme{padding:4px 12px 4px 6px;border-radius:99px;background:color-mix(in srgb,var(--card) 70%,transparent);border:1.5px solid color-mix(in srgb,var(--acc) 70%,transparent)}#acct a.navme svg{background:#f4ead2;border-radius:50%;padding:2px}
 .sister-m{display:none}
 @media(max-width:1080px){nav.top{display:none}header .wrap{gap:8px}.sister-m{display:inline-flex;align-items:center;min-height:38px;padding:0 12px;border-radius:12px;white-space:nowrap;text-decoration:none;font-weight:800;font-size:14px;color:#A4E9F5;background:#08213B}#acct:not(:has(a:not([hidden])))+.sister-m{margin-left:auto}}
-@media(max-width:420px){.logo{font-size:20px!important}#acct a{padding:0 10px;font-size:14px}#acct a.navacc:not(.navme){display:none}}
+@media(max-width:420px){.logo{font-size:20px!important}#acct a{padding:0 10px;font-size:14px}}
+/* smal mobil, ikke innlogget: bare logoikonet, så både Logg inn og Opprett konto får plass */
+@media(max-width:540px){.wrap:has(#nav-new:not([hidden])) .logo{font-size:0!important;gap:0}#acct:has(#nav-new:not([hidden])){gap:6px}#acct:has(#nav-new:not([hidden])) a{padding:0 9px;font-size:14px}.wrap:has(#nav-new:not([hidden])) .sister-m{padding:0 9px}}
+@media(max-width:350px){.wrap:has(#nav-new:not([hidden])) .sister-m{display:none}}
 .xtag{display:inline-block;padding:6px 14px;border-radius:999px;background:#f3d27a;color:#17254a;font-weight:800;font-size:14px}
 #v-hjem .xword{font-size:clamp(52px,8vw,96px);line-height:.95;margin:.2em 0 .12em}
 .xslogan{font-weight:800;font-stretch:85%;font-size:clamp(20px,2.4vw,27px);line-height:1.2;margin:0 0 .6em;color:var(--acc)}
