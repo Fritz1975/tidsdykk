@@ -49,9 +49,9 @@ create or replace function public.visit_map()
 returns json language plpgsql stable security definer set search_path = '' as $$
 begin
   if not public.is_admin() then raise exception 'Ingen tilgang' using errcode = '42501'; end if;
-  return (with k as (select site, place, sum(n) n from public.visit_places
+  return (with k as (select site, place, sum(n) n, json_object_agg(day, n) d from public.visit_places
                       where day > (now() at time zone 'Europe/Oslo')::date - 30 group by 1, 2)
-    select coalesce(json_agg(json_build_object('site', k.site, 'place', k.place, 'n', k.n, 'lat', p.lat, 'lon', p.lon) order by k.n desc), '[]')
+    select coalesce(json_agg(json_build_object('site', k.site, 'place', k.place, 'n', k.n, 'd', k.d, 'lat', p.lat, 'lon', p.lon) order by k.n desc), '[]')
     from k left join public.geo_places p on p.name = k.place);
 end $$;
 revoke execute on function public.visit_map() from public, anon, authenticated;
