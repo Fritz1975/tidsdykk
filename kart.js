@@ -6,9 +6,9 @@ function stedskart(rows){
     e=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';'),sum=rows.reduce((s,r)=>s+r.n,0);
   if(!sum)return'<p>Ingen steder er telt ennå. Tellingen startet 27. desember 2026.</p>';
   const land=new Intl.DisplayNames(['nb'],{type:'region'}),
-    navn=p=>p==='#annet'?'Andre steder (under 5 besøk hver)':p==='#NO'?'Norge, ukjent sted':p==='#?'?'Ukjent':p[0]==='#'?land.of(p.slice(1)):p,
+    navn=p=>p==='#NO'?'Norge, ukjent sted':p==='#?'?'Ukjent':p[0]==='#'?land.of(p.slice(1)):p,
     pst=n=>{const p=100*n/sum;return p<1?'under 1 %':Math.round(p)+' %'},
-    rest=p=>p==='#annet'||p==='#?',list=[...rows].sort((a,b)=>rest(a.place)-rest(b.place)||b.n-a.n),
+    rest=p=>p==='#?',list=[...rows].sort((a,b)=>rest(a.place)-rest(b.place)||b.n-a.n),
     by=list.filter(r=>r.lat!=null),max=Math.max(1,...by.map(r=>r.n));
   let d='';for(let i=0;i<NORGE.length;i+=2)d+=(i?'L':'M')+X(NORGE[i],NORGE[i+1]).toFixed(1)+' '+Y(NORGE[i+1]).toFixed(1);
   // Navn på de største stedene, så lenge de ikke havner oppå hverandre
