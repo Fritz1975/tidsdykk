@@ -183,7 +183,7 @@ header{background:color-mix(in srgb,var(--bg) 84%,transparent);color:var(--ink);
 nav a:hover{background:color-mix(in srgb,var(--ink) 8%,transparent)}
 .navq{width:36px;height:36px;padding:0!important;display:grid;place-items:center;border:1.5px solid currentColor;border-radius:50%!important;margin:auto 4px;font-weight:800!important}
 #v-hjem{padding-top:0}
-.xhero{color-scheme:var(--xcs,normal);color:var(--ink);position:relative;height:clamp(600px,calc(100svh - 58px),860px);overflow:hidden;border-bottom:1px solid var(--line)}
+.xhero{color-scheme:var(--xcs,normal);color:var(--ink);position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
 .xscene,.xscene svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 .xcontent{position:relative;height:100%;pointer-events:none}
 .xtext{pointer-events:auto;max-width:520px;padding-top:clamp(28px,7vh,80px)}
@@ -364,8 +364,8 @@ nav a.navq{width:34px;height:34px;padding:0!important;margin:0 0 0 4px;border:1.
 @media(max-width:700px){header .wrap{min-height:52px;padding-top:6px;padding-bottom:6px;row-gap:6px}nav{margin:0;width:100%;justify-content:space-between;padding:3px}nav a{padding:7px 10px;font-size:14px}nav a.navq{width:30px;height:30px}}
 
 /* forsidebildet fortsetter opp bak toppbaren */
-#v-hjem .xhero{margin-top:-64px;height:calc(clamp(600px,calc(100svh - 58px),860px) + 64px)}#v-hjem .xtext{margin-top:64px}
-@media(max-width:700px){#v-hjem .xhero{margin-top:-100px;height:1000px}#v-hjem .xtext{margin-top:100px}}
+#v-hjem .xhero{margin-top:calc(-1 * var(--hh,64px));min-height:100vh;min-height:100dvh;background:var(--xs1)}#v-hjem .xtext{margin-top:64px}
+
 
 .lboard{margin-bottom:22px}.lboard .thead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:6px 16px}.lboard h3{margin:2px 0 0}
 .gthead{margin:26px 0 18px}.gthead h1{margin:10px 0 6px}.gtcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px;margin:16px 0}
@@ -549,17 +549,7 @@ nav.top{margin-left:12px;flex:none}nav.top a{padding:8px 14px;transition:backgro
 .xlinks{margin:14px 0 0;font-weight:600}.xlinks a{color:inherit}
 .hav{display:inline-flex}.hav svg{width:28px;height:28px;margin-left:-9px;border-radius:50%;background:#f4ead2;box-shadow:0 0 0 2px #0b1024}.hav svg:first-child{margin-left:0}
 @media(min-width:961px) and (max-width:1080px){#v-hjem .xtext{max-width:440px}#v-hjem .xword{font-size:72px}}
-/* Nettbrett: bildet øverst og teksten under, som Dypdykk under 860 px */
-@media(min-width:701px) and (max-width:960px){#v-hjem .xhero{height:auto!important;margin-top:calc(-1 * var(--hh,64px))!important;overflow:hidden;background:var(--xs1)}body.navhid #v-hjem .xhero{margin-top:0!important}
- #v-hjem .xscene{position:relative;inset:auto;height:calc(100vw * 500 / 1440 + 10px + var(--hh,64px));overflow:hidden}#v-hjem .xscene svg{inset:auto;top:var(--hh,64px);left:0;width:100%;height:calc(100vw * 860 / 1440)}
- #v-hjem .xcontent{height:auto}#v-hjem .xtext{margin-top:0!important;padding:24px 0 30px}}
 .logo svg{width:36px;height:36px}
-/* Mobil som Dypdykk: bildet øverst, teksten under på egen flate. SVG-en er 400×980 med bakken ved y=590 (60 %); den plasseres så bakken ligger ved 80 % av bildet */
-@media(max-width:700px){#v-hjem .xhero{height:auto!important;margin-top:calc(-1 * var(--hh,64px))!important;overflow:hidden;background:var(--xs1)}body.navhid #v-hjem .xhero{margin-top:0!important}
- #v-hjem .xscene{position:relative;inset:auto;height:calc(min(46vh,380px) + var(--hh,56px));overflow:hidden}
- #v-hjem .xscene svg{inset:auto;left:0;top:calc(.8 * min(46vh,380px) + var(--hh,56px) - 147.5vw);width:100%;height:245vw}
- #v-hjem .xcontent{height:auto}#v-hjem .xtext{margin-top:0!important;padding:20px 0 26px;max-width:none}
- #v-hjem .xbtns .btn{flex:1 1 auto}#v-hjem .xword{font-size:clamp(44px,14vw,64px)}}
 /* under quiz: ingen menyer, bare spillet */
 body:is([data-v=spill],:has(#gt-ring),:has(.duhud)) :is(header,.tabbar){display:none!important}
 /* Samme spillopplevelse som Dypdykk: svarlinje, resultatkort, dialoger og velkomst */
@@ -601,6 +591,48 @@ dialog.dlg.welcome{width:min(460px,calc(100% - 24px));padding:0 24px 20px;text-a
 .ylva-thought{opacity:0;pointer-events:none;transform-box:fill-box;transform-origin:bottom left}
 @media(prefers-reduced-motion:no-preference){.ylva-thought{animation:ponder 30s 5s infinite}}
 @keyframes ponder{0%,18%,100%{opacity:0;scale:.88}3%,15%{opacity:1;scale:1}}
+</style><style>
+#v-hjem .xhero{height:auto;border:0;isolation:isolate;color:#fff7e6}
+#v-hjem .xscene{top:auto;height:min(100%,59.73vw)}
+#v-hjem .xcontent{height:auto;padding-top:var(--hh,64px);padding-bottom:13vh}
+#v-hjem .xtext{margin:0;padding-top:clamp(52px,11vh,165px);max-width:min(48vw,600px)}
+#v-hjem .xhero:before{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(114deg,#11162bce 0%,#11172c99 28%,transparent 60%);pointer-events:none}
+#v-hjem .xscene{z-index:-1}
+#v-hjem #h-tag{background:none;color:#ffda88;padding:0;letter-spacing:.1em;font-size:13px;text-transform:uppercase}
+#h-tag:before{content:"";display:inline-block;width:28px;height:2px;background:currentColor;vertical-align:middle;margin-right:12px}
+#v-hjem .xword{font-size:clamp(72px,min(8.4vw,13vh),128px);margin:.12em 0 .16em;line-height:1.06;letter-spacing:-.05em}
+#v-hjem .xslogan{font-stretch:100%;font-size:clamp(18px,1.8vw,28px);color:#fff7e6;margin-bottom:8px}
+#v-hjem .xlead{color:#e1e3ee;line-height:1.5;margin-bottom:clamp(18px,3.4vh,38px)}
+#v-hjem .xbtns .btn{font-stretch:100%;border-radius:16px;min-height:54px}
+#v-hjem .xbtns .xgo{color:#271c15;background:#ffd16e;border-color:transparent;box-shadow:0 5px 0 #b87929,0 8px 28px #f7ad3426}
+#v-hjem .xbtns .xgo:hover{background:#ffde90;transform:translateY(-2px)}
+#v-hjem .xbtns .xsec{background:#ffffff12;border:1px solid #ffffff60;color:#fff}
+#v-hjem .xbtns .xsec:hover{background:#ffffff26}
+#v-hjem .hact{margin-top:26px!important;background:transparent;box-shadow:none;padding:0;color:#fff;border:0}
+#v-hjem .hact[hidden]{display:none!important}
+#v-hjem .xlinks{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin:0 0 24px}
+#v-hjem .xbadges{margin:0 0 22px}
+#v-hjem .xbadges:empty{display:none}
+#v-hjem .xlinks a{color:var(--ink);text-underline-offset:4px}
+@media(min-width:961px) and (max-height:760px){#v-hjem .xtext{padding-top:7vh}#v-hjem .xcontent{padding-bottom:65px}}
+@media(max-width:960px){
+ #v-hjem .xcontent{padding-bottom:34vw}
+ #v-hjem .xtext{max-width:100%;padding-top:clamp(36px,6vh,88px)}
+ #v-hjem .xhero:before{background:linear-gradient(#11162ba6,#12173188 48%,transparent 79%)}
+}
+@media(max-width:700px){
+ #v-hjem .xscene{height:100%;overflow:hidden}
+ #v-hjem .xscene svg{top:auto;bottom:calc(52px - 97.5vw + min(27vw,130px));height:245vw}
+ #v-hjem .xcontent{padding-bottom:calc(52px + 32vw + min(27vw,130px))}
+ #v-hjem .xtext{text-align:center;padding-top:clamp(32px,6vh,74px)}
+ #v-hjem .xword{font-size:clamp(46px,16vw,78px);margin:12px auto}
+ #v-hjem #h-tag{font-size:11px;letter-spacing:.06em}#h-tag:before{display:none}
+ #v-hjem .xlead,#v-hjem .igjen{margin-inline:auto}
+ #v-hjem .xbtns{justify-content:center;gap:10px}
+ #v-hjem .xbtns .btn{min-height:49px;padding:0 13px;font-size:15px;flex:none}
+ #v-hjem .hact{justify-content:center;margin-top:20px!important}
+ #v-hjem .xhero:before{background:linear-gradient(#121731b0,#1217319c 50%,transparent 77%)}
+}
 </style></head>
 <body>
 <div id="mapbg" aria-hidden="true"></div>
@@ -648,15 +680,15 @@ document.getElementById('tgrav').onclick=e=>{e.preventDefault();document.getElem
     <div class="igjen" id="h-igjen" hidden></div>
     <p class="xlead" id="h-lead">Jo sjeldnere svar, jo dypere graver du. <span hidden> <b id="h-theme"></b></span></p>
     <div class="xbtns"><button class="btn pri big xgo" id="start-daily">Start dagens utgravning</button><a class="btn xsec" id="h-tema" href="#utforsk">Velg tema</a><button class="btn xsec" id="h-inv" hidden>Inviter en venn</button></div>
-    <p class="xlinks"><a href="#lag">Grav med venner</a> · <a href="#duell">Graveduell</a></p>
     <p class="small xsub hact" id="h-act" hidden></p>
-    <div class="xbadges" id="h-badges"></div>
     <p class="hres" id="h-res" hidden></p>
    </div>
   </div>
  </div>
  <div class="wrap hsecs">
-  <section class="hsec" aria-labelledby="hs1"><h2 id="hs1">Velg neste utgravning</h2>
+  <section class="hsec" aria-labelledby="hs1">    <p class="xlinks"><a href="#lag">Grav med venner</a> · <a href="#duell">Graveduell</a></p>
+    <div class="xbadges" id="h-badges"></div>
+<h2 id="hs1">Velg neste utgravning</h2>
    <p class="muted">Velg en periode. Temaer og vanskelighetsgrad kommer når du åpner den.</p><div class="hcats" id="h-cats"></div></section>
   <section class="hsec" aria-labelledby="hs2"><h2 id="hs2">Slik fungerer gravingen</h2><ol class="hsteps" id="h-steps"></ol>
    <p class="small"><a href="#regler">Les alle reglene</a></p></section>
@@ -12262,10 +12294,10 @@ function skyNow(){const d=new Date(),h=SKYQ.has('kl')?+SKYQ.get('kl'):d.getHours
   const season=[11,0,1].includes(mo)?'vinter':mo<5?'vår':mo<8?'sommer':'høst';
   return{phase,season,xmas:mo===11||(mo===0&&dd<=6)}}
 const NOWSKY=skyNow();
-const SKYPAL={natt:['#141a33','#3a2f4d','#f3e7c6','#3d3a55','#2a2a3c','#34303f','dark'],gry:['#40407a','#f2b27c','#ffc070','#d6a0a0','#6b5470','#7d5f68','dark'],
+const SKYPAL={natt:['#101930','#47456b','#ffe9b4','#404768','#2a2a3c','#34303f','dark'],gry:['#40407a','#f2b27c','#ffc070','#d6a0a0','#6b5470','#7d5f68','dark'],
   skumring:['#2f2d63','#e9876a','#ff9f4a','#b9788a','#5a4466','#6c4f5e','dark'],dag:['#7fbde8','#e2f1f8','#ffe27a','#ffffff','#a9bd8c','#93a874','light']};
 function applySky(){const S2=skyNow(),p=[...SKYPAL[S2.phase]],r=document.documentElement.style,w=S2.season==='vinter';
-  if(w){p[4]=S2.phase==='dag'?'#e3e9ef':'#7d8196';p[5]=S2.phase==='dag'?'#cdd6df':'#686b80'}else if(S2.season==='høst'&&S2.phase==='dag'){p[4]='#c4a86a';p[5]='#ad8f52'}
+  if(w){p[4]=S2.phase==='dag'?'#e3e9ef':'#626e95';p[5]=S2.phase==='dag'?'#cdd6df':'#414e73'}else if(S2.season==='høst'&&S2.phase==='dag'){p[4]='#c4a86a';p[5]='#ad8f52'}
   ['--xs1','--xs2','--xsun','--xcloud','--xh1','--xh2','--xcs'].forEach((k,i)=>r.setProperty(k,p[i]));
   r.setProperty('--grass',w?'#f4f7fb':S2.season==='høst'?'#a08a3a':'#6f8a3a');r.setProperty('--tuft',w?'transparent':S2.season==='høst'?'#86662a':'#58702c')}
 applySky();setInterval(applySky,10*60e3);
@@ -12432,16 +12464,18 @@ function heroSVG(mob,def,res){
   s+=mob?`<path d="M0 540C90 508 190 530 280 512S380 500 400 506V${H}H0Z" style="fill:var(--xh1)"/><path d="M0 566C120 550 230 566 400 552V${H}H0Z" style="fill:var(--xh2)"/>`
         :`<path d="M0 560C220 500 380 520 560 540C760 470 980 400 1200 420C1320 430 1400 410 1440 418V${H}H0Z" style="fill:var(--xh1)"/><path d="M0 590C260 560 420 590 600 575C800 520 1000 470 1440 455V${H}H0Z" style="fill:var(--xh2)"/>`;
   if(SK.phase==='natt')for(let k=0;k<(mob?14:34);k++)s+=`<circle class="star" cx="${(k*397)%W}" cy="${(k*151)%(mob?380:420)+10}" r="${k%3?1:1.6}" fill="#fff8e0" style="animation-delay:${-k*.7}s"/>`;
-  if(SK.season==='vinter')for(let k=0;k<(mob?40:90);k++)s+=`<circle class="flake" cx="${(k*173)%W}" cy="0" r="${1.2+(k%4)*.7}" fill="#fff" style="animation-duration:${7+(k*7)%9}s;animation-delay:${-(k*1.3)%14}s"/>`;
+  if(SK.season==='vinter')for(let k=0;k<(mob?14:37);k++)s+=`<circle class="flake" cx="${(k*173)%W}" cy="0" r="${0.8+(k%4)*.45}" fill="#fff" style="animation-duration:${7+(k*7)%9}s;animation-delay:${-(k*1.3)%14}s"/>`;
   // jordlag med mønster
+  // Silhuetter i åssiden bak leiren.
+  if(!mob)for(let i=0;i<55;i++){
+    const x=i*27,y=G(x)+4,sz=22+(i*43)%72;
+    if(x>770&&x<1360)continue;
+    s+=`<path transform="translate(${x} ${y}) scale(${sz/100})" fill="#192d45" opacity=".64" d="M0 -100L-17 -60H-10L-25 -29H-16L-32 0H32L16 -29H25L10 -60H17Z"/>`
+  }
   LAYERS.forEach((l,i)=>{const top=line(i),bot=i<LAYERS.length-1?line(i+1).reverse():[`${W} ${H}`,`0 ${H}`];const d=`M${top.join('L')}L${bot.join('L')}Z`;
     s+=`<path d="${d}" fill="${l.c}"/><path d="${d}" fill="url(#p-${l.pat})"/>`});
   s+=`<path d="M${line(0).join('L')}" style="stroke:var(--grass)" stroke-width="${SK.season==='vinter'?12:8}" fill="none"/>`;
   for(let x=mob?14:30;x<W;x+=mob?37:61){if(x>t0-12&&x<t1+12)continue;const y=G(x)-3;s+=`<path d="M${x} ${f(y)}l-3-7M${x+3} ${f(y)}l1-9M${x+6} ${f(y)}l4-6" style="stroke:var(--tuft)" stroke-width="2" stroke-linecap="round"/>`}
-  // periodenavn langs profilen
-  LAYERS.forEach((l,i)=>{if(!i)return;const y=f(G(mob?10:1430)+D[i]+(mob?16:22));if(y>H-8)return;
-    s+=mob?`<text x="10" y="${y}" class="xln" style="font-size:14px">${l.n}</text>`:`<text x="1396" y="${y}" text-anchor="end" class="xln">${l.n}</text><text x="1396" y="${f(y+14)}" text-anchor="end" class="xlp">${l.p}</text>`});
-  // halvveis skjulte spor (samme gjenstandstyper som spillets funn)
   const objs=mob?[[1,60],[2,128],[3,48],[4,118],[5,70],[6,130]]:[[1,330],[2,690],[3,210],[4,470],[4,1260],[5,780],[6,330],[7,590]];
   objs.forEach(([i,x],k)=>{const y=f(G(x)+(D[i]+(D[i+1]??D[i]+70))/2),[,sh,c]=FINDS[i][0];if(y>H-10)return;
     s+=`<g class="hobj" transform="translate(${x} ${y}) rotate(${(k%2?1:-1)*(12+k*5)}) scale(${mob?1.1:1.5})"><circle r="17" fill="transparent"/>${SH[sh](c)}
@@ -12451,10 +12485,6 @@ function heroSVG(mob,def,res){
   s+=`<rect x="${t0}" y="${f(gT-2)}" width="${t1-t0}" height="${f(dug-gT+2)}" fill="#0a0603" opacity=".42"/>
    <path d="M${t0} ${f(gT)}V${f(dug)}H${t1}V${f(gT)}" fill="none" stroke="#fff6e2" stroke-opacity=".45" stroke-dasharray="4 4"/>`;
   for(let y=gT,k=0;y<dug-2;y+=mob?14:20,k++)s+=`<rect x="${t0+5}" y="${f(y)}" width="${mob?4:6}" height="${f(Math.min(mob?14:20,dug-y))}" fill="${k%2?'#f6ecd4':'#c81e63'}"/>`;
-  // dagens fem temaer som etiketter festet i profilen (bare temaer – ingen svar)
-  const tx=mob?262:1116,tw=mob?132:176;
-  def.qs.forEach((id,i)=>{const t=Q[id].tag,txt=`${i+1} · ${t.length>(mob?15:21)?t.slice(0,mob?14:20)+'…':t}`,y=f(G(tx)+(D[i+1]+D[i+2])/2-12);
-    s+=`<g transform="translate(${tx} ${y}) rotate(${i%2?1.5:-1.5})"><g class="xtag" style="animation-delay:${.15+i*.12}s"><title>${esc(t)}</title><circle cx="6" cy="13" r="3" fill="#c81e63"/><rect x="12" y="1" width="${tw-12}" height="25" rx="3" fill="#f6ecd4" stroke="#17254a" stroke-width=".8"/><text x="20" y="19" class="xtt"${mob?' style="font-size:15px"':''}>${esc(txt)}</text></g></g>`});
   // overflaten: staker med flagg, snor, jordhaug, bøtte og sikt
   s+=`<path class="spoil" d="M${t1+8} ${f(G(t1+40))}q${mob?22:40}-${mob?20:34} ${mob?44:84} 0z" fill="#6e4a2c"/>
    ${[t0-6,t1+6].map((x,i)=>`<path d="M${x} ${f(G(x))}V${f(G(x)-(mob?34:50))}" stroke="#17254a" stroke-width="2"/><path class="flag" style="animation-delay:${-i*.7}s" d="M${x} ${f(G(x)-(mob?34:50))}l${mob?16:22} 5-${mob?16:22} 6z" fill="#e0307a"/>`).join('')}
