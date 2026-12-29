@@ -12125,7 +12125,9 @@ if(/[?&]sjekk/.test(location.search))setTimeout(()=>{for(const t of Object.value
   const seenK={};for(const x of qo.a)for(const k of x.keys){console.assert(!seenK[k]||seenK[k]===x,'Samme nøkkel på to svar',id,k);seenK[k]=x}}}});
 
 /* ---------- POENG ---------- */
-const TIER={gull:{n:'Dagens gullsvar',p:500,s:'🟨'},sjelden:{n:'Sjeldent svar',p:300,s:'🟧'},mindre:{n:'Mindre vanlig svar',p:150,s:'🟫'},vanlig:{n:'Vanlig svar',p:50,s:'⬜'},feil:{n:'Ikke godkjent',p:0,s:'⬛'}};
+// Samme poeng som Dypdykk fra denne datoen (samme dato som td_max i supabase-poeng.sql). Eldre runder beholder poengene sine
+const NYSKALA='2026-12-30',PMAX=d=>d>=NYSKALA?5000:2500,NYP=PMAX(new Date().toLocaleDateString('sv-SE'))===5000;
+const TIER={gull:{n:'Dagens gullsvar',p:NYP?1000:500,s:'🟨'},sjelden:{n:'Sjeldent svar',p:NYP?400:300,s:'🟧'},mindre:{n:'Mindre vanlig svar',p:NYP?200:150,s:'🟫'},vanlig:{n:'Vanlig svar',p:NYP?100:50,s:'⬜'},feil:{n:'Ikke godkjent',p:0,s:'⬛'}};
 const gold=qo=>qo.a.reduce((m,a)=>a.pct<m.pct?a:m);
 const tierOf=(qo,a)=>!a?'feil':qo.bank?(a.pct<1?'gull':a.pct<5?'sjelden':a.pct<15?'mindre':'vanlig'):a===gold(qo)?'gull':a.pct<5?'sjelden':a.pct<15?'mindre':'vanlig';
 
@@ -12175,6 +12177,7 @@ const LAYERS=[
  {n:'Jernalder',p:'ca. 500 f.Kr.–800 e.Kr.',at:1200,c:'#874a2b',pat:'dots'},
  {n:'Bronsealder',p:'ca. 1800–500 f.Kr.',at:1600,c:'#a88c55',pat:'lines'},
  {n:'Steinalder',p:'før ca. 1800 f.Kr.',at:2000,c:'#646058',pat:'pebbles'}];
+if(NYP)for(const l of LAYERS)l.at*=2;
 /* [vanlig funn ved sjeldent svar, spesialfunn ved gullsvar] per lag */
 const FINDS=[
  [['Gammel krone','coin','#b9b2a3'],['Messingnøkkel','key','#d2a93c']],
@@ -12201,7 +12204,7 @@ const SH={
  compass:c=>`<circle r="10" fill="#f3e7cc" stroke="${c}" stroke-width="2.4"/><path d="M0-8 3 0 0 8-3 0z" fill="${c}"/><circle r="1.6" fill="#17254a"/>`,
  flask:c=>`<path d="M-3-11h6v7l6 12q1 3-2 3h-14q-3 0-2-3l6-12z" fill="#eef3f5" stroke="#17254a"/><path d="M-6 3h12l2.4 5.5q.8 2.5-2 2.5h-12.8q-2.8 0-2-2.5z" fill="${c}"/>`,
  crown:c=>`<path d="M-10 6-11-7-5-1 0-9 5-1 11-7 10 6z" fill="${c}" stroke="#0006"/><rect x="-10" y="6" width="20" height="3" fill="${c}" stroke="#0006"/>`};
-const MAXP=2500,SKY=120,K=.6,H=SKY+MAXP*K+90;
+const MAXP=NYP?5000:2500,SKY=120,K=1500/MAXP,H=SKY+MAXP*K+90;
 const yOf=p=>SKY+Math.min(p,MAXP)*K;
 const layerAt=p=>LAYERS.filter(l=>l.at<=p).pop();
 const depthTxt=p=>{const c=Math.round(Math.min(p,MAXP)*.12);return c<100?c+' cm':(c/100).toLocaleString('nb-NO',{maximumFractionDigits:2})+' m'};
@@ -12251,7 +12254,7 @@ function pitSVG(){
     <g class="lbl" data-i="${i}"><text x="292" y="${y0+22}" text-anchor="end" class="ln">${l.n}</text><text x="292" y="${y0+35}" text-anchor="end" class="lp">${l.p}</text></g>
     ${i?`<g class="fog" data-i="${i}"><rect x="-3000" y="${y0}" width="6300" height="${h}" fill="#120d08" opacity=".6"/><text x="262" y="${y0+h/2+9}" class="qm">?</text></g>`:''}`});
   s+=`<rect x="-3000" y="${SKY-4}" width="6300" height="6" style="fill:var(--grass)"/>`;
-  for(let c=25;c<=300;c+=25){const y=SKY+c*5;s+=`<path d="M0 ${y}h${c%50?6:12}" stroke="#fff9"/>`+(c%50?'':`<text x="15" y="${y+3}" class="rl">${String(c/100).replace('.',',')} m</text>`)}
+  for(let n=1,c;n<=12;n++){c=n*MAXP/100;const y=SKY+n*125;s+=`<path d="M0 ${y}h${n%2?6:12}" stroke="#fff9"/>`+(n%2?'':`<text x="15" y="${y+3}" class="rl">${String(c/100).replace('.',',')} m</text>`)}
   s+=`<g clip-path="url(#below)"><g class="mv"><rect x="-42" y="-${H}" width="84" height="${H}" fill="#0a06035c"/><path d="M-42-${H}V0H42V-${H}" fill="none" stroke="#fff5" stroke-dasharray="3 3"/></g></g>
   <g class="finds"></g><g class="gfx"></g><g class="mv who"><g class="arch">${ARCH}</g><g class="fx"></g></g></svg>`;
   return s}
@@ -12314,6 +12317,14 @@ const sq=t=>`<span class="sq${t==='feil'?' x':''}" style="--c:var(--t-${t})"></s
 const ico=f=>`<svg viewBox="-14 -14 28 28" aria-hidden="true">${SH[f.shape](f.c)}</svg>`;
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2200)}
 const RTYPES={forsto:'Jeg kunne ikke forstå spørsmålet',godta:'Svaret mitt burde blitt godtatt',mangler:'Svarlisten mangler et åpenbart svar',niva:'Spørsmålet passer ikke til nivået'};
+// Forslag og merknader går til administratoren. Det som ikke er sendt (uten nett, eller fra før dette fantes), sendes ved neste oppstart
+function appeal(qo,t){st.set('appeals',[...st.get('appeals',[]),{q:qo.id,s:qo.q,t,d:todayKey}]);return sendAppeals()}
+let sending=null;
+function sendAppeals(){return sending=(sending||Promise.resolve()).then(async()=>{if(!BACKEND)return false;
+  for(const x of st.get('appeals',[]).filter(x=>!x.sent)){try{await BACKEND.rpc('suggest',{p_qid:x.q,p_question:x.s,p_answer:x.t})}catch(e){console.warn('Forslaget ble ikke sendt',e);return false}
+    st.set('appeals',st.get('appeals',[]).map(y=>y.q===x.q&&y.t===x.t?{...y,sent:1}:y))}
+  return true})}
+const sentMsg=ok=>toast(ok?'Takk! Forslaget er sendt. Det gir ikke poeng i denne runden.':'Forslaget er lagret og sendes når du er på nett igjen.');
 function report(o){const l=st.get('reports',[]);l.push({...o,d:todayKey,t:Date.now()});st.set('reports',l.slice(-500))}
 const wpurl=s=>{const[l,...t]=s.split(':');if(l==='wd')return 'https://www.wikidata.org/wiki/'+t[0];return `https://${l}.wikipedia.org/wiki/${encodeURIComponent(t.join(':').replace(/ /g,'_'))}`};
 function copy(text){navigator.clipboard.writeText(text).then(()=>toast('Kopiert!'),()=>{toast('Kunne ikke kopiere – merk teksten og kopier selv');const ta=$('#share-text');if(ta){ta.hidden=false;ta.select()}})}
@@ -12358,7 +12369,7 @@ function heroSVG(mob,def,res){
   const line=i=>{const o=[];for(let x=0;x<=W;x+=20)o.push(`${x} ${f(ly(x,i))}`);return o};
   // trench og dybde
   const[t0,t1]=mob?[165,255]:[930,1130],tc=(t0+t1)/2,gT=G(tc);
-  const yAt=pts=>{const L=LAYERS.indexOf(layerAt(pts)),nx=LAYERS[L+1],k=nx?(pts-LAYERS[L].at)/(nx.at-LAYERS[L].at):Math.min(1,(pts-LAYERS[L].at)/400);
+  const yAt=pts=>{const L=LAYERS.indexOf(layerAt(pts)),nx=LAYERS[L+1],k=nx?(pts-LAYERS[L].at)/(nx.at-LAYERS[L].at):Math.min(1,(pts-LAYERS[L].at)/(MAXP*.16));
     const d0=D[L],d1=L<D.length-1?D[L+1]:D[L]+70;return gT+d0+k*(d1-d0)};
   const dug=res?Math.max(gT+60,yAt(res.total)+4):gT+64;
   let s=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="${mob?'xMidYMin':'xMaxYMid'} slice" aria-hidden="true">
@@ -12488,7 +12499,7 @@ function welcome(){
     <path d="M186 92h88v42h-88z" fill="#0a0603" opacity=".6"/><g transform="translate(222 134) scale(1.35)"><g class="arch">${ARCH}</g></g>
     ${[[1,60,128],[3,120,152],[4,330,122],[5,398,150]].map(([i,x,y])=>`<g transform="translate(${x} ${y})">${SH[FINDS[i][1][1]](FINDS[i][1][2])}</g>`).join('')}</svg></div>
    <h2>Velkommen til Tidsdykk</h2><p class="wlead">Hvert spørsmål har mange riktige svar. Jo færre som kommer på ditt, desto dypere graver du.</p>
-   <ul class="wtier">${LADDER.map(t=>`<li class="tb t-${t}" style="--c:var(--t-${t})"><b>${TIER[t].p} p</b><span>${TIER[t].n.replace('Dagens g','G')}</span></li>`).join('')}</ul>
+   <ul class="wtier">${LADDER.map(t=>`<li class="tb t-${t}" style="--c:var(--t-${t})"><b>${fmt(TIER[t].p)} p</b><span>${TIER[t].n.replace('Dagens g','G')}</span></li>`).join('')}</ul>
    <ul class="wfacts"><li><b>5 spørsmål</b> om dagen, 25 sekunder på hvert</li><li><b>Prøv igjen</b> så mye du vil, du taper bare tid</li><li><b>Skrivefeil</b> rettes for deg, og du kan angre</li></ul>
    <button class="btn pri big" id="w-ok">Kom i gang</button>
    <p class="small muted wnote">Maks er ${fmt(MAXSCORE)} poeng. En utgravning på nøyaktig ${fmt(MAXSCORE)} lagres i journalen, men vises ikke på topplisten.</p>`,'Velkommen','welcome');
@@ -12605,9 +12616,9 @@ function fbBody(){
   $('#next').onclick=next;$('#next').focus({preventScroll:true});
   {const c=S.cnt;if(c&&c.i===r.i&&c.k===r.kind+r.key&&a)countUp(A.tier,A.pts,c);else S.cnt=null}
 }
-// Poengene teller opp fra 0, og stigen tennes trinn for trinn mens tallet passerer 50, 150, 300 og 500
+// Poengene teller opp fra 0, og stigen tennes trinn for trinn mens tallet passerer hvert nivå
 function countUp(tier,pts,c,root){const fb=root||$('#qbody .fb');if(!fb||RM||!pts){S.cnt=null;return}
-  const L=fb.querySelector('.ladder'),P=fb.querySelector('.pts'),sp=[...L.querySelectorAll('span')],i=LADDER.indexOf(tier),D=900+pts*2;
+  const L=fb.querySelector('.ladder'),P=fb.querySelector('.pts'),sp=[...L.querySelectorAll('span')],i=LADDER.indexOf(tier),D=900+pts*5000/MAXP;
   fb.classList.add('cnt');sp.forEach(s=>s.classList.remove('on','cur'));L.style.setProperty('--f',0);P.textContent='+0';
   // vanlig tidtaker, ikke requestAnimationFrame: den kan stå stille i innebygde visninger på iPhone
   const step=()=>{if(!fb.isConnected)return;const k=Math.min(1,Math.max(0,(Date.now()-c.t0)/D)),v=Math.round(pts*(1-Math.pow(1-k,3)));
@@ -12680,8 +12691,7 @@ function answersHTML(r){return runDef(r).qs.map((id,i)=>{const qo=Q[id],A=r.ans[
    <p class="small">${r.kind==='daily'?'Dagens gullsvar':'Gullsvar'}: <b>${qo.bank?'alle godkjente svar utenfor de 400 mest kjente':esc(gold(qo).name)}</b></p>
    ${(A.miss||[]).length?`<p class="small">Ikke godkjent fordi svaret ikke står i fasiten:<br>${A.miss.map(m=>`<button class="btn" data-sug="${i}" data-t="${esc(m)}">Foreslå «${esc(m)}»</button>`).join('')}</p>`:''}</div><span class="p">+${A.pts}</span></div>`}).join('')}
 function bindAnswers(root,r){root.querySelectorAll('[data-sug]').forEach(b=>b.onclick=()=>{const qo=Q[runDef(r).qs[+b.dataset.sug]],t=b.dataset.t;
-  st.set('appeals',[...st.get('appeals',[]),{q:qo.id,s:qo.q,t,d:todayKey}]);report({type:'godta',q:qo.id,x:t});b.disabled=true;b.textContent='Foreslått';
-  toast('Lagret på denne enheten. Bruk «Kontakt oss» hvis du vil at vi skal se på det.')})}
+  report({type:'godta',q:qo.id,x:t});b.disabled=true;b.textContent='Foreslått';appeal(qo,t).then(sentMsg)})}
 // Hvor mange andre som har gitt samme svar i dag. Gir tilbake antall svar bare du har
 async function answerCounts(r){const n=await Promise.all(r.ans.map((A,i)=>A.id?BACKEND.rpc('answer_count',{p_day:today.d,p_idx:i,p_answer:A.id}).catch(()=>null):null));
   n.forEach((c,i)=>{if(c!=null)document.querySelectorAll(`[data-ac="${i}"]`).forEach(e=>{e.hidden=false;e.textContent=c?`${fmt(c)} ${c===1?'annen':'andre'} svarte det samme i dag.`:'Bare du har svart dette i dag.'})});
@@ -12710,8 +12720,8 @@ function rResult(){
    <p class="small muted" style="margin-top:14px">Hvor sjelden et svar er, er foreløpig et redaksjonelt anslag – ikke hvor viktig svaret er historisk.</p>
    <details class="fbk"><summary>Meld fra om et spørsmål</summary><div class="rform" style="margin-top:10px"><select id="rp-q" aria-label="Spørsmål">${def.qs.map((id,i)=>`<option value="${id}">${i+1}. ${esc(Q[id].q)}</option>`).join('')}</select>
      <select id="rp-t" aria-label="Hva gjelder det">${Object.entries(RTYPES).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select>
-     <input id="rp-x" placeholder="Kort kommentar (valgfritt)" maxlength="200"><button class="btn" id="rp-go">Lagre merknaden</button></div>
-    <p class="small muted" id="rp-ok" style="margin:8px 0 0">Merknaden lagres på denne enheten. Vil du at vi skal se på den, bruk <a href="${CONTACT}" target="_blank" rel="noopener">Kontakt oss</a>.</p></details></div></div>`;
+     <input id="rp-x" placeholder="Kort kommentar (valgfritt)" maxlength="200"><button class="btn" id="rp-go">Send merknaden</button></div>
+</details></div></div>`;
   buildPit($('#rpit'),r.total,r.finds);matchPit($('#rpit'),r.total);if(day)rBoard();if(r.kind==='theme')rTBoard();bindAnswers($('#result'),r);
   const rid=r.kind+':'+r.key+':'+r.t0;if(!st.get('revealed',[]).includes(rid))reveal(r,rid);
   $('#share').onclick=()=>shareCard(r);$('#copy').onclick=()=>copy(shareText(r));$('#again').onclick=()=>start(r.kind,r.key,r.notime);
@@ -12719,7 +12729,7 @@ function rResult(){
   const al=()=>{const qo=Q[$('#as').value],t=norm($('#aq').value),hit=t?qo.a.filter(a=>a.keys.some(k=>k.includes(t))):qo.a;
     $('#al').innerHTML=hit.slice(0,t?60:30).map(a=>`<li><b>${esc(a.name)}</b> ${tierB(tierOf(qo,a))}<br><span class="small muted">${esc(a.why)}</span></li>`).join('')+`<li class="small muted">${fmt(qo.a.length)} svar i banken${t?hit.length?'':' – ingen treff':hit.length>30?' – viser de 30 første':''}.</li>`};
   $('#aq').oninput=al;$('#as').onchange=al;al();
-  $('#rp-go').onclick=()=>{report({type:$('#rp-t').value,q:$('#rp-q').value,x:$('#rp-x').value.trim()});$('#rp-x').value='';toast('Merknaden er lagret på denne enheten')};
+  $('#rp-go').onclick=()=>{const q=Q[$('#rp-q').value],x=$('#rp-x').value.trim();report({type:$('#rp-t').value,q:q.id,x});$('#rp-x').value='';appeal(q,`(${RTYPES[$('#rp-t').value]}) ${x}`.trim().slice(0,200)).then(ok=>toast(ok?'Takk! Merknaden er sendt.':'Merknaden er lagret og sendes når du er på nett igjen.'))};
 }
 // Resultatbilde uten svar og spørsmål: deles direkte der det går, ellers vises det i en dialog
 async function shareCard(r){
@@ -12833,7 +12843,7 @@ function rRedaktor(){
   const ids=Object.keys(Q).filter(id=>{const q=Q[id],p=placeOf(id);return(!ED.cat||p.startsWith(ED.cat))&&(!ED.qf||(q.q+' '+id).toLowerCase().includes(ED.qf.toLowerCase()))});
   const reps=st.get('reports',[]);
   const stats={pub:Object.values(Q).filter(q=>q.status==='publisert').length,pause:Object.values(Q).filter(q=>q.status!=='publisert').length};
-  let h=`<div class="ed"><div id="ed-visits"></div>${edOverviewHTML()}<div class="card" style="margin-top:12px"><b>${Object.keys(Q).length} spørsmål</b> · ${stats.pub} publisert · ${stats.pause} på pause/arkivert · krav: minst ${MIN} unike svar
+  let h=`<div class="ed"><div id="ed-sug"></div><div id="ed-visits"></div>${edOverviewHTML()}<div class="card" style="margin-top:12px"><b>${Object.keys(Q).length} spørsmål</b> · ${stats.pub} publisert · ${stats.pause} på pause/arkivert · krav: minst ${MIN} unike svar
    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><select id="ed-cat"><option value="">Alle kategorier</option>${CATS.map(c=>`<option ${ED.cat===c.n?'selected':''}>${esc(c.n)}</option>`).join('')}<option ${ED.cat==='Dagens'?'selected':''} value="Dagens">Dagens utgravning</option></select>
    <input id="ed-qf" placeholder="Søk i spørsmål" value="${esc(ED.qf)}"><button class="btn" id="ed-exp">Eksporter endringer og rapporter</button></div></div>
   <div class="card" style="margin-top:12px;overflow:auto"><table class="edt"><thead><tr><th>Spørsmål</th><th>Plassering</th><th>Unike</th><th>Varianter</th><th>Status</th></tr></thead><tbody>
@@ -12870,7 +12880,7 @@ function rRedaktor(){
    <table class="edt"><thead><tr><th>Inngang</th><th>Tema</th><th>Status</th><th>Lett</th><th>Middels</th><th>Vanskelig</th><th>Svar per spørsmål</th><th>Faktasjekket</th><th>Mangler</th></tr></thead><tbody>
    ${Object.values(THEME).map(t=>{const ids=t.lv?Object.values(t.lv).flat():[],u=ids.map(id=>Q[id]?.uniq||0),ck=ids.filter(id=>Q[id]?.checked).length,L=tLv(t),miss=t.lv?Object.keys(LV).filter(l=>!pub(t.lv[l]).length).map(l=>LV[l].n):['alle nivåer'];
     return`<tr><td class="small">${esc(t.cat.n)}</td><td><b>${esc(t.n)}</b></td><td><span class="badge ${L.length?'publisert':'pause'}">${L.length?'Klar':t.lv?'Under faktasjekk':'Under utvikling'}</span></td>${Object.keys(LV).map(l=>`<td>${t.lv?pub(t.lv[l]).length:0}</td>`).join('')}<td class="small">${u.length?`${Math.min(...u)}–${Math.max(...u)}`:'–'}</td><td class="small" style="color:${ids.length&&ck<ids.length?'var(--acc)':'inherit'}">${ck} av ${ids.length}</td><td class="small">${miss.join(', ')||'–'}</td></tr>`}).join('')}</tbody></table></div>`;
-  h+=`<div class="card" style="margin-top:12px">${(()=>{const l=st.get('appeals',[]);return l.length?`<section class="wpanel"><h3>Innmeldte svar (${l.length})</h3><p class="small muted">Svar du mener burde vært godkjent. De lagres bare i denne nettleseren – kopier lista og send den videre, så kan de sjekkes og legges inn i fasiten.</p><ul class="small">${l.map(x=>`<li>«${esc(x.t)}» – ${esc(x.s)}</li>`).join('')}</ul><button class="btn" id="ap-copy">Kopier lista</button> <button class="btn" id="ap-clear">Tøm lista</button></section>`:''})()||'<h3 style="margin-top:0">Innmeldte svar</h3><p class="small muted">Ingen innmeldte svar i denne nettleseren.</p>'}</div>`;
+  h+=`<div class="card" style="margin-top:12px">${(()=>{const l=st.get('appeals',[]);return l.length?`<section class="wpanel"><h3>Innmeldte svar (${l.length})</h3><p class="small muted">Svar du mener burde vært godkjent. De sendes til administratoren når du er på nett.</p><ul class="small">${l.map(x=>`<li>«${esc(x.t)}» – ${esc(x.s)}</li>`).join('')}</ul><button class="btn" id="ap-copy">Kopier lista</button> <button class="btn" id="ap-clear">Tøm lista</button></section>`:''})()||'<h3 style="margin-top:0">Innmeldte svar</h3><p class="small muted">Ingen innmeldte svar i denne nettleseren.</p>'}</div>`;
   h+=reviewHTML();const el=$('#redaktor');el.innerHTML=h;bindReview();
   {const apc=$('#ap-copy');if(apc){apc.onclick=()=>copy(st.get('appeals',[]).map(x=>`${x.q}\t${x.t}\t${x.s}`).join('\n'));$('#ap-clear').onclick=()=>{if(confirm('Tømme lista over innmeldte svar?')){st.set('appeals',[]);rRedaktor()}}}}
   $('#ed-banks')&&($('#ed-banks').onclick=()=>{toast('Henter svarbankene …');allBanks().then(rRedaktor).catch(()=>toast('Fikk ikke hentet svarbankene'))});
@@ -13028,17 +13038,17 @@ const DEMOFRIENDS=[['Kari (demo)',['vanlig','sjelden','mindre','vanlig','gull']]
    tilstander, aldri eksempeltall. Et backend-objekt skal gi (alle async):
      board(day)    -> [{id,name,total,hidden}]   ett gyldig førsteforsøk per spiller og dag
      activity(day) -> {done, playing|null}       unike spillere; playing bare hvis tallet faktisk måles
-     submit(day,{total,ans,t0})                  serveren må selv håndheve 2500-regelen og ett forsøk per konto
+     submit(day,{total,ans,t0})                  serveren må selv håndheve maksregelen og ett forsøk per konto
      me()          -> {id,email}|null            innlogget konto, eller null
    Reglene under (rangering, maks-poengregel) er de samme som serveren skal bruke. */
 let BACKEND=null;
-const MAXSCORE=ROUND*500;
+const MAXSCORE=MAXP;
 // Nøyaktig maks poengsum kvalifiserer aldri til lista; resultatet kontrolleres i stedet
 const boardStatus=res=>!res?'ikke-spilt':res.total>=MAXSCORE?'kontroll':'gyldig';
 // Høyest poeng først; lik poengsum gir delt plass (1, 1, 3). Skjulte spillere og maks-resultater er ikke med.
 function rankBoard(rows){const ok=rows.filter(x=>x.total<MAXSCORE&&!x.hidden).sort((a,b)=>b.total-a.total);let place=0;
   return ok.map((x,i)=>({...x,place:i&&ok[i-1].total===x.total?place:(place=i+1)}))}
-{const t=rankBoard([{total:900},{total:2500},{total:900},{total:700},{total:950,hidden:1}]).map(x=>x.place+':'+x.total).join();
+{const t=rankBoard([{total:900},{total:MAXSCORE},{total:900},{total:700},{total:950,hidden:1}]).map(x=>x.place+':'+x.total).join();
  if(t!=='1:900,1:900,3:700')console.error('rankBoard',t)}
 const NAMEA=['Rolig','Modig','Nysgjerrig','Støvete','Lynrask','Grundig','Stille','Kvikk'],NAMEB=['graver','spade','runestein','potteskår','kompass','feltassistent','lykt','målestokk'];
 const randName=()=>NAMEA[Math.random()*NAMEA.length|0]+' '+NAMEB[Math.random()*NAMEB.length|0]+' '+(10+Math.random()*90|0);
@@ -13086,7 +13096,7 @@ function rBoard(){const el=$('#board');if(!el)return;const res=st.get('res',{})[
     bd.then(rows=>{if(el.isConnected)$('#b-list').innerHTML=boardHTML(rows,'me')}).catch(()=>{if(el.isConnected)$('#b-list').innerHTML='<p class="bempty">Lista kunne ikke hentes akkurat nå.</p>'});
     dp.then(d=>drawDist(d,res?.total)).catch(()=>{});
     if(res)Promise.all([bd.catch(()=>[]),dp.catch(()=>[]),res.run?.ans?.length?answerCounts(res.run):0]).then(([b,d,solo])=>{if(!el.isConnected)return;
-      const L=sumLines(res.total,st.get('res',{})['daily:'+dayAdd(today.d,-1)]?.total,b,d.filter(x=>!x.me).map(x=>x.total),solo);if(L.length){$('#b-sum').hidden=false;$('#b-sum').innerHTML=L.map(x=>`<p>${x}</p>`).join('')}})}}
+      const L=sumLines(res.total,(y=>y?.run?.ans?.length?y.run.ans.reduce((n,a)=>n+TIER[a.tier].p,0):y?.total)(st.get('res',{})['daily:'+dayAdd(today.d,-1)]),b,d.filter(x=>!x.me).map(x=>x.total),solo);if(L.length){$('#b-sum').hidden=false;$('#b-sum').innerHTML=L.map(x=>`<p>${x}</p>`).join('')}})}}
 function sumLines(mine,yest,board,others,solo){const L=[],R=rankBoard(board),me=R.find(x=>x.id==='me'),up=me&&R.filter(x=>x.total>me.total).pop();
   L.push(others.length?`Du gravde dypere enn ${Math.round(100*others.filter(t=>t<mine).length/others.length)} % av de andre.`:'Du er den første som har gravd ferdig i dag.');
   if(me)L.push(`${me.place}. plass av ${fmt(R.length)} på topplisten${up?` · ${fmt(up.total-me.total)} poeng til neste plassering`:''}`);
@@ -13098,7 +13108,7 @@ function sumLines(mine,yest,board,others,solo){const L=[],R=rankBoard(board),me=
 let TPER='dag';
 function rTBoard(){const el=$('#tboard');if(!el)return;const key=el.dataset.k,[tid,l]=key.split(':'),t=THEME[tid],mine=st.get('res',{})['theme:'+key],pend=st.get('tpend',{})[key];
   const you=!mine?`Spill temaet for å komme med. Bare første forsøk på ${esc(t.n)} · ${LV[l].n} teller.`
-    :mine.total>=MAXSCORE?'Resultatet ditt blir kontrollert før det kan vises på listene.'
+    :mine.total>=PMAX(mine.run?new Date(mine.run.t0).toLocaleDateString('sv-SE'):todayKey)?'Resultatet ditt blir kontrollert før det kan vises på listene.'
     :pend?'Resultatet ditt sendes når forbindelsen til serveren er klar.'
     :`Ditt første forsøk: <b>${fmt(mine.total)} poeng</b> · ${depthTxt(mine.total)}. Nye forsøk på samme tema og nivå teller ikke.`;
   el.innerHTML=`<section class="wpanel lboard"><div class="thead"><div><span class="stlab">Leaderboard for temaet</span><h3>${esc(t.n)} · ${LV[l].n}</h3></div>
@@ -13148,6 +13158,12 @@ async function visitStats(){const box=$('#ed-visits');if(!BACKEND||!box)return;
      const ds=[...new Set(v.filter(x=>x.period===p).map(x=>x.start))];
      return`<details${i?'':' open'}><summary><b>${t}</b></summary><div style="overflow:auto"><table class="edt"><thead><tr><th>Periode</th><th>Dypdykk</th><th>Tidsdykk</th></tr></thead><tbody>${ds.map(d=>`<tr><td>${esc(f(d))}</td><td><b>${fmt(n('dypdykk',p,d))}</b></td><td><b>${fmt(n('tidsdykk',p,d))}</b></td></tr>`).join('')||'<tr><td colspan="3">Ingen besøk telt ennå.</td></tr>'}</tbody></table></div></details>`}).join('')}</div>`}
   catch(e){console.warn('Kunne ikke hente besøkstall',e)}}
+// Svarforslag fra spillerne, bare for administratoren
+async function suggestBox(){const b=$('#ed-sug');if(!b||!BACKEND)return;
+  try{if(!await BACKEND.rpc('is_admin'))return;const l=await BACKEND.rpc('suggestion_list');
+    b.innerHTML=`<div class="card" style="margin-bottom:12px"><h3 style="margin-top:0">Forslag fra spillerne (${l.length})</h3><p class="small">Bare du ser dette. «Ferdig» fjerner forslaget fra listen, men legger ikke svaret inn i spillet.</p>${l.length?`<ul class="archl">${l.map((x,i)=>`<li><b>${esc(x.answer)}</b> · ${fmt(x.players)} ${x.players===1?'spiller':'spillere'}<br><span class="small muted">${esc(x.question)}</span><br><button class="btn" data-sd="${i}">Ferdig</button></li>`).join('')}</ul>`:'<p class="small">Ingen nye forslag.</p>'}</div>`;
+    b.querySelectorAll('[data-sd]').forEach(k=>k.onclick=async()=>{const x=l[+k.dataset.sd];k.disabled=true;try{await BACKEND.rpc('suggestion_done',{p_qid:x.qid,p_answer:x.answer});suggestBox()}catch{k.disabled=false;toast('Kunne ikke lagre. Prøv igjen.')}})}
+  catch(e){console.warn('Kunne ikke hente forslagene',e)}}
 async function serverReview(){if(!BACKEND)return;const box=$('#rv-srv');if(!box)return;
   try{if(!await BACKEND.rpc('is_admin'))return box.textContent='Kontrollkøen på serveren vises bare for administratorer.';
    const q=await BACKEND.rpc('review_queue');
@@ -13158,7 +13174,7 @@ async function serverReview(){if(!BACKEND)return;const box=$('#rv-srv');if(!box)
      if(b.dataset.sv==='avvist'&&!why)return toast('Skriv en årsak før du avviser');
      try{await BACKEND.rpc('review',{p_user:x.user_id,p_day:x.day,p_status:b.dataset.sv,p_reason:why});serverReview()}catch{toast('Kunne ikke lagre vurderingen')}})}
   catch{box.textContent='Kontrollkøen kunne ikke hentes akkurat nå.'}}
-function bindReview(){visitStats();serverReview();document.querySelectorAll('[data-rv]').forEach(b=>b.onclick=()=>{const q=st.get('review',[]),x=q.find(y=>y.id===b.dataset.id);if(!x)return;
+function bindReview(){(visitStats(),suggestBox());serverReview();document.querySelectorAll('[data-rv]').forEach(b=>b.onclick=()=>{const q=st.get('review',[]),x=q.find(y=>y.id===b.dataset.id);if(!x)return;
   if(b.dataset.rv==='no'){const why=document.querySelector(`[data-rr="${CSS.escape(x.id)}"]`).value.trim();if(!why)return toast('Skriv en årsak før du avviser');x.status='avvist';x.reason=why}else x.status='godkjent';
   st.set('review',q);rRedaktor()})}
 
@@ -13223,9 +13239,9 @@ async function initBackend(){
     if(!s&&ev==='SIGNED_OUT')sb.auth.signInAnonymously();navAcc();if(S.view==='venner')rVenner()});
   sbUid=session.user.id;navAcc();homeAct();$('#ft-store').textContent='dagens resultater og leaderboard ligger på serveren';$('#jr-store').textContent='Lagres i nettleseren og på kontoen din når du er logget inn.';await syncProgress();
   // Et resultat spilt før tilkoblingen var klar (eller offline) sendes nå
-  sendThemes();
+  sendThemes();sendAppeals();
   const res=st.get('res',{})['daily:'+today.d];if(res&&!st.get('sent:'+today.d))sendDaily(res.run||{total:res.total,ans:[],t0:Date.now()});
-  if(S.view==='venner')rVenner();else if(S.view==='redaktor')visitStats();
+  if(S.view==='venner')rVenner();else if(S.view==='redaktor')(visitStats(),suggestBox());
   countVisit();document.addEventListener('visibilitychange',countVisit);
   if(RECOV)authOpen('newpw');
 }
@@ -13407,7 +13423,7 @@ const gtQs=(t,l,n)=>{const c=t.cat,pool=[...NEAR[l].slice(1).flatMap(k=>t.lv[k])
   return fill(t.lv[l],pool,t.id+l+Date.now(),n)};
 const gtThemes=()=>{const seen=new Set,out=[];for(const c of CATS)for(const t of c.themes)if(t.lv&&tLv(t).length&&!seen.has(t.id)){seen.add(t.id);out.push(t)}return out};
 
-// Poeng: sjeldenhet blant deltakerne i rommet. Alene om svaret = sjeldent (300), det sjeldneste i svarbanken av de unike = lagets gullsvar (500),
+// Poeng: sjeldenhet blant deltakerne i rommet. Alene om svaret = sjeldent, det sjeldneste i svarbanken av de unike = lagets gullsvar,
 // under halvparten av laget = mindre vanlig (150), ellers vanlig (50). Svar som ikke står i svarbanken gir 0.
 function gtScore(s){const P=s.players,ids=new Set(P.map(p=>p.id)),N=s.qids.length,R={};
   P.forEach(p=>R[p.id]={pts:0,rows:[],finds:[]});
@@ -13608,7 +13624,7 @@ function gtBind(s,host,shut){
   $('#gt-again')&&($('#gt-again').onclick=()=>gtCtl('again'));
   $('#gt-close')&&($('#gt-close').onclick=()=>{if(confirm('Avslutte rommet for alle?'))gtCtl('end')});
   document.querySelectorAll('[data-ap]').forEach(b=>b.onclick=()=>{const sc=gtScore(s),w=sc.Qs.find(x=>x.i===s.idx).wrong[+b.dataset.ap],qo=Q[s.qids[s.idx]];
-    const l=st.get('appeals',[]);l.push({q:qo.id,s:qo.q,t:w.t,d:todayKey});st.set('appeals',l);report({type:'godta',q:qo.id,x:w.t});b.outerHTML='<span class="small">Meldt inn – vises under Innmeldte svar i Redaktør</span>'})}
+    appeal(qo,w.t);report({type:'godta',q:qo.id,x:w.t});b.outerHTML='<span class="small">Forslaget er meldt inn</span>'})}
 
 // Gravere som brikker: nye spretter inn, og en hake spretter fram når noen har svart. Oppdateres uten å tegne alt på nytt.
 function gtChips(s,host,shut){const ul=$('#gt-pl');if(!ul)return;const live=s.state==='q'&&!shut,ids=new Set(s.players.map(p=>p.id));
@@ -13650,7 +13666,7 @@ function duQs(cat,avoid=[]){const pick=(a,n)=>{const f=a.filter(x=>!avoid.includ
   if(cat!=='mix')return pick(duCats().find(x=>x.c.id===cat)?.ids||[],DURNDS);
   return duMix(duCats()).slice(0,DURNDS).map(x=>pick(x.ids,1)[0])}
 // Fast poengverdi per svar, ut fra redaksjonell andel (pct) i rundens svarbank.
-const DUPTS=[[15,50,'vanlig','Vanlig svar'],[5,150,'mindre','Mindre vanlig svar'],[2,300,'sjelden','Sjeldent svar'],[-1,500,'gull','Nisjesvar']];
+const DUPTS=[[15,TIER.vanlig.p,'vanlig','Vanlig svar'],[5,TIER.mindre.p,'mindre','Mindre vanlig svar'],[2,TIER.sjelden.p,'sjelden','Sjeldent svar'],[-1,TIER.gull.p,'gull','Nisjesvar']];
 const duTier=p=>DUPTS.find(x=>x[1]===p)||DUPTS[0];
 function duJudge(qid,text){const r=Q[qid]&&judge(Q[qid],text);if(!r)return{err:'kat'};
   return{a:r.a,k:norm(r.a.name),pts:DUPTS.find(x=>r.a.pct>=x[0])[1],fix:r.fuzzy&&norm(text)!==norm(r.a.name)}}
@@ -13665,7 +13681,7 @@ function duProfile(s,dig){const P=[s.a,s.b].filter(Boolean).map(id=>({id,name:id
   const sc=duScore(s);gtProfile({players:P,qids:Array(10),state:'duel',idx:s.answers.length-1,me:s.me},sc,dig);
   const act=s.state==='play'&&duLeft()<=DUSECS+.5?s.turn:null,last=s.answers[s.answers.length-1];
   document.querySelectorAll('#gt-prof .gtf').forEach(g=>{g.classList.toggle('act',g.dataset.u===act);
-    if(dig&&last&&g.dataset.u===last.u){g.querySelector('.gtpt').dataset.t=duTier(last.p)[2];g.classList.toggle('gold',last.p===500)}})}
+    if(dig&&last&&g.dataset.u===last.u){g.querySelector('.gtpt').dataset.t=duTier(last.p)[2];g.classList.toggle('gold',last.p===TIER.gull.p)}})}
 
 function duRules(){return `<details class="gtrules"><summary>Regler for Graveduell</summary><ul class="small">
    <li><b>Tre runder</b>, hver med sitt eget spørsmål. Poengene fra alle rundene legges sammen.</li>
@@ -13765,7 +13781,7 @@ function duLive(s){const sc=duScore(s),mine=s.state==='play'&&s.turn===s.me,A=s.
   const ul=$('#du-list');if(ul&&+ul.dataset.n!==A.length){const old=+ul.dataset.n||0;ul.dataset.n=A.length;$('#du-cnt').textContent=A.length;
     ul.innerHTML=A.map((x,k)=>[x,k]).reverse().map(([x,k])=>{const t=duTier(x.p);return `<li class="${k>=old?'new':''}${x.u===s.me?' me':''}"><span class="sq">${sq(t[2])}</span><b>${esc(x.t)}</b><span class="small muted">${duNm(s,x.u)}</span><span class="gtp">+${x.p}</span></li>`}).join('')}
   const last=s.answers[s.answers.length-1];
-  if(!last)DU.lastN=-1;else if(last.n!==DU.lastN){const first=DU.lastN===undefined;DU.lastN=last.n;if(!first&&last.u===s.me){const t=duTier(last.p);duFb(`${DU.fix?`Rettet til ${last.t} · `:''}+${last.p} · ${t[3]}${last.p===500?' – du fant noe i jorda!':''}`,'ok');DU.fix=null}}
+  if(!last)DU.lastN=-1;else if(last.n!==DU.lastN){const first=DU.lastN===undefined;DU.lastN=last.n;if(!first&&last.u===s.me){const t=duTier(last.p);duFb(`${DU.fix?`Rettet til ${last.t} · `:''}+${last.p} · ${t[3]}${last.p===TIER.gull.p?' – du fant noe i jorda!':''}`,'ok');DU.fix=null}}
   // Ledelsen skifter: kort beskjed til begge
   const pa=sc.R[s.a].pts,pb=sc.R[s.b]?.pts||0,ld=pa>pb?s.a:pb>pa?s.b:null;
   if(DU.lead!==null&&ld&&ld!==DU.lead)toast(`${duRaw(s,ld)} tar ledelsen!`);if(ld||DU.lead===null)DU.lead=ld||'';
