@@ -411,6 +411,7 @@ nav a.navq{width:34px;height:34px;padding:0!important;margin:0 0 0 4px;border:1.
 .gtwrap .gobar{margin-top:14px;background:none;text-align:center}.gtwrap .gtcols{margin-top:14px}.gtfoot{margin-top:14px;padding:8px 12px;border-radius:10px;background:color-mix(in srgb,var(--card) 80%,transparent)}
 .gtlobby .qcard,.gtcols .qcard{margin:0}.gtlobby.pl .gtjoin{order:2}.gtlobby.pl .gtbig{font-size:34px}.gtwrap .gthostbar,.gtwrap .rnote{margin-top:14px;padding:8px 12px;border-radius:10px;background:color-mix(in srgb,var(--card) 85%,transparent)}
 #v-lag .gthead,#v-lag .gtbar{padding:10px 14px;border-radius:14px;background:color-mix(in srgb,var(--card) 82%,transparent)}#v-lag .gtrules{padding:10px 14px;border-radius:12px;background:color-mix(in srgb,var(--card) 82%,transparent)}
+.glogo{flex:none;vertical-align:-4px;margin-right:8px}#a-goob{color-scheme:light;min-height:44px;margin-top:14px}#a-goo{width:100%}
 #auth{border:0;padding:0;background:none;color:#f4ead2;max-width:min(430px,94vw);width:100%;max-height:92dvh;overflow:visible}
 #auth::backdrop{background:#0b0f26b3;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
 #auth[open] .apanel{animation:authin .32s cubic-bezier(.2,.9,.3,1.15)}#auth[open]::backdrop{animation:fadein .25s ease-out}@keyframes authin{from{opacity:0;transform:translateY(14px) scale(.97)}}
@@ -13230,7 +13231,7 @@ async function initBackend(){
   const rpc=async(f,a)=>{const{data,error}=await sb.rpc(f,a);if(error)throw error;return data};
   BACKEND={sb,rpc,
     me:async()=>({id:'me'}),
-    user:()=>session?.user||null,
+    user:()=>session?.user||null,google:()=>viaGoogle(session),
     board:async day=>(await rpc('board',{p_day:day})).map((x,i)=>({id:x.me?'me':'r'+i,name:x.name,total:x.total})),
     activity:async day=>{const a=await rpc('activity',{p_day:day});return{done:a.done,started:Math.max(a.started,a.done)}},
     submit:async(day,r)=>rpc('submit_result',{p_day:day,p_total:r.total,p_secs:Math.round((Date.now()-r.t0)/1000),p_ans:r.ans.map(a=>({svar:a.text,godkjent:a.id,nivå:a.tier,feil:(a.miss||[]).length}))}),
@@ -13284,6 +13285,25 @@ const ylvaMini=()=>`<svg class="aylva" viewBox="-18 -70 40 74" aria-hidden="true
 const eye=`<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg>`;
 const pwField=(id,ac,label,hint='')=>`<label for="${id}">${label}</label><div class="apw"><input id="${id}" type="password" required autocomplete="${ac}" minlength="${ac==='new-password'?8:1}"${hint?` aria-describedby="${id}-h"`:''}><button type="button" class="aeye" data-eye="${id}" aria-label="Vis passord" aria-pressed="false">${eye}</button></div>${hint?`<p class="ahint" id="${id}-h">${hint}</p>`:''}`;
 
+/* Google-innlogging: samme klient som Dypdykk. Googles egen knapp ligger på siden, så Google viser «tidsdykk.no»; lastes den ikke, brukes videresending. */
+const GOOGLE_ID='524771761004-shoq6bm6visqd3t4nbffjkon75qv3ek0.apps.googleusercontent.com';
+const GLOGO='<svg class="glogo" viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>';
+// Google-innlogging: kontoen har Google, og økten ble ikke startet med passord. Søsterlenken gir en engangsnøkkel, så metoden alene holder ikke
+const viaGoogle=s=>{try{return s.user.app_metadata.providers.includes('google')&&!JSON.parse(atob(s.access_token.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))).amr?.some(a=>a.method==='password')}catch{return false}};
+const whereIn=g=>`<span class="ginn">${g?GLOGO+'Logget inn med Google':'Logget inn'} på både Dypdykk og Tidsdykk</span>`;
+const googleOn=()=>googleOn.p||=fetch(SB_URL+'/auth/v1/settings',{headers:{apikey:SB_KEY}}).then(r=>r.json()).then(x=>!!x.external?.google).catch(()=>false);
+const GSI_KLAR=false; // settes til true når Google har tatt nettadressene i bruk (accounts.google.com/gsi/status svarer 200)
+const gsi=()=>!GSI_KLAR?Promise.reject('ikke tatt i bruk'):gsi.p||=new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://accounts.google.com/gsi/client?hl=no';s.onload=()=>window.google?.accounts?.id?ok(google.accounts.id):no(Error('Google mangler'));s.onerror=no;document.head.append(s)}).catch(e=>{gsi.p=null;throw e});
+async function googleBtn(){const box=$('#a-goob');if(!box||!BACKEND||!await googleOn()||!box.isConnected)return;const sb=BACKEND.sb,say=t=>{const m=$('#a-msg');if(m)m.textContent=t};
+  // Gjestens resultater følger med på samme måte som ved vanlig innlogging: engangsbillett først
+  const before=async()=>{const nm=($('#a-name')?.value||'').trim().replace(/\s+/g,' ');if(nm.length>=2){st.set('profile',{...profile(),name:nm});st.set('pname',1)}await guestTicket()};
+  $('#a-goo').onclick=async()=>{await before();const{error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});if(error)say(AUTHMSG(error))};
+  try{const g=await gsi(),nonce=crypto.randomUUID(),h=new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(nonce)));if(!box.isConnected)return;
+    g.initialize({client_id:GOOGLE_ID,nonce:[...h].map(b=>b.toString(16).padStart(2,'0')).join(''),callback:async r=>{if(!box.isConnected)return;say('Logger inn …');
+      try{await before();const{error}=await sb.auth.signInWithIdToken({provider:'google',token:r.credential,nonce});if(error)throw error;$('#auth').close();toast('Du er logget inn')}catch(e){say(AUTHMSG(e))}}});
+    box.textContent='';box.hidden=false;g.renderButton(box,{theme:'filled_blue',size:'large',shape:'pill',text:'continue_with',locale:'no',width:Math.min(400,$('#a-form').offsetWidth)})}
+  catch(e){console.warn('Googles knapp ble ikke lastet',e);box.hidden=false}}
+
 function authOpen(view='login',msg=''){let d=$('#auth');
   if(!d){d=document.createElement('dialog');d.id='auth';d.setAttribute('aria-labelledby','auth-h');document.body.append(d);
     d.addEventListener('click',e=>{if(e.target===d)d.close()});d.addEventListener('close',()=>{if(location.hash==='#logginn')history.replaceState(null,'','#hjem')})}
@@ -13307,14 +13327,15 @@ function authOpen(view='login',msg=''){let d=$('#auth');
    sent:()=>`${head('Sjekk e-posten','')}<div class="aok"><p>${msg}</p><p class="ahint">Finner du den ikke? Se i søppelpost, eller vent et minutt og prøv igjen.</p></div>
      <p class="alinks"><button type="button" class="alnk" data-av="login">← Tilbake til innlogging</button></p>`,
    newpw:()=>`${head('Velg nytt passord','Du er nesten ferdig.')}<form id="a-form" novalidate>${pwField('a-pw','new-password','Nytt passord','Minst 8 tegn.')}${note}<button class="btn pri big" id="a-go">Lagre passord</button></form>`};
-  d.innerHTML=`<div class="apanel">${V[view]()}</div>`;d.dataset.v=view;
+  const goo=view==='login'||view==='signup';
+  d.innerHTML=`<div class="apanel">${V[view]()}${goo?`<div id="a-goob" hidden><button type="button" class="btn big" id="a-goo">${GLOGO}Fortsett med Google</button></div>`:''}</div>`;d.dataset.v=view;
   if(!d.open){try{d.showModal()}catch{d.setAttribute('open','')}}
   d.querySelector('.ax').onclick=()=>d.close();
   d.querySelectorAll('[data-av]').forEach(b=>b.onclick=()=>authOpen(b.dataset.av));
   d.querySelectorAll('[data-eye]').forEach(b=>b.onclick=()=>{const i=$('#'+b.dataset.eye),on=i.type==='password';i.type=on?'text':'password';b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',on?'Skjul passord':'Vis passord')});
   $('#a-rand')&&($('#a-rand').onclick=()=>{$('#a-name').value=randName()});
   const f=$('#a-form');if(f)f.onsubmit=e=>{e.preventDefault();authSubmit(view)};
-  const first=d.querySelector(view==='newpw'?'#a-pw':mail&&view==='login'?'#a-pw':'#a-mail');if(first&&!MOB.matches)first.focus()}
+  const first=d.querySelector(view==='newpw'?'#a-pw':mail&&view==='login'?'#a-pw':'#a-mail');if(first&&!MOB.matches)first.focus();if(goo)googleBtn()}
 
 async function authSubmit(view){const say=t=>{const m=$('#a-msg');if(m)m.textContent=t},btn=$('#a-go');
   if(!BACKEND)return say(/claude/.test(location.hostname)?'Innlogging virker bare på tidsdykk.no.':'Innloggingstjenesten er ikke tilgjengelig akkurat nå. Prøv igjen om litt.');
@@ -13377,7 +13398,7 @@ function navAcc(){const a=$('#nav-acc');if(!a)return;a.hidden=!BACKEND;const on=
 function accMenu(btn){let m=$('#accmenu');if(m){m.remove();btn.setAttribute('aria-expanded','false');return}
   const u=BACKEND.user(),r=btn.getBoundingClientRect();m=document.createElement('div');m.id='accmenu';m.setAttribute('role','menu');
   m.style.top=Math.round(r.bottom+6)+'px';m.style.right=Math.max(8,Math.round(innerWidth-r.right))+'px';
-  m.innerHTML=`<p class="amhead"><b>${esc(profile().name)}</b><span>${esc(u?.email||'')}</span></p>
+  m.innerHTML=`<p class="amhead"><b>${esc(profile().name)}</b><span>${esc(u?.email||'')}</span>${whereIn(BACKEND.google())}</p>
    <a role="menuitem" href="#journal">Min feltjournal</a><a role="menuitem" href="#journal" data-to="jr-log">Mine resultater</a><a role="menuitem" href="#venner">Mine grupper</a><a role="menuitem" href="#konto">Innstillinger</a>
    <button role="menuitem" type="button" id="am-out">Logg ut</button>`;
   document.body.append(m);btn.setAttribute('aria-expanded','true');m.querySelector('a').focus();
@@ -13398,7 +13419,7 @@ async function logOut(){try{await BACKEND.sb.auth.signOut()}catch{}
 
 function accountHTML(){if(!BACKEND)return `<p class="small">Innlogging er ikke tilgjengelig ${/claude/.test(location.hostname)?'her – bruk <a href="https://tidsdykk.no/#konto">tidsdykk.no</a>':'akkurat nå'}. Du kan spille uten konto – progresjonen ligger i denne nettleseren.</p>`;
   const u=BACKEND.user();
-  if(isUser())return `<p class="small">Innlogget som <b>${esc(u.email||'')}</b> (vises aldri for andre). Streak, karrieredybde, rekorder, funn, feltjournal, grupper og resultater fra Graveteam og Graveduell lagres på kontoen.</p>
+  if(isUser())return `<p class="small">Innlogget som <b>${esc(u.email||'')}</b> (vises aldri for andre).<br>${whereIn(BACKEND.google())}</p><p class="small">Streak, karrieredybde, rekorder, funn, feltjournal, grupper og resultater fra Graveteam og Graveduell lagres på kontoen.</p>
     <div class="field"><button class="btn" id="ac-pw" type="button">Bytt passord</button><button class="btn" id="ac-out" type="button">Logg ut</button></div>`;
   return `<p class="small">Du spiller som gjest. Med konto tar du med deg streak, feltjournal og funn mellom mobil og Mac. Progresjonen du har nå, blir med.</p>
     <div class="field"><button class="btn pri" id="ac-new" type="button">Opprett konto</button><button class="btn" id="ac-in" type="button">Logg inn</button></div>`}
