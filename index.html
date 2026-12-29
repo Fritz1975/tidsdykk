@@ -590,7 +590,18 @@ dialog.dlg.welcome{width:min(460px,calc(100% - 24px));padding:0 24px 20px;text-a
 @media(max-width:440px){.ans{flex-wrap:nowrap}.ans input{flex:1 1 0;min-width:0;padding:0 12px}.ans .btn{padding:0 16px}.stage.full .qcard{padding:16px}dialog.dlg.welcome{padding:0 16px 14px}.wsea{margin:0 -16px;height:112px}.welcome h2{font-size:24px;margin-top:10px}.wlead,.wfacts{font-size:15px;line-height:1.35}.wtier{gap:6px;margin:12px 0}.wtier li{padding:8px 2px;font-size:11.5px}.wtier b{font-size:16px}.wfacts{gap:5px;margin-bottom:12px}.wnote{margin-top:10px}.rescol{padding:18px 16px}.qrow{padding:12px;gap:9px}}
 @media(prefers-reduced-motion:reduce){dialog.dlg[open]{animation:none}}
 </style>
-</head>
+<style>
+#v-hjem .xword,.qtext,#journal-body h3{font-stretch:100%;font-variation-settings:'wdth' 100;letter-spacing:-.035em;line-height:1.12}
+#v-hjem .xslogan{color:#ffdb88}.qtext{margin:16px 0 12px;overflow-wrap:anywhere}
+.jstats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}
+.jstats>div,.jfold{background:#ffc9660b;border:1px solid #efc98d40;border-radius:16px}
+.jstats>div{padding:clamp(8px,2vw,20px);font-size:clamp(12px,1.8vw,16px)}
+.jstats b{display:block;color:#ffdb88;font-size:clamp(18px,3vw,32px);margin-top:6px}
+.jfold{margin:10px 0;padding:0 16px}.jfold summary{cursor:pointer;font-weight:750;padding:16px 0}.jfold>.wsec,.jfold>.book{margin:0 0 16px}.jfold .wh[hidden]{display:none}
+.ylva-thought{opacity:0;pointer-events:none;transform-box:fill-box;transform-origin:bottom left}
+@media(prefers-reduced-motion:no-preference){.ylva-thought{animation:ponder 30s 5s infinite}}
+@keyframes ponder{0%,18%,100%{opacity:0;scale:.88}3%,15%{opacity:1;scale:1}}
+</style></head>
 <body>
 <div id="mapbg" aria-hidden="true"></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gbeam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe680" stop-opacity="0"/><stop offset=".55" stop-color="#ffe680" stop-opacity=".45"/><stop offset="1" stop-color="#fff2a8" stop-opacity=".95"/></linearGradient><linearGradient id="lsweep" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff2c8" stop-opacity="0"/><stop offset=".5" stop-color="#fff2c8" stop-opacity=".35"/><stop offset="1" stop-color="#fff2c8" stop-opacity="0"/></linearGradient>
@@ -635,7 +646,7 @@ document.getElementById('tgrav').onclick=e=>{e.preventDefault();document.getElem
     <span class="xtag" id="h-tag">Dagens utgravning</span>
     <h1 class="xh xword">Tidsdykk</h1><p class="xslogan">Fem spørsmål. Hvor dypt graver du?</p>
     <div class="igjen" id="h-igjen" hidden></div>
-    <p class="xlead" id="h-lead">Hvert spørsmål har mange riktige svar. Finn de sjeldneste, og grav deg dypere gjennom historien. <span class="xfelt">Dagens felt: <b id="h-theme"></b></span></p>
+    <p class="xlead" id="h-lead">Jo sjeldnere svar, jo dypere graver du. <span hidden> <b id="h-theme"></b></span></p>
     <div class="xbtns"><button class="btn pri big xgo" id="start-daily">Start dagens utgravning</button><a class="btn xsec" id="h-tema" href="#utforsk">Velg tema</a><button class="btn xsec" id="h-inv" hidden>Inviter en venn</button></div>
     <p class="xlinks"><a href="#lag">Grav med venner</a> · <a href="#duell">Graveduell</a></p>
     <p class="small xsub hact" id="h-act" hidden></p>
@@ -717,6 +728,7 @@ document.getElementById('tgrav').onclick=e=>{e.preventDefault();document.getElem
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="kart.js?v=2"></script>
+<script src="reise.js?v=20261229"></script>
 <script>
 {
 /* ======================================================================
@@ -11890,15 +11902,17 @@ function addTil(qo,d){
   for(const a of add){a.keys=a.keys.filter(k=>!own.has(k));if(!a.keys.length)continue;if(a.s>=mid)a.pct=Math.max(10,lim);qo.a.push(a)}
   qo.amb=Object.fromEntries(Object.entries(d.amb||{}).filter(([k])=>!own.has(k)));qo.big=1;
   qo.uniq=qo.a.length;qo.variants=qo.a.reduce((s,a)=>s+a.keys.length,0)}
-function loadBank(b){return BANKP[b]||=fetch('banks/'+b+'.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{HAVE.add(b);if(b.startsWith('t-'))addTil(Q[b.slice(2)],d);
+function loadBank(b){return BANKP[b]||=fetch('banks/'+b+'.json?v='+(Q[b]?.hash||'2')).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{HAVE.add(b);if(b.startsWith('t-'))addTil(Q[b.slice(2)],d);
   for(const qo of Object.values(Q)){if(qo.bank!==b)continue;
     const rows=d.a.filter(x=>!qo.cont||(x[6]||'').split(' ').includes(qo.cont));
-    qo.a=rows.map((x,i)=>{const R=BANKRANK.find(t=>i<t[0]);return{name:x[1],keys:x[2].split(';'),why:x[3],pct:R[1],rank:i+1,rankTxt:R[2],src:'wd:'+x[0],st:'godkjent',y:x[5],s:x[4]}});
+    qo.a=rows.map((x,i)=>{const R=qo.retro&&i>=100?(i===Math.min(400,rows.length-1)?[0,.5,'gullsvar']:[0,3,'sjeldent svar']):BANKRANK.find(t=>i<t[0]);return{name:x[1],keys:x[2].split(';'),why:x[3],pct:R[1],rank:i+1,rankTxt:R[2],src:/^Q[0-9]+$/.test(x[0])?'wd:'+x[0]:'',st:'godkjent',y:x[5],s:x[4]}});
+    if(b==='by')for(const name of ['Tønsberg','Sarpsborg','Hamar','Stavanger','Skien','Lisboa','Lübeck','Hamburg'])if(!qo.a.some(a=>a.keys.includes(norm(name))))qo.a.push({name,keys:[norm(name)],why:'Grunnlagt før 1500',pct:10,st:'godkjent'});
+    if(qo.retro){qo.lookup=new Map();for(const a of qo.a)for(const k of a.keys)qo.lookup.set(k,a)}
     qo.amb=d.amb;qo.def=d.def;qo.made=d.made;qo.uniq=qo.a.length;qo.variants=qo.a.reduce((s,a)=>s+a.keys.length,0);qo.loaded=1}
   if(S.view==='resultat'&&S.run)show('resultat')}).catch(e=>{delete BANKP[b];if(!b.startsWith('t-'))throw e;HAVE.add(b)})}   // uten tillegget virker spørsmålet som før
 const bankIds=ids=>[...new Set(ids.flatMap(id=>[Q[id]?.bank,TIL.has(id)&&'t-'+id]).filter(Boolean))],missing=ids=>bankIds(ids).some(b=>!HAVE.has(b));
 const needQs=ids=>Promise.all(bankIds(ids).map(loadBank));
-const allBanks=()=>Promise.all([...new Set(Object.values(Q).map(q=>q.bank).filter(Boolean))].map(loadBank));   // tilleggene hentes først når spørsmålet brukes
+const allBanks=(full=true)=>Promise.all([...new Set(Object.values(Q).filter(q=>full||!q.retro).map(q=>q.bank).filter(Boolean))].map(loadBank));   // tilleggene hentes først når spørsmålet brukes
 
 const WDCHK={n:6362,funnet:6338,avvist:9,dato:'2026-12-18'},WDREJ=[["slag","2. divisjon","avvist","En militær avdeling, ikke et slag – automatisk typekontroll mot Wikidata"],["slag","4. divisjon","avvist","En militær avdeling, ikke et slag – automatisk typekontroll mot Wikidata"],["slag","5. divisjon","avvist","En militær avdeling, ikke et slag – automatisk typekontroll mot Wikidata"],["slag","Den spanske armada","omstridt","En flåte og et felttog i 1588 – ikke ett enkelt slag, men brukes ofte om sjøslagene mot England"],["k-ww2","2. divisjon","avvist","En militær avdeling, ikke et slag – automatisk typekontroll mot Wikidata"],["k-ww2","4. divisjon","avvist","En militær avdeling, ikke et slag – automatisk typekontroll mot Wikidata"],["k-ww2","5. divisjon","avvist","En militær avdeling, ikke et slag – automatisk typekontroll mot Wikidata"],["k-norge","2. divisjon","avvist","En militær avdeling, ikke et slag – automatisk typekontroll mot Wikidata"],["k-norge","4. divisjon","avvist","En militær avdeling, ikke et slag – automatisk typekontroll mot Wikidata"],["k-norge","5. divisjon","avvist","En militær avdeling, ikke et slag – automatisk typekontroll mot Wikidata"]];
 REVIEW.push(...WDREJ);
@@ -11981,6 +11995,13 @@ qb("b-kultur-am","kultur","am",61,{q:"Nevn en arkeologisk kultur eller sivilisas
 /* Publiseringskrav: minst MIN unike svar (skrivemåter teller ikke). Spørsmål under kravet settes på pause. */
 const MIN=40;
 audit();
+if(typeof REISE!=='undefined'){
+ for(const o of REISE)qb(o.id,o.id,'',o.n,{...o,src:o.tag,retro:true});
+ DAILY.splice(0,2,...REISEDAGER);
+}
+for(const [id,list] of Object.entries({'by-vare':'Fisk;Lær;Ost;Skinn;Mel;Huder;Eik;Laks;Sko;Kull;Såpe;Bivoks;Valnøtter;Rosiner;Tepper;Olivenolje','by-sted':'York'})){
+ const qo=Q[id];for(const name of list.split(';'))if(!qo.a.some(a=>a.keys.includes(norm(name))))qo.a.push({name,keys:[norm(name)],why:qo.tag,pct:10,st:'godkjent'})
+}
 try{applyEd()}catch(e){console.error('Redaktørendringer kunne ikke brukes',e)}
 for(const qo of Object.values(Q)){for(const a of qo.a)a.st||='kandidat';qo.uniq=qo.a.length;qo.variants=qo.a.reduce((s,a)=>s+a.keys.length,0);
   if(qo.bank){qo.uniq=qo.bankN;continue}
@@ -12115,6 +12136,10 @@ const CATS=[
   {id:'idrett',ny:1,n:'Idrettens utvikling',d:"Hvordan idretter oppsto, de store utøverne og organisasjonene bak.",lv:{'lett': ['sp-ol-idrett'], 'middels': ['sp-utover'], 'vanskelig': ['sp-forbund']}},
   {id:'fotball',ny:1,n:'Fotballens historie',d:"Fra de første reglene i England til verdensmesterskap og europacuper.",lv:{'lett': ['sp-vmland'], 'middels': ['sp-spiller'], 'vanskelig': ['sp-europacup']}},
   {id:'idrettsarr',ny:1,n:'Historiske idrettsarrangementer',d:"OL, verdensmesterskap og de store stevnene og arenaene.",lv:{'lett': ['sp-olby'], 'middels': ['sp-stevne'], 'vanskelig': ['sp-arena']}}]}];
+if(typeof REISE!=='undefined')CATS.unshift({id:'nostalgi',k:'tema',n:'Nostalgi',ico:'coin',c:'#e4ac42',plan:'Fra barne-TV til fotballtribunen.',themes:[
+ {id:'skjermtid',n:'På skjermen',d:'Film, spill og tidlig internett.',lv:{lett:['tid-film','tid-spill','tid-serie'],middels:['tid-animasjon','tid-historiefilm','tid-retro'],vanskelig:['tid-nett','tid-band','tid-album']}},
+ {id:'utiverden',n:'Ut i verden',d:'Klubber, biler og steder med historie.',lv:{lett:['tid-klubb','tid-bil','tid-fly'],middels:['tid-arena','tid-selskap','tid-park','tid-avis'],vanskelig:['tid-museer','tid-slott','tid-bygg']}}
+]});
 const THEME={};for(const c of CATS)for(const t of c.themes)if(!t.ref){t.cat=c;THEME[t.id]=t;if(t.lv)for(const l in LV)t.lv[l]||=[]}
 // Gjennomgående temaer peker på samme temaobjekt som perioden det hører hjemme i (samme resultater, ingen kopi)
 for(const c of CATS)c.themes=c.themes.map(t=>t.ref?THEME[t.ref]:t);
@@ -12144,11 +12169,13 @@ function regnal(qo,n){const hits=new Set();if(!(qo.bank||qo.big)||numTok(n)||n.l
   for(const a of qo.a)for(const k of a.keys)if(k.length>n.length+1&&k.startsWith(n+' ')&&REGNAL.test(k.slice(n.length+1)))hits.add(a);return[...hits]}
 function judge(qo,input,strict){
   const n=norm(input),big=qo.bank||qo.big;if(!n)return null;
+  if(qo.lookup?.has(n))return{a:qo.lookup.get(n),exact:true,fuzzy:false};
   const c=[];
   for(const a of qo.a){let bd=99;for(const k of a.keys){
     let d;
     if(/^\d{3,4}$/.test(k)){if(!n.split(' ').includes(k))continue;d=0}
-    else{if(k!==n&&Math.abs(k.length-n.length)>(strict?0:3))continue;const x=numTok(n),y=numTok(k);if(x&&y&&x!==y)continue;
+    else{if(k!==n&&Math.abs(k.length-n.length)>(strict?0:3))continue;const x=numTok(n),y=numTok(k);if((qo.retro||x&&y)&&x!==y)continue;
+      if(qo.retro&&k!==n&&String(k.match(/\d+/g))!==String(n.match(/\d+/g)))continue;
       // Store banker har mange navn som ligner hverandre: strengere stavehjelp, og første bokstav må stemme
       if(big&&k!==n&&k[0]!==n[0])continue;
       d=k===n?0:lev(n,k);const lim=strict?0:big?(k.length<6?0:k.length<10?1:2):k.length<4?0:k.length<7?1:k.length<12?2:3;if(d>lim)continue}
@@ -12192,7 +12219,20 @@ const FINDS=[
  [['Glassperle','bead','#3b8cc0'],['Gullbrakteat','coin','#f0c040']],
  [['Bronsenål','pin','#c08a3e'],['Gullspiral','ring','#f0c040']],
  [['Flintøks','axe','#a29c90'],['Ravanheng','bead','#e8901e']]];
+if(NYP){
+ LAYERS.splice(1,0,{n:'Digital tid',p:'fra 2000',at:200,c:'#705037',pat:'dots'},{n:'Etterkrigstida',p:'1945–1999',at:450,c:'#8b6541',pat:'lines'});
+ LAYERS[3].p='ca. 1800–1945';
+ LAYERS.push({n:'Dinosaurenes tid',p:'252–66 mill. år siden',at:4200,c:'#453c3c',pat:'pebbles'});
+ LAYERS.forEach((l,i)=>l.at=[0,200,450,750,1050,1400,1800,2250,2750,3350,4200][i]);
+ FINDS.splice(1,0,[['Mobiltelefon','phone','#8faabb'],['Minnekort','card','#d79542']],[['Vinylplate','disc','#312e37'],['Singelplate','disc','#813d35']]);
+ FINDS.push([['Fossil tann','tooth','#eac997'],['Dinosaurknokkel','bone','#fff2c1']]);
+}
 const SH={
+ phone:c=>`<rect x="-6" y="-11" rx="3" width="12" height="22" fill="${c}"/><path fill="#24373a" d="M-4 -8h8v9h-8z"/><path stroke="#fff" stroke-dasharray="2 1" d="M-4 4h8m-8 3h8"/>`,
+ card:c=>`<path fill="${c}" d="M-7 -10H3L7 -6V10H-7Z"/><path stroke="#fff3ac" stroke-width="4" stroke-dasharray="2 1" d="M-5 -6H4"/>`,
+ disc:c=>`<circle r="11" fill="${c}" stroke="#fff6"/><circle r="7" stroke="#fff4" fill="none"/><circle r="4" fill="#e9a235"/><circle r="1"/>`,
+ tooth:c=>`<path fill="${c}" d="M-9 -8Q0 -13 7 -7Q4 6 -7 12Q-2 1 -9 -8Z"/>`,
+ bone:c=>`<path fill="${c}" d="M-10 4Q-14 -2 -8 -2L4 -8Q4 -14 9 -10Q15 -8 10 -4Q13 2 6 -2L-4 5Q-3 12 -9 9Q-15 7 -10 4"/>`,
  coin:c=>`<circle r="9" fill="${c}" stroke="#0006"/><circle r="5.5" fill="none" stroke="#0004"/>`,
  key:c=>`<circle cx="-6" r="5" fill="none" stroke="${c}" stroke-width="3"/><path d="M-1 0h12M7 0v4M10 0v3" stroke="${c}" stroke-width="3"/>`,
  pipe:c=>`<path d="M-12-2h15v3h-15z" fill="${c}"/><path d="M3-9h7v9q0 4-4 4h-3z" fill="${c}" stroke="#0004"/>`,
@@ -12255,6 +12295,8 @@ function pitSVG(){
   ${[228,266].map(x=>`<path d="M${x} ${SKY}V${SKY-26}" stroke="#17254a" stroke-width="1.5"/><path d="M${x} ${SKY-26}l13 5-13 5z" fill="#e0307a"/>`).join('')}`;
   LAYERS.forEach((l,i)=>{const y0=yOf(l.at),y1=i<LAYERS.length-1?yOf(LAYERS[i+1].at):H,h=y1-y0;
     s+=`<rect x="-3000" y="${y0}" width="6300" height="${h}" fill="${l.c}"/><rect x="-3000" y="${y0}" width="6300" height="${h}" fill="url(#p-${l.pat})"/><path d="M-3000 ${y0}${'q75 4 150 0t150 0'.repeat(1)}${'t150 0'.repeat(41)}" stroke="#0004" fill="none" stroke-dasharray="6 4"/>
+    ${NYP&&i===10?`<g transform="translate(58 ${y0+122}) rotate(-18)" fill="none" stroke="#f8daa4" opacity=".64" stroke-linecap="round" stroke-width="4"><path d="M-24 11Q-4 -9 22 -5T53 -15"/><path stroke-width="3" d="M-10 2Q-20 20 -6 27M-2 -2Q-10 16 2 23M7 -4Q0 10 10 18M16 -5Q12 7 19 12"/><path fill="#f8daa4" fill-rule="evenodd" d="M-22 17Q-24 -6 -43 6L-55 21L-30 17L-29 23L-48 25L-29 29Z M-39 10a5 5 0 1 0 10 0a5 5 0 1 0 -10 0" stroke="none"/></g>`:''}
+    ${i===0?`<g transform="translate(34 ${y0+36})"><path d="M0 4q6 -10 12 0t12 -3" fill="none" stroke="#eb9b82" stroke-width="5" stroke-linecap="round"/><circle cx="24" cy="0" r="1"/></g>`:''}
     <g class="lbl" data-i="${i}"><text x="292" y="${y0+22}" text-anchor="end" class="ln">${l.n}</text><text x="292" y="${y0+35}" text-anchor="end" class="lp">${l.p}</text></g>
     ${i?`<g class="fog" data-i="${i}"><rect x="-3000" y="${y0}" width="6300" height="${h}" fill="#120d08" opacity=".6"/><text x="262" y="${y0+h/2+9}" class="qm">?</text></g>`:''}`});
   s+=`<rect x="-3000" y="${SKY-4}" width="6300" height="6" style="fill:var(--grass)"/>`;
@@ -12368,7 +12410,7 @@ const MOB=matchMedia('(max-width:700px)');
 function heroSVG(mob,def,res){
   const W=mob?400:1440,H=mob?980:860,f=n=>Math.round(n*10)/10;
   const G=mob?(x=>590+Math.sin(x/60)*3):(x=>x<600?690:x<860?690-220*(1-Math.cos(Math.PI*(x-600)/260))/2:470+Math.sin(x/70)*3);
-  const D=mob?[0,34,76,126,184,250,318,390]:[0,38,86,142,206,276,346,420];
+  const D=NYP?[0,32,66,100,134,168,202,236,270,304,338]:mob?[0,34,76,126,184,250,318,390]:[0,38,86,142,206,276,346,420];
   const ly=(x,i)=>G(x)+D[i]+(i?Math.sin(x/85+i*1.7)*4:0);
   const line=i=>{const o=[];for(let x=0;x<=W;x+=20)o.push(`${x} ${f(ly(x,i))}`);return o};
   // trench og dybde
@@ -12444,12 +12486,13 @@ function heroSVG(mob,def,res){
   // Ylva: ved kanten, eller nede på dagens gravde dybde
   const sc=mob?1.45:2.3,yx=res?tc-(mob?10:20):t0-(mob?20:30),yy=res?dug:G(t0-30);
   s+=`<g transform="translate(${f(yx)} ${f(yy)}) scale(${sc})"><g class="xylva"><g class="arch">${ARCH}</g><g class="xfx"></g></g></g>`;
+  if(!res&&!mob)s+=`<g class="ylva-thought" transform="translate(${yx+42} ${yy-211})" fill="#fff5db"><circle cx="0" cy="55" r="4"/><circle cx="12" cy="42" r="7"/><rect x="-8" y="-14" width="208" height="46" rx="23"/><text x="96" y="15" style="font:bold 16px system-ui;fill:#412919" text-anchor="middle">Hva husker bare jeg?</text></g>`;
   if(res)s+=`<g transform="translate(${f(mob?tc-39:tc+22)} ${f(mob?gT-62:dug-104)}) rotate(-3)"><rect width="${mob?78:110}" height="${mob?22:28}" rx="3" fill="#f6ecd4" stroke="#17254a" stroke-width=".8"/><text x="${mob?39:55}" y="${mob?16:20}" text-anchor="middle" class="xtt"${mob?' style="font-size:14px"':''}>I dag: ${depthTxt(res.total)}</text></g>`;
   return s+'</svg>'}
 function xdust(){const fx=$('#xscene .xfx');if(!fx||RM)return;for(let i=0;i<7;i++){const c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('r',1.5+Math.random()*2.5);c.setAttribute('class','puff');
   c.style.setProperty('--dx',((Math.random()-.5)*30)+'px');c.style.setProperty('--dy',(-6-Math.random()*16)+'px');c.style.animationDelay=(i*25)+'ms';fx.append(c);setTimeout(()=>c.remove(),900)}}
 const STEPS=[['Svar på et åpent spørsmål','Alle spørsmål har mange riktige svar. Et svar som ikke står i fasiten, koster ingenting – bare prøv igjen.','<circle cx="24" cy="22" r="17" fill="var(--card)" stroke="var(--ink)" stroke-width="2"/><path d="M14 36l-4 8 10-5" fill="var(--card)" stroke="var(--ink)" stroke-width="2"/><text x="24" y="29" text-anchor="middle" font-weight="800" font-size="20" fill="var(--acc)">?</text>'],
- ['Uvanlige svar gir mer','Poengene avhenger av hvor få andre spillere som ga samme svar.','<rect x="4" y="30" width="9" height="12" fill="var(--t-vanlig)"/><rect x="15" y="22" width="9" height="20" fill="var(--t-mindre)"/><rect x="26" y="13" width="9" height="29" fill="var(--t-sjelden)"/><rect x="37" y="4" width="9" height="38" fill="var(--t-gull)"/>'],
+ ['Uvanlige svar gir mer','Sjeldne svar gir flere poeng og tar deg lenger tilbake i tid.','<rect x="4" y="30" width="9" height="12" fill="var(--t-vanlig)"/><rect x="15" y="22" width="9" height="20" fill="var(--t-mindre)"/><rect x="26" y="13" width="9" height="29" fill="var(--t-sjelden)"/><rect x="37" y="4" width="9" height="38" fill="var(--t-gull)"/>'],
  ['Grav deg dypere','Poengene blir dybde. Sjeldne svar gir funn i feltkassa.','<rect x="2" y="6" width="44" height="9" fill="#5b3d25"/><rect x="2" y="15" width="44" height="11" fill="#86664a"/><rect x="2" y="26" width="44" height="18" fill="#a9824f"/><path d="M24 4v28m-7-7 7 8 7-8" stroke="var(--acc)" stroke-width="3" fill="none" stroke-linecap="round"/>']];
 function rHome(){homeAct();{const a=activeRun(),el=$('#h-res');el.hidden=!a||a.kind==='daily';
   if(a&&a.kind!=='daily'){el.innerHTML=`<button class="btn" id="h-res-b">Fortsett temarunden · ${esc(runDef(a).label)} · spørsmål ${a.i+1} av ${runDef(a).qs.length}</button>`;$('#h-res-b').onclick=resume}}
@@ -12543,7 +12586,7 @@ function rPlay(){
   const def=runDef(r),qo=Q[def.qs[r.i]],N=def.qs.length;
   $('#qpane').innerHTML=`<div class="prog"><b>Spørsmål ${r.i+1} av ${N}</b><div class="dots" aria-hidden="true">${def.qs.map((_,i)=>`<i class="${i<=r.i?'done':''}"></i><b class="${i<r.i?'done':i===r.i?'cur':''}"></b>`).join('')}</div><span class="small muted">${fmt(r.pts)} p</span></div>
    <div class="qcard"><div class="qtop"><div>${def.lvl?`<span class="tag">${bars(LV[def.lvl].b)} ${LV[def.lvl].n}</span>`:''}<span class="tag">${esc(qo.tag)}</span>${r.notime?'<span class="tag">Uten tidspress</span>':''}
-   <h2 class="qtext">${esc(qo.q)}</h2><p class="small muted" style="margin:0">Svar med: ${esc(qo.type)} · ${esc(qo.era)} · ${esc(qo.region)}</p></div>
+   <h2 class="qtext">${esc(qo.q)}</h2><p class="small muted" style="margin:0">Svar med: ${esc(qo.type)}${qo.retro?"":" · "+esc(qo.era)+" · "+esc(qo.region)}</p></div>
    <div class="ring" id="ring" role="timer" aria-label="Sekunder igjen"${r.notime?' hidden':''}><span id="secs">${Math.ceil(r.left)}</span></div></div><div id="qbody"></div></div>
    <p class="small muted pnote">${esc(def.label)}${practice(r)?' · øving, teller ikke på topplisten':''}</p>`;
   r.phase==='q'?askBody():fbBody();saveRun();
@@ -12692,7 +12735,7 @@ function answersHTML(r){return runDef(r).qs.map((id,i)=>{const qo=Q[id],A=r.ans[
   return `<div class="qrow"><span class="num">${i+1}</span><div><b>${esc(qo.q)}</b>
    <p>${a?`Ditt svar: <b>${esc(a.name)}</b> ${tierB(A.tier)}${A.corrected?` <span class="small muted">(rettet fra «${esc(A.text)}»)</span>`:''}`:'<span class="muted">Ingen svar godkjent</span>'}</p>
    ${a?`<p class="small muted">${[esc(a.why||''),src&&`<a href="${src}" target="_blank" rel="noopener">Kilde</a>`].filter(Boolean).join(' · ')}${a.note?`<br>Omdiskutert: ${esc(a.note)}`:''}${a.st==='kandidat'?'<br>Foreløpig godkjent, ikke kontrollert ennå.':''}</p><p class="small" data-ac="${i}" hidden></p>`:''}
-   <p class="small">${r.kind==='daily'?'Dagens gullsvar':'Gullsvar'}: <b>${qo.bank?'alle godkjente svar utenfor de 400 mest kjente':esc(gold(qo).name)}</b></p>
+   <p class="small">${r.kind==='daily'?'Dagens gullsvar':'Gullsvar'}: <b>${qo.bank&&!qo.retro?'alle godkjente svar utenfor de 400 mest kjente':esc(gold(qo).name)}</b></p>
    ${(A.miss||[]).length?`<p class="small">Ikke godkjent fordi svaret ikke står i fasiten:<br>${A.miss.map(m=>`<button class="btn" data-sug="${i}" data-t="${esc(m)}">Foreslå «${esc(m)}»</button>`).join('')}</p>`:''}</div><span class="p">+${A.pts}</span></div>`}).join('')}
 function bindAnswers(root,r){root.querySelectorAll('[data-sug]').forEach(b=>b.onclick=()=>{const qo=Q[runDef(r).qs[+b.dataset.sug]],t=b.dataset.t;
   report({type:'godta',q:qo.id,x:t});b.disabled=true;b.textContent='Foreslått';appeal(qo,t).then(sentMsg)})}
@@ -12750,6 +12793,7 @@ async function shareCard(r){
 
 /* ---------- FELTJOURNAL: streak, karrieredybde, funn, prestasjoner ---------- */
 const FINDTXT={
+ 'Mobiltelefon':'Før berøringsskjermen skrev mange SMS med talltastene.','Minnekort':'Et lite kort kunne romme et helt feriealbum.','Vinylplate':'En stift følger rillene i platen.','Singelplate':'Mange singler ble spilt ved 45 omdreininger i minuttet.','Fossil tann':'Tennene kan fortelle hva dyret spiste.','Dinosaurknokkel':'Vekstlinjer i knokler kan gi spor om alderen.',
  'Gammel krone':'Kronen har vært norsk myntenhet siden 1875.',
  'Messingnøkkel':'Nøkler av messing ble vanlige i nyere tid.',
  'Leirpipe':'Krittpiper av leire var vanlige fra 1600- til 1800-tallet. Biter av dem er blant de vanligste funnene i gammel byjord.',
@@ -12832,6 +12876,14 @@ function rJournal(){
   <section class="wsec"><h3 class="wh">Prestasjoner</h3><div class="stamps">${ACH.map((a,i)=>{const ok=a.ok(J);return `<div class="ach2${ok?' ok':''}" style="--r:${(i%3-1)*2}deg"><span class="stamp">${ok?'Oppnådd':'Ikke ennå'}</span><b>${esc(a.n)}</b><span class="small">${esc(a.d)}</span></div>`}).join('')}</div></section>
   ${mpHTML()}<section class="wsec" id="jr-log"><h3 class="wh">Tidligere runder</h3><div class="page logp">
   ${J.log.length?`<ol class="small hist">${J.log.slice().reverse().slice(0,30).map(l=>`<li><b>${esc(l.label)}</b> · ${l.d} · ${depthTxt(l.total)}</li>`).join('')}</ol>`:'<p class="pmut">Ingen runder ennå.</p>'}</div></section>`;
+  const root=$('#journal-body');
+  root.insertAdjacentHTML('afterbegin',`<div class="jstats"><div>Beste dybde<b>${depthTxt(best)}</b></div><div>Dager på rad<b>${s.n}</b></div><div>Funn<b>${nf}</b></div></div>`);
+  for(const el of root.querySelectorAll(':scope > .book,:scope > .wsec')){
+    const title=el.querySelector('.wh'),box=document.createElement('details'),label=document.createElement('summary');
+    label.textContent=title?.textContent.trim()||'Streak og spader';if(title)title.hidden=true;
+    box.className='jfold';el.before(box);box.append(label,el);
+    if(el.id==='jr-log')root.querySelector('.jstats').after(box)
+  }
   document.querySelectorAll('[data-sp]').forEach(b=>b.onclick=()=>{st.set('spade',b.dataset.sp);applySpade();rJournal()})}
 
 /* ---------- REDAKTØRVERKTØY ---------- */
@@ -12945,7 +12997,7 @@ const mico=c=>`<svg viewBox="0 0 48 48" aria-hidden="true">${MI[c.id]||`<g trans
 const LVD={lett:'Kjente navn og tydelige spørsmål.',middels:'Litt smalere kunnskap om temaet.',vanskelig:'For deg som kjenner flere detaljer.'};
 const STICK={lett:.3,middels:.6,vanskelig:.92};
 function mapSVG(mob){
-  const W=mob?400:1440,H=900,f=n=>Math.round(n*10)/10,G=mob?(x=>700-x*.22):(x=>730-x*.19),D=[0,34,80,134,194,260,330,410];
+  const W=mob?400:1440,H=900,f=n=>Math.round(n*10)/10,G=mob?(x=>700-x*.22):(x=>730-x*.19),D=NYP?[0,32,66,100,134,168,202,236,270,304,338]:[0,34,80,134,194,260,330,410];
   const line=i=>{const o=[];for(let x=0;x<=W;x+=20)o.push(`${x} ${f(G(x)+D[i]+(i?Math.sin(x/90+i)*5:0))}`);return o};
   const SK=skyNow(),[mx,my]=mob?[330,70]:[1230,120];
   let s=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMax slice"><rect width="${W}" height="${H}" fill="url(#psky)"/>`;
@@ -13414,7 +13466,7 @@ function accMenu(btn){let m=$('#accmenu');if(m){m.remove();btn.setAttribute('ari
   const close=()=>{m.remove();btn.setAttribute('aria-expanded','false');removeEventListener('click',out,true);removeEventListener('keydown',esc1)},
     out=e=>{if(!m.contains(e.target)&&e.target!==btn&&!btn.contains(e.target))close()},esc1=e=>{if(e.key==='Escape'){close();btn.focus()}};
   setTimeout(()=>{addEventListener('click',out,true);addEventListener('keydown',esc1)},0);
-  m.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{close();if(a.dataset.to)setTimeout(()=>$('#'+a.dataset.to)?.scrollIntoView({behavior:RM?'auto':'smooth'}),120)}));
+  m.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{close();if(a.dataset.to)setTimeout(()=>{const el=$('#'+a.dataset.to),box=el?.closest('details');if(box)box.open=true;(box||el)?.scrollIntoView({behavior:RM?'auto':'smooth'})},120)}));
   $('#am-out').onclick=()=>{close();logOut()}}
 // Søsterlenken: en innlogget bruker får med seg en engangsnøkkel, så Dypdykk åpner med samme konto. Gjester går rett videre.
 document.addEventListener('click',async e=>{const a=e.target.closest?.('a[href^="'+SISTER+'"]');
@@ -13526,7 +13578,7 @@ const gtPick=()=>{const t=THEME[$('#gt-t').value],l=$('#gt-l').value,n=+$('#gt-n
 const gtScene=()=>`<div id="gt-prof" class="gtprof"></div>`;
 const gtEmpty=()=>gtProfile({players:[],qids:[],state:'lobby',idx:-1},{R:{}});
 
-function rLag(){const el=$('#lag');if(!BANKS_OK){el.innerHTML='<p class="small" style="padding:40px 0;text-align:center">Henter svarbankene …</p>';allBanks().catch(()=>{}).finally(()=>{BANKS_OK=1;rLag()});return}clearTimeout(GT.poll);clearTimeout(DU.poll);clearInterval(DU.tick);if(/^#duell/.test(location.hash)){GT.code=null;return rDuel()}DU.code=null;
+function rLag(){const el=$('#lag');if(!BANKS_OK){el.innerHTML='<p class="small" style="padding:40px 0;text-align:center">Henter svarbankene …</p>';allBanks(false).catch(()=>{}).finally(()=>{BANKS_OK=1;rLag()});return}clearTimeout(GT.poll);clearTimeout(DU.poll);clearInterval(DU.tick);if(/^#duell/.test(location.hash)){GT.code=null;return rDuel()}DU.code=null;
   const m=location.hash.match(/^#lag\/([A-Za-z0-9]{4,8})/),code=m?m[1].toUpperCase():null;
   if(!BACKEND){el.innerHTML=`${gtScene()}<div class="gthead"><span class="stamp">Graveteam</span><h1>Grav sammen</h1></div><section class="wpanel"><p>${/claude/.test(location.hostname)
     ?'Graveteam trenger tilkobling til spillets server og virker bare på <a href="https://tidsdykk.no/#lag">tidsdykk.no</a>. Her finnes ingen demo med oppdiktede spillere.'
@@ -13709,7 +13761,7 @@ const duOther=(s,id)=>id===s.a?s.b:s.a;
 const duRaw=(s,id)=>(id===s.a?s.a_name:s.b_name)||'Motstanderen',duNm=(s,id)=>esc(duRaw(s,id));
 function duScore(s){const R={};for(const id of [s.a,s.b])if(id)R[id]={pts:0,rows:[],n:0,best:null,rs:[0,0,0]};
   for(const x of s.answers){const r=R[x.u];if(!r)continue;r.pts+=x.p;r.n++;r.rs[(x.r||1)-1]+=x.p;r.rows.push({i:x.n,pts:x.p});if(!r.best||x.p>r.best.p)r.best=x}return{R}}
-const duDepth=p=>p/2;   // dybden i jordprofilet: 5000 poeng = bunnen
+const duDepth=p=>p*MAXP/5000;   // dybden i jordprofilet: 5000 poeng = bunnen
 function duProfile(s,dig){const P=[s.a,s.b].filter(Boolean).map(id=>({id,name:id===s.a?s.a_name:s.b_name||'',away:id===s.a?s.a_away:s.b_away}));
   const sc=duScore(s);gtProfile({players:P,qids:Array(10),state:'duel',idx:s.answers.length-1,me:s.me},sc,dig);
   const act=s.state==='play'&&duLeft()<=DUSECS+.5?s.turn:null,last=s.answers[s.answers.length-1];
