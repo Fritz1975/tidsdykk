@@ -137,11 +137,7 @@ form.ans input{flex:1 1 200px;min-height:56px;font-size:19px;padding:0 14px;bord
 .fb{margin-top:14px;border-top:2px dashed var(--line);padding-top:14px}
 .fb .row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:8px}
 .pts{font-size:40px;font-weight:900;font-stretch:70%;line-height:1}
-.digline{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:color-mix(in srgb,var(--ink) 7%,transparent);border-radius:10px;padding:8px 12px;margin:8px 0 12px;font-weight:600}
-.digline .hand{font-size:22px;color:var(--acc)}
 .note{border-left:4px solid var(--gold);padding:6px 12px;background:color-mix(in srgb,var(--gold) 10%,transparent);border-radius:0 8px 8px 0;font-size:15px;margin:10px 0}
-.sg{margin-top:12px;border:2px solid var(--acc);border-radius:12px;padding:12px 14px;background:var(--bg)}.sg p{margin:0 0 10px}.sg p:first-child{font-size:19px}.sgb{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}.sgb .btn{flex:1 1 150px}
-.sg .bar{height:4px;background:var(--acc);border-radius:2px;margin:0 0 10px;animation:bar linear forwards}@keyframes bar{to{width:0}}
 .step{margin:28px 0 10px}html{scroll-padding-top:72px}
 .daily{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;background:var(--band);color:var(--band-ink);border:0}.daily h3{margin:2px 0 4px}
 .cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:10px}
@@ -167,8 +163,6 @@ form.ans input{flex:1 1 200px;min-height:56px;font-size:19px;padding:0 14px;bord
 .slots svg{width:70%;height:70%}
 .slots div.empty{background:#5b3a1f99;border:1.5px dashed #fff4dc44}
 .box p{margin:8px 2px 0;font-size:14px}
-.sharecard{background:var(--band);color:var(--band-ink);border-radius:16px;padding:18px}
-.sharecard .sqs{display:flex;gap:6px;margin:10px 0}.sharecard .sq{width:30px;height:30px;border-radius:7px}
 .qlist{display:grid;gap:10px;margin-top:18px}
 .qlist .card{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:start}.qlist .pts{font-size:26px}
 @media(max-width:600px){.qlist .card{grid-template-columns:auto minmax(0,1fr)}.qlist .card .pts{grid-column:2}}
@@ -483,8 +477,8 @@ nav a.navacc{margin-left:6px;background:var(--acc);color:#fff;opacity:1;font-wei
 .ladder span{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:4px;font-weight:800;font-size:14px;color:color-mix(in srgb,var(--ink) 55%,transparent);font-variant-numeric:tabular-nums}
 .ladder i{width:12px;height:12px;border-radius:50%;background:color-mix(in srgb,var(--ink) 25%,var(--bg))}
 .ladder .on{color:#2f7a52}.ladder .on i{background:#2f7a52}.ladder .cur i{width:18px;height:18px;margin-top:-3px;border:3px solid #2f7a52;background:var(--bg);box-shadow:inset 0 0 0 3px var(--bg),inset 0 0 0 9px #2f7a52}
-.fb.cnt .stamp,.fb.cnt .tierl,.fb.cnt .digline,.fb.cnt>p{opacity:0}
-.fb.cntd .stamp{animation:stampin .4s cubic-bezier(.3,1.6,.5,1)}.fb.cntd .tierl,.fb.cntd .digline,.fb.cntd>p{animation:fadein .45s ease-out both}.fb .pts{transform-origin:left center}.fb.cntd .pts{animation:ptspop .55s cubic-bezier(.3,1.6,.5,1)}
+.fb.cnt .stamp,.fb.cnt .tierl,.fb.cnt>p{opacity:0}
+.fb.cntd .stamp{animation:stampin .4s cubic-bezier(.3,1.6,.5,1)}.fb.cntd .tierl,.fb.cntd>p{animation:fadein .45s ease-out both}.fb .pts{transform-origin:left center}.fb.cntd .pts{animation:ptspop .55s cubic-bezier(.3,1.6,.5,1)}
 .fb.cnt .ladder .on i{animation:dotpop .3s cubic-bezier(.3,1.6,.5,1)}.fb .pts{font-variant-numeric:tabular-nums;display:inline-block}
 @keyframes stampin{from{opacity:0;transform:scale(1.6) rotate(-10deg)}}@keyframes ptspop{40%{transform:scale(1.3)}}@keyframes dotpop{50%{transform:scale(1.7)}}@keyframes fadein{from{opacity:0}}
 #qpane{transition:opacity .35s,transform .35s}body.digmo #qpane{opacity:0;transform:translateY(-24px);pointer-events:none}
@@ -567,6 +561,33 @@ nav.top{margin-left:12px;flex:none}nav.top a{padding:8px 14px;transition:backgro
  #v-hjem .xbtns .btn{flex:1 1 auto}#v-hjem .xword{font-size:clamp(44px,14vw,64px)}}
 /* under quiz: ingen menyer, bare spillet */
 body:is([data-v=spill],:has(#gt-ring),:has(.duhud)) :is(header,.tabbar){display:none!important}
+/* Samme spillopplevelse som Dypdykk: svarlinje, resultatkort, dialoger og velkomst */
+.okline{display:flex;gap:6px 10px;align-items:center;flex-wrap:wrap;font-size:19px}.okline .pts{margin-left:auto;font-size:32px}
+.okmark{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#2f7a52;color:#fff;font-weight:900;flex:none}.okmark.no{background:color-mix(in srgb,var(--ink) 30%,var(--bg))}
+.tb{display:inline-block;font-size:13px;font-weight:800;line-height:1.3;padding:3px 10px;border-radius:99px;color:light-dark(#fff,#1a1208);background:color-mix(in srgb,var(--c) 80%,light-dark(#000,#fff));white-space:nowrap}.tb.t-gull{color:#241a00;background:var(--c)}
+.fb.cnt .okline>:not(.pts,.okmark){opacity:0}.fb.cntd .okline>:not(.pts){animation:fadein .45s ease-out both}
+.fb>p{margin:0 0 10px}.misst .btn{min-height:44px;padding:0 14px;margin:8px 6px 0 0}.misst .btn.und{margin:0 0 0 8px;min-height:38px}
+.hact[hidden]{display:none!important}.pnote{margin:0;max-width:none;padding:8px 14px;border-radius:12px;background:color-mix(in srgb,var(--card) 80%,transparent)}
+.rtop{display:flex;gap:18px;align-items:center;flex-wrap:wrap}.rtop>div:first-child{flex:1 1 240px}.rtop .btn{flex:1 1 200px}.rtop p{margin:0}
+.gmini{width:16px;height:96px;border-radius:9px;flex:none;position:relative}.gmini i{position:absolute;left:-4px;right:-4px;top:0;border-bottom:4px solid var(--acc)}
+.rescol h2{margin:30px 0 10px;font-size:clamp(24px,4vw,32px)}.rescol .wpanel{padding:0;margin:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+:is(.rescol,.dlg) .lboard :is(.thead>div,.you){display:none}
+.kpi{display:grid;gap:10px;grid-template-columns:1fr 1fr;margin-top:16px}.kpi div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}.kpi b{display:block;font-size:24px;line-height:1.15;font-stretch:75%;overflow-wrap:break-word}.kpi b.kt{font-size:18px}
+.rban{padding:12px 16px;border-radius:12px;font-weight:700;margin:14px 0 0;background:color-mix(in srgb,var(--gold) 20%,transparent);border:1px solid var(--gold)}
+.qrow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}.qrow .num{font-weight:900;color:var(--mut)}.qrow .p{font-weight:900;font-size:20px;white-space:nowrap}.qrow p{margin:4px 0 0}.qrow .btn{min-height:44px;padding:0 14px;font-size:14px;margin:6px 6px 0 0}
+.sumb{padding:14px 16px;border-radius:14px;margin:0 0 14px;background:color-mix(in srgb,var(--acc) 12%,transparent)}.sumb p{margin:0 0 4px}.sumb p:first-child{font-weight:800;font-size:18px}
+.rbtn{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.arch-f{display:grid;gap:8px}.arch-f :is(input,select){width:100%;min-height:50px;font-size:16px;padding:0 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+.archl{list-style:none;padding:0;margin:10px 0 0;max-height:420px;overflow:auto}.archl li{padding:9px 2px;border-bottom:1px solid var(--line)}
+.igjen{max-width:430px;margin:0 0 16px;padding:12px 16px;border-radius:14px;background:color-mix(in srgb,var(--bg) 78%,transparent);border:1px solid var(--gold)}.igjen b{display:block;font-size:18px}
+dialog.dlg{border:0;padding:20px 22px 24px;width:min(680px,calc(100% - 20px));max-height:calc(100dvh - 24px);border-radius:22px;background:var(--bg);color:var(--ink);box-shadow:0 30px 80px -20px #000;overflow:auto}dialog.dlg[open]{animation:authin .28s cubic-bezier(.2,.9,.3,1.1)}
+dialog.dlg::backdrop{background:#0b0f26b3}.dlg .dx{float:right;min-height:40px;padding:0 14px;margin-left:10px}.dlg .dhead{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}.dlg h2{margin:0;font-size:28px}.dlg .dhead .btn{min-height:40px;padding:0 14px}.dlg .wpanel{padding:0;margin:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+dialog.dlg.welcome{width:min(460px,calc(100% - 24px));padding:0 24px 20px;text-align:center}.welcome .dx{position:absolute;right:12px;top:12px;margin:0;background:var(--bg)}
+.wsea{margin:0 -24px;height:170px}.wsea svg{display:block;width:100%;height:100%}.welcome h2{margin:16px 0 6px}.wlead{margin:0 auto}
+.wtier{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:16px 0;padding:0}.wtier li{display:grid;gap:2px;align-content:center;border-radius:12px;padding:10px 4px;font-size:12.5px;font-weight:700;line-height:1.2;white-space:normal}.wtier b{font-size:18px;font-weight:900;font-stretch:80%}
+.wfacts{list-style:none;margin:0 0 16px;padding:0;text-align:left;display:grid;gap:7px}.wfacts li{padding-left:24px;position:relative}.wfacts li::before{content:"";position:absolute;left:4px;top:.45em;width:10px;height:10px;border-radius:3px;background:var(--acc)}
+.welcome .btn.pri{width:100%}.wnote{margin:12px 0 0;font-size:13px;line-height:1.35}
+@media(max-width:440px){.ans{flex-wrap:nowrap}.ans input{flex:1 1 0;min-width:0;padding:0 12px}.ans .btn{padding:0 16px}.stage.full .qcard{padding:16px}dialog.dlg.welcome{padding:0 16px 14px}.wsea{margin:0 -16px;height:112px}.welcome h2{font-size:24px;margin-top:10px}.wlead,.wfacts{font-size:15px;line-height:1.35}.wtier{gap:6px;margin:12px 0}.wtier li{padding:8px 2px;font-size:11.5px}.wtier b{font-size:16px}.wfacts{gap:5px;margin-bottom:12px}.wnote{margin-top:10px}.rescol{padding:18px 16px}.qrow{padding:12px;gap:9px}}
+@media(prefers-reduced-motion:reduce){dialog.dlg[open]{animation:none}}
 </style>
 </head>
 <body>
@@ -612,8 +633,9 @@ document.getElementById('tgrav').onclick=e=>{e.preventDefault();document.getElem
    <div class="xtext">
     <span class="xtag" id="h-tag">Dagens utgravning</span>
     <h1 class="xh xword">Tidsdykk</h1><p class="xslogan">Fem spørsmål. Hvor dypt graver du?</p>
-    <p class="xlead">Hvert spørsmål har mange riktige svar. Finn de sjeldneste, og grav deg dypere gjennom historien. <span class="xfelt">Dagens felt: <b id="h-theme"></b></span></p>
-    <div class="xbtns"><button class="btn pri big xgo" id="start-daily">Start dagens utgravning</button><a class="btn xsec" href="#utforsk">Velg tema</a></div>
+    <div class="igjen" id="h-igjen" hidden></div>
+    <p class="xlead" id="h-lead">Hvert spørsmål har mange riktige svar. Finn de sjeldneste, og grav deg dypere gjennom historien. <span class="xfelt">Dagens felt: <b id="h-theme"></b></span></p>
+    <div class="xbtns"><button class="btn pri big xgo" id="start-daily">Start dagens utgravning</button><a class="btn xsec" id="h-tema" href="#utforsk">Velg tema</a><button class="btn xsec" id="h-inv" hidden>Inviter en venn</button></div>
     <p class="xlinks"><a href="#lag">Grav med venner</a> · <a href="#duell">Graveduell</a></p>
     <p class="small xsub hact" id="h-act" hidden></p>
     <div class="xbadges" id="h-badges"></div>
@@ -676,7 +698,7 @@ document.getElementById('tgrav').onclick=e=>{e.preventDefault();document.getElem
   <h3>Hvordan svarene vurderes</h3>
   <dl>
     <dt><b>Fasit på forhånd</b></dt><dd>Alle godkjente svar, forklaringer og andeler ligger lagret før runden starter. Ingenting finnes på underveis.</dd>
-    <dt><b>Stavehjelp</b></dt><dd>Ser svaret ut som en skrivefeil av ett bestemt godkjent svar, spør vi: «Mente du Amundsen?» Velg <i>Bruk rettingen</i> (Enter) eller <i>Behold svaret</i>. Du kan angre en retting før den låses. Vi retter aldri automatisk, og klokka går mens du velger. Går tiden ut, vurderes svaret slik det er skrevet.</dd>
+    <dt><b>Stavehjelp</b></dt><dd>Ser svaret ut som en skrivefeil av ett bestemt godkjent svar, retter vi det og viser rettingen i 2,5 sekunder. Trykk <i>Angre</i> hvis du mente noe annet. Klokka går hele tiden.</dd>
     <dt><b>Språk og bøyning</b></dt><dd>Columbus, Colón og Kolumbus er samme mann. «Franske revolusjonen» og «Den franske revolusjon» likeså.</dd>
     <dt><b>Årstall</b></dt><dd>Må stemme helt.</dd>
     <dt><b>Ikke i fasiten?</b></dt><dd>Ingen straff – prøv igjen med en gang. Det eneste du kan tape på, er at tiden går ut. Fasiten kan mangle riktige svar – trykk «Meld det inn», så havner svaret i en liste under Arkiv som du kan sende videre.</dd>
@@ -12403,6 +12425,10 @@ function rHome(){homeAct();{const a=activeRun(),el=$('#h-res');el.hidden=!a||a.k
   const tomorrow=DAILY.some(d=>d.d===dayAdd(todayKey,1));
   if($('#h-date'))$('#h-date').textContent=`Utgravning nr. ${today.n} · ${dlabel(today.d)}`+(today.d!==todayKey?' (demorunde)':'')+(tomorrow?' · Nytt felt åpner ved midnatt':'');
   {const a=activeRun();$('#start-daily').textContent=res?'Se dagens utgravning':a?.kind==='daily'?`Fortsett dagens utgravning · ${a.i+1} av ${runDef(a).qs.length}`:'Start dagens utgravning'}
+  // Spilt i dag: samme hilsen og knapper som i Dypdykk
+  $('#h-lead').hidden=$('#h-tema').hidden=!!res;$('#h-igjen').hidden=$('#h-inv').hidden=!res;
+  if(res)$('#h-igjen').innerHTML=`<b>Bra gravd!${tomorrow?' Vi ses i morgen?':''}</b><span>${tomorrow?`Fem nye spørsmål venter ved midnatt. ${k.n?`Grav da også, så har du ${k.n+1} dager på rad.`:'Hvor dypt kommer du da?'}`:'Du kan grave videre i et av temaene.'}</span>`;
+  if(!st.get('seenRules')&&!RECOV&&location.hash!=='#logginn'&&!document.querySelector('dialog[open]'))welcome();
   $('#h-badges').innerHTML=[k.n?`<span class="xb">🔥 ${k.n} ${k.n===1?'dags':'dagers'} streak</span>`:'',
     res?`<span class="xb">⛏ I dag: ${depthTxt(res.total)}</span>`:'',best?`<span class="xb">Dypeste graving: ${depthTxt(best)}</span>`:''].join('');
   $('#xscene').innerHTML=heroSVG(MOB.matches,def,res);
@@ -12420,7 +12446,8 @@ function rHome(){homeAct();{const a=activeRun(),el=$('#h-res');el.hidden=!a||a.k
 MOB.addEventListener('change',()=>{if(S.view==='hjem')rHome();if(document.body.classList.contains('world')){ensureMap();if(S.view==='utforsk')rUtforsk()}});
 {const b=$('#start-daily'),h=$('#xhero'),on=()=>h.classList.add('lift'),off=()=>h.classList.remove('lift');
  b.addEventListener('pointerenter',on);b.addEventListener('pointerleave',off);b.addEventListener('focus',on);b.addEventListener('blur',off);}
-$('#start-daily').onclick=()=>{const go=()=>{if(resume())return;const res=st.get('res',{})['daily:'+today.d];if(res?.run){S.run=res.run;show('resultat')}else start('daily',today.d)};
+$('#h-inv').onclick=invite;
+$('#start-daily').onclick=()=>{if(st.get('res',{})['daily:'+today.d])return showToday();const go=()=>{if(!resume())start('daily',today.d)};
   if(RM||S.view!=='hjem')return go();
   // kameraet glir inn mot Ylva, landskapet tones over i neste skjerm
   const h=$('#xhero'),sc=$('#xscene'),y=h.querySelector('.xylva'),r=y.getBoundingClientRect(),R=h.getBoundingClientRect();
@@ -12431,29 +12458,50 @@ $('#start-daily').onclick=()=>{const go=()=>{if(resume())return;const res=st.get
   h.classList.remove('lift');h.classList.add('digging');xdust();void sc.offsetWidth;h.classList.add('zoomin');
   setTimeout(()=>{go();h.classList.remove('digging','zooming','zoomin');sc.style.transformOrigin=''},820)};
 
+/* ---------- DIALOGER: velkomst og «Se dagens utgravning» ---------- */
+function dlg(html,label,cls=''){document.querySelectorAll('.dlg').forEach(d=>d.close());
+  const d=document.createElement('dialog');d.className='dlg '+cls;d.setAttribute('aria-label',label);d.innerHTML=`<button class="btn dx">Lukk</button>${html}`;
+  const shut=()=>d.close();d.querySelector('.dx').onclick=shut;d.onclick=e=>{if(e.target===d)shut()};addEventListener('hashchange',shut);
+  d.addEventListener('close',()=>{removeEventListener('hashchange',shut);d.remove()});
+  document.body.append(d);d.showModal();return d}
+function welcome(){
+  const bands=LAYERS.slice(0,5).map((l,i)=>`<rect y="${92+i*17}" width="460" height="18" fill="${l.c}"/><rect y="${92+i*17}" width="460" height="18" fill="url(#p-${l.pat})"/>`).join('');
+  const d=dlg(`<div class="wsea" aria-hidden="true"><svg viewBox="0 0 460 170" preserveAspectRatio="xMidYMid slice"><rect width="460" height="100" style="fill:var(--xs1)"/><circle cx="88" cy="40" r="17" style="fill:var(--xsun)"/>${bands}
+    <path d="M186 92h88v42h-88z" fill="#0a0603" opacity=".6"/><g transform="translate(222 134) scale(1.35)"><g class="arch">${ARCH}</g></g>
+    ${[[1,60,128],[3,120,152],[4,330,122],[5,398,150]].map(([i,x,y])=>`<g transform="translate(${x} ${y})">${SH[FINDS[i][1][1]](FINDS[i][1][2])}</g>`).join('')}</svg></div>
+   <h2>Velkommen til Tidsdykk</h2><p class="wlead">Hvert spørsmål har mange riktige svar. Jo færre som kommer på ditt, desto dypere graver du.</p>
+   <ul class="wtier">${LADDER.map(t=>`<li class="tb t-${t}" style="--c:var(--t-${t})"><b>${TIER[t].p} p</b><span>${TIER[t].n.replace('Dagens g','G')}</span></li>`).join('')}</ul>
+   <ul class="wfacts"><li><b>5 spørsmål</b> om dagen, 25 sekunder på hvert</li><li><b>Prøv igjen</b> så mye du vil, du taper bare tid</li><li><b>Skrivefeil</b> rettes for deg, og du kan angre</li></ul>
+   <button class="btn pri big" id="w-ok">Kom i gang</button>
+   <p class="small muted wnote">Maks er ${fmt(MAXSCORE)} poeng. En utgravning på nøyaktig ${fmt(MAXSCORE)} lagres i journalen, men vises ikke på topplisten.</p>`,'Velkommen','welcome');
+  d.addEventListener('close',()=>st.set('seenRules',1));$('#w-ok').onclick=()=>d.close();$('#w-ok').focus({preventScroll:true})}
+function showToday(){
+  const res=st.get('res',{})['daily:'+today.d],r=res.run;$('#result').innerHTML=$('#tl-body').innerHTML='';   // #board skal bare finnes ett sted
+  const d=dlg(`<div class="dhead"><h2>Dagens utgravning</h2><a class="btn" href="${CONTACT}" target="_blank" rel="noopener">Kontakt oss</a></div><p class="muted" style="margin:6px 0 0">${esc(today.theme)} · ${dlabel(today.d)}</p>
+   <div class="bigscore" style="font-size:56px;margin-top:14px">${depthTxt(res.total)}</div><p class="muted">${layerAt(res.total).n} · ${fmt(res.total)} poeng</p>
+   <div id="board"></div>${r?.ans?.length?`<h3 style="margin-top:24px">Dine svar</h3><div class="qlist">${answersHTML(r)}</div>`:''}
+   <button class="btn pri big" id="t-again" style="width:100%;margin-top:18px">Spill på nytt (øving)</button><p class="small muted" style="text-align:center;margin:8px auto 0">Et nytt forsøk teller ikke – resultatet ditt over står.</p>`,'Dagens utgravning');
+  rBoard();bindAnswers(d,r);$('#t-again').onclick=()=>{d.close();start('daily',today.d)}}
+// Samme kontaktskjema som Dypdykk: meldingene havner i samme innboks
+const CONTACT='https://dypdykk.no/#kontakt';
+async function invite(e){const b=e.currentTarget;
+  try{await navigator.clipboard.writeText('https://tidsdykk.no/')}catch{return toast('Kopiering ble ikke tillatt her. Adressen er tidsdykk.no')}
+  b.style.minWidth=b.offsetWidth+'px';b.textContent='Lenke kopiert';b.setAttribute('aria-live','polite');clearTimeout(b.t);b.t=setTimeout(()=>{b.textContent='Inviter en venn'},3000)}
+
 /* ---------- SPILL ---------- */
 // En påbegynt runde lagres i nettleseren, så oppdatering, tilbakeknapp eller lukket fane ikke nullstiller svar, tid eller poeng
-function saveRun(){const r=S.run;if(r&&r.phase==='q'&&timer&&r.end)r.left=Math.max(0,(r.end-Date.now())/1000);st.set('active',r&&!r.done?{...r,sg:null}:null)}
+function saveRun(){const r=S.run;if(r&&r.phase==='q'&&timer&&r.end&&!r.notime)r.left=Math.max(0,(r.end-Date.now())/1000);st.set('active',r&&!r.done?{...r,sg:null}:null)}
 function activeRun(){const a=S.run&&!S.run.done?S.run:st.get('active',null);if(!a||a.done)return null;
   try{if(!runDef(a).qs.every(id=>Q[id]))return null}catch{return null}
   if(a.kind==='daily'&&(a.key!==today.d||st.get('res',{})['daily:'+a.key]))return null;return a}
-function resume(){const a=activeRun();if(!a)return false;const back=S.view!=='spill';S.run=a;show('spill');if(back&&a.phase==='q')toast(`Velkommen tilbake – klokka sto stille på ${Math.ceil(a.left)} s mens du var borte`);return true}
-function start(kind,key){const ids=runDef({kind,key}).qs;if(bankIds(ids).some(b=>!Object.values(Q).find(q=>q.bank===b)?.loaded)){toast('Henter svarbanken …');return needQs(ids).then(()=>start(kind,key)).catch(()=>toast('Fikk ikke hentet svarbanken. Sjekk nettet og prøv igjen.'))}if(kind==='daily'){const a=activeRun();if(a&&a.kind==='daily'&&a.key===key&&resume())return}S.run={kind,key,t0:Date.now(),i:0,ans:[],pts:0,finds:[],phase:st.get('seenRules')?'q':'intro',left:SECS};S.run.qs=runDef(S.run).qs;saveRun();if(kind==='daily')BACKEND?.started(key).catch(()=>{});show('spill')}
-// Hvorfor svaret fikk poengene sine. Sjeldenheten er et fast redaksjonelt anslag til det finnes nok spillerdata.
-function ptsWhy(qo,a,A){const t=TIER[A.tier]?.n||'';
-  const why=qo.bank?`${esc(a.name)} er ${a.rankTxt} av ${fmt(qo.uniq)} godkjente svar, målt i hvor mange språk det finnes Wikipedia-artikkel på.`
-    :a===gold(qo)?'Det sjeldneste godkjente svaret i svarbanken.':`Rundt ${a.pct<1?'under 1':a.pct} % ventes å svare dette.`;
-  return `<p class="small muted" style="margin:0 0 6px"><b>${A.pts} poeng – ${esc(t.toLowerCase())}:</b> ${why} Redaksjonelt anslag, fast gjennom hele runden, til det finnes nok spillerdata.${a.st==='kandidat'?' <b>Foreløpig godkjent:</b> svaret er en kandidat som ikke er kontrollert ennå.':''}</p>`}
+function resume(){const a=activeRun();if(!a)return false;const back=S.view!=='spill';S.run=a;show('spill');if(back&&a.phase==='q'&&!a.notime)toast(`Velkommen tilbake – klokka sto stille på ${Math.ceil(a.left)} s mens du var borte`);return true}
+function start(kind,key,notime){const ids=runDef({kind,key}).qs;if(bankIds(ids).some(b=>!Object.values(Q).find(q=>q.bank===b)?.loaded)){toast('Henter svarbanken …');return needQs(ids).then(()=>start(kind,key,notime)).catch(()=>toast('Fikk ikke hentet svarbanken. Sjekk nettet og prøv igjen.'))}if(kind==='daily'){const a=activeRun();if(a&&a.kind==='daily'&&a.key===key&&resume())return}S.run={kind,key,t0:Date.now(),i:0,ans:[],pts:0,finds:[],phase:'q',left:SECS,notime:!!notime};S.run.qs=runDef(S.run).qs;saveRun();if(kind==='daily')BACKEND?.started(key).catch(()=>{});show('spill')}
 function stopTimer(){clearInterval(timer);timer=null}
 const scaleHTML=()=>`<div class="scale">${['vanlig','mindre','sjelden','gull'].map(k=>`<div>${sq(k)}<span><b>${TIER[k].n}</b><br><span class="small muted">${{vanlig:'15 % eller flere svarte det samme',mindre:'5–14 % svarte det samme',sjelden:'Under 5 % svarte det samme',gull:'Det sjeldneste godkjente svaret på spørsmålet'}[k]} · ${DIGTXT[k].toLowerCase()}</span></span><b>${TIER[k].p} p</b></div>`).join('')}</div>`;
 function gauge(){const r=S.run,l=layerAt(r.pts);$('#gauge').innerHTML=`<span><span class="small muted">Dybde</span><br><b>${depthTxt(r.pts)}</b></span><span style="text-align:center"><span class="small muted">Lag</span><br><b>${l.n}</b> <span class="small muted">${l.p}</span></span><span style="text-align:right"><span class="small muted">Funn</span><br><b>${r.finds.length}</b></span>`}
 function rPlay(){
   const r=S.run;if(!r)return show('hjem');const el=$('#play');
-  if(r.phase==='intro'){el.innerHTML=`<div style="max-width:760px;margin:0 auto"><span class="stamp">Før du graver</span><h2 style="margin-top:16px">Poeng blir dybde</h2>
-    <p>Alle spørsmålene har mange riktige svar. Jo færre andre spillere som valgte det samme svaret, desto flere poeng – og desto dypere graver Ylva.</p>${scaleHTML()}
-    <p><b>Sjeldent betyr sjeldent blant spillerne – ikke mindre viktig i historien.</b> Til det finnes nok spillerdata, er sjeldenheten et fast redaksjonelt anslag – i de store svarbankene ut fra hvor kjent svaret er. Ved skrivefeil spør vi «Mente du …?» før svaret låses. Du har 25 sekunder per spørsmål. Feil svar gir ingen straff – prøv igjen så mange ganger du vil.</p>
-    <div class="gobar"><button class="btn pri big" id="go">Ta fram spaden</button></div></div>`;
-    $('#go').onclick=()=>{st.set('seenRules',1);r.phase='q';r.left=SECS;rPlay()};$('#go').focus();return}
+  if(r.phase==='intro')r.phase='q';   // runder lagret før velkomstkortet kom
   const id=r.kind+r.key+r.t0;
   if($('#pit')?.dataset.run!==id){el.innerHTML=`<div class="stage full"><div class="pit full" id="pit"></div><div class="playcol"><div id="qpane"${S.match?' class="in"':''}></div><div class="gauge" id="gauge"></div></div></div>`;buildPit($('#pit'),r.pts,r.finds);$('#pit').dataset.run=id;
     // fra forsiden: start der zoomen slapp (samme skala og plass for Ylva), og trekk kameraet rolig tilbake
@@ -12461,58 +12509,48 @@ function rPlay(){
   gauge();
   const def=runDef(r),qo=Q[def.qs[r.i]],N=def.qs.length;
   $('#qpane').innerHTML=`<div class="prog"><b>Spørsmål ${r.i+1} av ${N}</b><div class="dots" aria-hidden="true">${def.qs.map((_,i)=>`<i class="${i<=r.i?'done':''}"></i><b class="${i<r.i?'done':i===r.i?'cur':''}"></b>`).join('')}</div><span class="small muted">${fmt(r.pts)} p</span></div>
-   <div class="qcard"><div class="qtop"><div>${def.lvl?`<span class="tag">${bars(LV[def.lvl].b)} ${LV[def.lvl].n}</span>`:''}<span class="tag">${esc(qo.tag)}</span><span class="tag">${esc(qo.era)}</span><span class="tag">${esc(qo.region)}</span>
-   <h2 class="qtext">${esc(qo.q)}</h2><p class="small muted" style="margin:0">Svar med: ${esc(qo.type)}</p></div>
-   <div class="ring" id="ring" role="timer" aria-label="Sekunder igjen"><span id="secs">${Math.ceil(r.left)}</span></div></div><div id="qbody"></div></div>
-   <p class="small muted" style="margin-top:10px">${esc(def.label)}</p>`;
+   <div class="qcard"><div class="qtop"><div>${def.lvl?`<span class="tag">${bars(LV[def.lvl].b)} ${LV[def.lvl].n}</span>`:''}<span class="tag">${esc(qo.tag)}</span>${r.notime?'<span class="tag">Uten tidspress</span>':''}
+   <h2 class="qtext">${esc(qo.q)}</h2><p class="small muted" style="margin:0">Svar med: ${esc(qo.type)} · ${esc(qo.era)} · ${esc(qo.region)}</p></div>
+   <div class="ring" id="ring" role="timer" aria-label="Sekunder igjen"${r.notime?' hidden':''}><span id="secs">${Math.ceil(r.left)}</span></div></div><div id="qbody"></div></div>
+   <p class="small muted pnote">${esc(def.label)}${practice(r)?' · øving, teller ikke på topplisten':''}</p>`;
   r.phase==='q'?askBody():fbBody();saveRun();
 }
+// Øving: uten tidspress, eller et nytt forsøk på en dagsrunde som alt er fullført
+const practice=r=>r.notime||r.kind==='daily'&&!!st.get('res',{})['daily:'+r.key]&&st.get('res',{})['daily:'+r.key].run?.t0!==r.t0;
 const curQ=()=>Q[runDef(S.run).qs[S.run.i]];
 function askBody(){
   const r=S.run;$('#qbody').innerHTML=`<form class="ans" id="ans" autocomplete="off"><label for="answer" style="position:absolute;left:-9999px">Ditt svar</label>
     <input id="answer" type="text" inputmode="text" placeholder="Skriv svaret ditt …" maxlength="80" enterkeyhint="send" autocapitalize="off" autocorrect="off" spellcheck="false"><button class="btn pri" id="dig-btn" style="min-height:56px">Grav!</button></form><div id="sg"></div><div id="miss" aria-live="polite"></div>`;
   drawMiss();
-  const inp=$('#answer');inp.value=r.sg?(r.sg.stage==='used'?r.sg.name:r.sg.orig):r.draft||'';inp.oninput=()=>{r.draft=inp.value;saveRun()};
-  $('#ans').onsubmit=e=>{e.preventDefault();if(r.sg)return;const text=inp.value;if(!text.trim()){inp.focus();return}
-    const j=judge(curQ(),text);if(j?.fuzzy){r.sg={orig:text,name:j.a.name,stage:'ask'};drawSg()}else submit(text,false,j)};
+  const inp=$('#answer');inp.value=r.sg?r.sg.name:r.draft||'';inp.oninput=()=>{r.draft=inp.value;saveRun()};
+  $('#ans').onsubmit=e=>{e.preventDefault();if(r.sg)return lockIn();const text=inp.value;if(!text.trim()){inp.focus();return}
+    const j=judge(curQ(),text);if(j?.fuzzy){r.lastMiss=null;r.sg={orig:text.trim(),name:j.a.name,until:Date.now()+2500};drawMiss();drawSg()}else submit(text,false,j)};
   drawSg();
   stopTimer();r.end=Date.now()+r.left*1000;
-  const tick=()=>{r.left=Math.max(0,(r.end-Date.now())/1000);const ring=$('#ring');if(!ring)return stopTimer();ring.style.setProperty('--p',r.left/SECS);ring.classList.toggle('low',r.left<=5);$('#secs').textContent=Math.ceil(r.left);
-    if(r.left<=0)lockIn(true);else if(r.sg?.stage==='used'&&Date.now()>=r.sg.until)lockIn()};
+  const tick=()=>{if(!r.notime)r.left=Math.max(0,(r.end-Date.now())/1000);const ring=$('#ring');if(!ring)return stopTimer();ring.style.setProperty('--p',r.left/SECS);ring.classList.toggle('low',r.left<=5);$('#secs').textContent=Math.ceil(r.left);
+    if(r.left<=0)lockIn(true);else if(r.sg&&Date.now()>=r.sg.until)lockIn()};
   tick();timer=setInterval(tick,100);
 }
-/* stavehjelp: spør før retting, klokka går hele tiden */
+/* Stavehjelp som i Dypdykk: en sikker retting vises i 2,5 sekunder og kan angres. Klokka går hele tiden */
 function drawSg(){
-  const r=S.run,sg=r.sg,el=$('#sg'),inp=$('#answer');inp.readOnly=!!sg;$('#dig-btn').hidden=!!sg;
+  const r=S.run,sg=r.sg,el=$('#sg'),inp=$('#answer');inp.readOnly=!!sg;
   if(!sg){el.innerHTML='';inp.focus({preventScroll:true});return}
-  sg.t=Date.now();const soon=e=>e.detail===0&&Date.now()-sg.t<300; // svelg Enter-trykket som åpnet boksen
-  if(sg.stage==='ask'){
-    el.innerHTML=`<div class="sg" role="group" aria-labelledby="sg-q"><p id="sg-q">Mente du <b>${esc(sg.name)}</b>?</p>
-      <div class="sgb"><button class="btn pri" id="sg-use">Bruk rettingen</button><button class="btn" id="sg-keep">Behold «${esc(sg.orig.trim())}»</button></div>
-      <p class="small muted">Enter bruker rettingen. Esc lar deg skrive selv. Klokka går.</p></div>`;
-    $('#sg-use').onclick=e=>{if(soon(e))return;sg.stage='used';sg.until=Date.now()+2500;inp.value=sg.name;drawSg()};
-    $('#sg-keep').onclick=e=>{if(!soon(e))lockIn(false,true)};
-    el.onkeydown=e=>{if(e.key==='Escape'){r.sg=null;drawSg()}};
-    $('#sg-use').focus({preventScroll:true});
-  }else{
-    el.innerHTML=`<div class="sg"><p>Rettet til <b>${esc(sg.name)}</b>. Låses om et øyeblikk.</p><div class="bar" style="animation-duration:${Math.max(0,sg.until-Date.now())}ms"></div>
-      <div class="sgb"><button class="btn pri" id="sg-send">Grav nå</button><button class="btn" id="sg-undo">Angre retting</button></div></div>`;
-    $('#sg-send').onclick=e=>{if(!soon(e))lockIn()};$('#sg-undo').onclick=()=>lockIn(false,true);el.onkeydown=null;
-    $('#sg-send').focus({preventScroll:true});
-  }
+  inp.value=sg.name;
+  el.innerHTML=`<p class="misst" role="status">Vi rettet «${esc(sg.orig)}» til <b>«${esc(sg.name)}»</b>. <button type="button" class="btn und" id="sg-undo">Angre</button></p>`;
+  $('#sg-undo').onclick=()=>{r.sg=null;r.draft=inp.value=sg.orig;drawSg();el.innerHTML='<p class="misst" role="status">Rettingen er angret. Klokka går.</p>';inp.select()};
 }
-function lockIn(timeout,keep){
-  if(curQ().bank&&!curQ().loaded){toast('Henter svarbanken …');return loadBank(curQ().bank).then(()=>lockIn(timeout,keep)).catch(()=>toast('Fikk ikke hentet svarbanken. Sjekk nettet og prøv igjen.'))}
+function lockIn(timeout){
+  if(curQ().bank&&!curQ().loaded){toast('Henter svarbanken …');return loadBank(curQ().bank).then(()=>lockIn(timeout)).catch(()=>toast('Fikk ikke hentet svarbanken. Sjekk nettet og prøv igjen.'))}
   const r=S.run,qo=curQ(),sg=r.sg;r.sg=null;
-  if(sg?.stage==='used'&&!keep)return submit(sg.orig,timeout,{a:qo.a.find(x=>x.name===sg.name),exact:false},true);
-  const text=sg?sg.orig:($('#answer')?.value||'');submit(text,timeout,judge(qo,text,true),false,!!sg);
+  if(sg)return submit(sg.orig,timeout,{a:qo.a.find(x=>x.name===sg.name),exact:false},true);
+  const text=$('#answer')?.value||'';submit(text,timeout,judge(qo,text,true));
 }
-function submit(text,timeout,j,corrected,kept){
+function submit(text,timeout,j,corrected){
   if(!timeout&&!j?.a)return miss(text);
   stopTimer();const r=S.run,qo=curQ(),t=tierOf(qo,j?.a),before=layerAt(r.pts);
   r.pts+=TIER[t].p;const now=layerAt(r.pts);let find=null;
   if(t==='sjelden'||t==='gull'){const[n,shape,c]=FINDS[LAYERS.indexOf(now)][t==='gull'?1:0];find={n,shape,c,gold:t==='gull',x:r.finds.length%2?58:94,y:yOf(r.pts)-14};r.finds.push(find)}
-  r.ans.push({text:text.trim(),id:j?.a.name??null,exact:j?.exact??false,corrected:!!corrected,kept:!!kept,tier:t,pts:TIER[t].p,timeout:!!timeout&&!j?.a,miss:r.miss||[],layer:now!==before?now.n:null,find:find?.n??null});
+  r.ans.push({text:text.trim(),id:j?.a.name??null,exact:j?.exact??false,corrected:!!corrected,tier:t,pts:TIER[t].p,timeout:!!timeout&&!j?.a,miss:r.miss||[],layer:now!==before?now.n:null,find:find?.n??null});
   const mo=MOB.matches&&!RM;S.cnt={t0:Date.now()+(mo?1650:150),i:r.i,k:r.kind+r.key};
   if(mo){document.activeElement?.blur?.();document.body.classList.add('digmo');clearTimeout(S.dm);S.dm=setTimeout(()=>document.body.classList.remove('digmo'),1600)}
   r.draft='';r.miss=[];r.phase='fb';rPlay();
@@ -12523,36 +12561,31 @@ function submit(text,timeout,j,corrected,kept){
 }
 /* Feil gjetning: svaret står ikke i fasiten. Ingen tidsstraff; spilleren prøver bare igjen. */
 function miss(text){const r=S.run,qo=curQ(),t=text.trim(),k=norm(t);r.miss=r.miss||[];
-  const rg=regnal(qo,k),amb=qo.amb?.[k]||(rg.length>1?rg.map(a=>a.name):null);if(amb){r.lastMiss={t,amb:amb.slice(0,3),more:amb.length>3};drawMiss();saveRun();return}
+  const rg=regnal(qo,k),amb=qo.amb?.[k]||(rg.length>1?rg.map(a=>a.name):null);if(amb){r.lastMiss={t,amb};drawMiss();$('#answer')?.select();saveRun();return}
   const again=r.miss.some(m=>norm(m)===k);if(!again)r.miss.push(t)
-  r.lastMiss={t,again,why:rejOf(qo,t)?.why};r.draft='';
-  const inp=$('#answer');if(inp){inp.value='';drawSg()}
+  r.lastMiss={t,again,why:rejOf(qo,t)?.why};r.draft=t;
+  const inp=$('#answer');if(inp){drawSg();inp.select()}
   drawMiss();saveRun();if(!again)clonk($('#pit'))}
-function drawMiss(){const r=S.run,el=$('#miss');if(!el)return;const m=r.lastMiss,list=r.miss||[];
-  el.innerHTML=m?`<p class="misst"><b>«${esc(m.t)}»</b> ${m.amb?`kan bety flere svar (${m.amb.map(esc).join(', ')}${m.more?' m.fl.':''}). Skriv mer presist, for eksempel med nummer, land eller årstall.`:m.again?'har du allerede prøvd.':'står ikke i fasiten.'}${m.why?` <span class="muted">Avvist: ${esc(m.why)}.</span>`:''} Prøv igjen!</p>`+
-    (list.length>1?`<p class="small muted" style="margin:4px 0 0">Prøvd: ${list.map(esc).join(', ')}</p>`:''):''}
+function drawMiss(){const r=S.run,el=$('#miss');if(!el)return;const m=r.lastMiss,qo=curQ();
+  const ch=qo.a.filter(a=>m?.amb?.includes(a.name)).slice(0,4),lik=a=>ch.filter(b=>b.name===a.name).length>1;   // to slag kan hete det samme: vis da hva som skiller dem
+  el.innerHTML=!m?'':m.amb?`<p class="misst">«${esc(m.t)}» kan bety flere svar. ${ch.length?`Hvilket mener du?<br>${ch.map((a,i)=>`<button type="button" class="btn" data-ch="${i}">${esc(a.name)}${lik(a)&&a.why?` (${esc(a.why)})`:''}</button>`).join('')}`:'Skriv mer presist, for eksempel med nummer, land eller årstall.'}</p>`
+    :`<p class="misst"><b>«${esc(m.t)}»</b> står ikke i fasiten${m.again?' (allerede prøvd)':''}.${m.why?` <span class="muted">Avvist: ${esc(m.why)}.</span>`:''} Prøv igjen.</p>`;
+  el.querySelectorAll('[data-ch]').forEach(b=>b.onclick=()=>submit(m.t,false,{a:ch[+b.dataset.ch],exact:false}))}
 const LADDER=['vanlig','mindre','sjelden','gull'];
 const ladder=t=>{const i=LADDER.indexOf(t);return `<div class="ladder" style="--f:${Math.max(i,0)/(LADDER.length-1)}" aria-hidden="true">${LADDER.map((k,j)=>`<span class="${j<i?'on':j===i?'on cur':''}"><i></i>${TIER[k].p}</span>`).join('')}</div>`};
+const tierB=t=>`<span class="tb t-${t}" style="--c:var(--t-${t})">${TIER[t].n}</span>`;
 function fbBody(){
-  const r=S.run,def=runDef(r),qo=Q[def.qs[r.i]],A=r.ans[r.i],a=qo.a.find(x=>x.name===A.id),last=r.i===def.qs.length-1,l=layerAt(r.pts);r.lastMiss=null;const ms=A.miss||[];
-  $('#ring').style.setProperty('--p',0);$('#secs').textContent='✓';
-  const others=qo.a.filter(x=>x!==a).sort(()=>.5-Math.random()).slice(0,3).map(x=>esc(x.name)).join(', ');
-  const digl=`<div class="digline">${A.pts?`<span class="hand">+${Math.round(A.pts*.12)} cm</span><span>${DIGTXT[A.tier]}.</span>`:`<span class="hand">0 cm</span><span>Spaden traff en stein.</span>`}
-    <span>${A.layer?`Nytt lag: <b>${A.layer}</b> (${l.p}).`:`Fortsatt i ${l.n.toLowerCase()}.`}</span>${A.find?`<span>Funn: <b>${A.find}</b></span>`:''}</div>`;
+  const r=S.run,def=runDef(r),qo=Q[def.qs[r.i]],A=r.ans[r.i],a=qo.a.find(x=>x.name===A.id),last=r.i===def.qs.length-1,l=layerAt(r.pts);r.lastMiss=null;
+  $('#ring').style.setProperty('--p',0);$('#secs').textContent=a?'✓':'–';
   $('#qbody').innerHTML=`<div class="fb" aria-live="polite">${a?`
-    <div class="row"><span class="stamp${A.tier==='gull'&&!qo.solemn?' goldst':''}" style="${A.tier==='gull'&&!qo.solemn?'color:var(--gold)':''}">${A.tier==='gull'&&!qo.solemn?'Gullsvar!':'Godkjent'}</span><span class="pts">+${A.pts}</span><span class="tierl">${sq(A.tier)} <b>${TIER[A.tier].n}</b></span></div>${ladder(A.tier)}${digl}
-    <p><b>${esc(a.name)}</b>${A.corrected?` <span class="muted">(rettet fra «${esc(A.text)}»)</span>`:A.exact?'':` <span class="muted">(vi tolket «${esc(A.text)}» slik)</span>`} – ${esc(a.why)}.</p>
-    ${a.note?`<p class="note"><b>Omdiskutert:</b> ${esc(a.note)}</p>`:''}
-    <p class="small fbn" id="fb-n">${BACKEND&&r.kind==='daily'&&r.key===today.d?'Teller andre gravere …':qo.bank?`${TIER[A.tier].n}: ${esc(a.rankTxt)} av ${fmt(qo.uniq)} svar (redaksjonelt anslag).`:`${TIER[A.tier].n} blant demospillerne.`}</p><p class="small muted">Andre godkjente svar: ${others}.</p>`:`
-    <div class="row"><span class="stamp" style="color:var(--mut)">Tiden ute</span><span class="pts">0</span></div>${digl}
-    <p>${ms.length?`Du prøvde ${ms.map(x=>`«${esc(x)}»`).join(', ')} – ${ms.length===1?'det står':'de står'} ikke i fasiten.`:'Ingen fare.'} ${esc(qo.wrong)}</p>
-    <p class="small muted">Godkjente svar var blant annet ${others}.</p>
-    `}${ms.length?`<p class="small"><button class="btn" id="appeal">Mener du ${ms.length>1?'et av svarene dine':'svaret ditt'} er riktig? Meld det inn</button></p>`:''}
-    <button class="btn pri" id="next">${last?(r.kind==='daily'?'Se dagens utgravning':'Se resultatet'):'Neste spørsmål'}</button></div>`;
+    <div class="okline"><span class="okmark" aria-hidden="true">✓</span><span>Godkjent: <b>${esc(a.name)}</b></span>${tierB(A.tier)}<span class="pts">+${A.pts}</span></div>${ladder(A.tier)}
+    ${A.corrected?`<p class="small">Rettet fra «${esc(A.text)}».</p>`:''}`:`
+    <div class="okline"><span class="okmark no" aria-hidden="true">–</span><span>Tiden er ute</span><span class="pts">+0</span></div>
+    <p class="small muted" style="margin-top:10px">Etter runden kan du foreslå svar du mener burde vært godkjent.</p>`}
+    <p>Dybde nå: <b>${depthTxt(r.pts)}</b> · ${l.n}${A.find?` · Funn: <b>${esc(A.find)}</b>`:''}</p>
+    <button class="btn pri" id="next">${last?'Se hvor dypt du kom':'Neste spørsmål'}</button></div>`;
   $('#next').onclick=next;$('#next').focus({preventScroll:true});
   {const c=S.cnt;if(c&&c.i===r.i&&c.k===r.kind+r.key&&a)countUp(A.tier,A.pts,c);else S.cnt=null}
-  if(a&&BACKEND&&r.kind==='daily'&&r.key===today.d)BACKEND.rpc('answer_count',{p_day:today.d,p_idx:r.i,p_answer:a.name}).then(n=>{const el=$('#fb-n');if(el)el.textContent=n?`${fmt(n)} ${n===1?'annen':'andre'} har hatt dette svaret i dag.`:'Ingen andre har hatt dette svaret i dag ennå.'}).catch(()=>{const el=$('#fb-n');if(el)el.textContent=''});
-  const ap=$('#appeal');if(ap)ap.onclick=()=>{const l=st.get('appeals',[]);for(const t of ms){l.push({q:qo.id,s:qo.q,t,d:todayKey});report({type:'godta',q:qo.id,x:t})}st.set('appeals',l);ap.outerHTML='<span class="muted">Takk! Svaret er lagret under Redaktør → Innmeldte svar, så det kan sjekkes og legges inn i fasiten.</span>'};
 }
 // Poengene teller opp fra 0, og stigen tennes trinn for trinn mens tallet passerer 50, 150, 300 og 500
 function countUp(tier,pts,c,root){const fb=root||$('#qbody .fb');if(!fb||RM||!pts){S.cnt=null;return}
@@ -12567,10 +12600,10 @@ function countUp(tier,pts,c,root){const fb=root||$('#qbody .fb');if(!fb||RM||!pt
 function next(){const r=S.run,def=runDef(r);if(r.i<def.qs.length-1){r.i++;r.phase='q';r.left=SECS;rPlay()}else finish()}
 function finish(){
   const r=S.run,key=r.kind+':'+r.key,res=st.get('res',{});r.done=1;r.total=r.pts;st.set('active',null);
-  if(!res[key]){res[key]={total:r.pts,run:r};st.set('res',res);if(r.kind==='daily'&&r.pts>st.get('best',0)){st.set('best',r.pts);r.record=1}}
+  if(!res[key]&&!r.notime){res[key]={total:r.pts,run:r};st.set('res',res);if(r.kind==='daily'&&r.pts>st.get('best',0)){r.record=st.get('best',0)>0;st.set('best',r.pts)}}
   r.got=journal(r);
-  if(r.kind==='daily'&&res[key].run===r){if(r.total>=MAXSCORE)flagReview(r);sendDaily(r)}
-  else{if(r.kind==='theme'&&res[key].run===r){const q=st.get('tpend',{});q[r.key]={total:r.total,t0:r.t0};st.set('tpend',q);sendThemes()}BACKEND?.push().catch(()=>{})}
+  if(r.kind==='daily'&&res[key]?.run===r){if(r.total>=MAXSCORE)flagReview(r);sendDaily(r)}
+  else{if(r.kind==='theme'&&res[key]?.run===r){const q=st.get('tpend',{});q[r.key]={total:r.total,t0:r.t0};st.set('tpend',q);sendThemes()}BACKEND?.push().catch(()=>{})}
   show('resultat');
 }
 
@@ -12620,45 +12653,68 @@ function reveal(r,rid){
 
 /* ---------- RESULTAT ---------- */
 function shareText(r){const def=runDef(r),l=layerAt(r.total);return `Tidsdykk – ${def.label}\n${r.ans.map(a=>TIER[a.tier].s).join('')}\nGravde ${depthTxt(r.total)} ned til ${l.n.toLowerCase()} · ${r.finds.length} funn · ${fmt(r.total)} poeng\nHvor dypt kommer du?`}
+// Svarene fra en runde, likt på resultatsiden og i «Se dagens utgravning»
+function answersHTML(r){return runDef(r).qs.map((id,i)=>{const qo=Q[id],A=r.ans[i],a=qo?.a.find(x=>x.name===A.id);if(!qo)return'';
+  const src=a?.src?wpurl(a.src):a&&snl(a.name);
+  return `<div class="qrow"><span class="num">${i+1}</span><div><b>${esc(qo.q)}</b>
+   <p>${a?`Ditt svar: <b>${esc(a.name)}</b> ${tierB(A.tier)}${A.corrected?` <span class="small muted">(rettet fra «${esc(A.text)}»)</span>`:''}`:'<span class="muted">Ingen svar godkjent</span>'}</p>
+   ${a?`<p class="small muted">${[esc(a.why||''),src&&`<a href="${src}" target="_blank" rel="noopener">Kilde</a>`].filter(Boolean).join(' · ')}${a.note?`<br>Omdiskutert: ${esc(a.note)}`:''}${a.st==='kandidat'?'<br>Foreløpig godkjent, ikke kontrollert ennå.':''}</p><p class="small" data-ac="${i}" hidden></p>`:''}
+   <p class="small">${r.kind==='daily'?'Dagens gullsvar':'Gullsvar'}: <b>${qo.bank?'alle godkjente svar utenfor de 400 mest kjente':esc(gold(qo).name)}</b></p>
+   ${(A.miss||[]).length?`<p class="small">Ikke godkjent fordi svaret ikke står i fasiten:<br>${A.miss.map(m=>`<button class="btn" data-sug="${i}" data-t="${esc(m)}">Foreslå «${esc(m)}»</button>`).join('')}</p>`:''}</div><span class="p">+${A.pts}</span></div>`}).join('')}
+function bindAnswers(root,r){root.querySelectorAll('[data-sug]').forEach(b=>b.onclick=()=>{const qo=Q[runDef(r).qs[+b.dataset.sug]],t=b.dataset.t;
+  st.set('appeals',[...st.get('appeals',[]),{q:qo.id,s:qo.q,t,d:todayKey}]);report({type:'godta',q:qo.id,x:t});b.disabled=true;b.textContent='Foreslått';
+  toast('Lagret på denne enheten. Bruk «Kontakt oss» hvis du vil at vi skal se på det.')})}
+// Hvor mange andre som har gitt samme svar i dag. Gir tilbake antall svar bare du har
+async function answerCounts(r){const n=await Promise.all(r.ans.map((A,i)=>A.id?BACKEND.rpc('answer_count',{p_day:today.d,p_idx:i,p_answer:A.id}).catch(()=>null):null));
+  n.forEach((c,i)=>{if(c!=null)document.querySelectorAll(`[data-ac="${i}"]`).forEach(e=>{e.hidden=false;e.textContent=c?`${fmt(c)} ${c===1?'annen':'andre'} svarte det samme i dag.`:'Bare du har svart dette i dag.'})});
+  return n.filter(c=>c===0).length}
 function rResult(){
-  const r=S.run;if(!r?.done)return show('hjem');const def=runDef(r),best=st.get('best',0),l=layerAt(r.total),N=def.qs.length;
+  const r=S.run;if(!r?.done)return show('hjem');const def=runDef(r),l=layerAt(r.total),N=def.qs.length,pr=practice(r),day=r.kind==='daily'&&r.key===today.d&&!pr,s=streakInfo();
   const slots=[...Array(N)].map((_,i)=>{const f=r.finds[i];return f?`<div title="${esc(f.n)}">${ico(f)}</div>`:'<div class="empty"></div>'}).join('');
-  $('#result').innerHTML=`<div class="res"><div class="pit full" id="rpit"></div><div class="rescol">${reviewNote(r)}
-   <span class="stamp">Utgravningen er ferdig</span><p class="muted" style="margin:14px 0 0">${esc(def.label)}</p>
-   <div class="bigscore">${depthTxt(r.total)}</div><p style="font-size:19px;margin-bottom:6px">ned til <b>${l.n.toLowerCase()}</b> (${l.p}) · ${fmt(r.total)} av ${fmt(N*500)} poeng.</p>
-   <p>${r.record?'<b style="color:var(--acc)">Ny personlig rekord!</b>':r.kind==='daily'&&best?`Din dypeste utgravning: ${depthTxt(best)}.`:''}</p>
+  const top=r.ans.map((A,i)=>({A,a:Q[def.qs[i]].a.find(x=>x.name===A.id)})).filter(x=>x.a).sort((x,y)=>y.A.pts-x.A.pts)[0];
+  const fact=top&&!/^(Kandidat fra|\d+$)/.test(top.a.why)&&top.a.why;
+  const grad=LAYERS.map((x,i)=>`${x.c} ${x.at/MAXP*100}% ${(LAYERS[i+1]?.at??MAXP)/MAXP*100}%`).join();
+  $('#result').innerHTML=`<div class="res"><div class="pit full" id="rpit"></div><div class="rescol">
+   <div class="rtop"><div><p class="muted">${esc(def.label)}${pr?' · øving':''}</p><div class="bigscore">${depthTxt(r.total)}</div><p style="font-size:18px"><b>${l.n}</b> · ${fmt(r.total)} poeng</p></div>
+    <div class="gmini" aria-hidden="true" style="background:linear-gradient(${grad})"><i style="height:${Math.min(100,r.total/MAXP*100)}%"></i></div>${day?'<button class="btn pri" id="inv">Inviter en venn</button>':''}</div>
+   ${r.record?'<p class="rban">Ny dybderekord! Så dypt har Ylva aldri gravd for deg før.</p>':''}${reviewNote(r)&&`<div style="margin-top:14px">${reviewNote(r)}</div>`}
+   <div class="kpi"><div><span class="small muted">Streak</span><b>${s.n} ${s.n===1?'dag':'dager'}</b></div><div><span class="small muted">Dypeste graving</span><b>${depthTxt(st.get('best',0))}</b></div><div><span class="small muted">Sjeldneste svar</span><b class="kt">${top?esc(top.a.name):'—'}</b></div><div><span class="small muted">Neste milepæl</span><b>${s.next?s.next+' dager':'—'}</b></div></div>
    <div class="box"><div class="slots">${slots}</div><p class="hand" style="font-size:20px">Feltkasse · ${r.finds.length?r.finds.map(f=>esc(f.n)).join(', '):'ingen funn denne gangen – sjeldne svar gir funn'}</p></div>
-   <div class="sharecard"><b style="font-stretch:75%;font-size:22px">Tidsdykk</b><span class="small" style="opacity:.8"> · ${esc(def.label)}</span>
-    <div class="sqs">${r.ans.map(a=>sq(a.tier)).join('')}</div><p style="margin:0 0 12px">Gravde <b>${depthTxt(r.total)}</b> ned til ${l.n.toLowerCase()} · ${r.finds.length} funn</p>
-    <button class="btn pri" id="share">Kopier resultatkortet</button><span class="small" style="opacity:.8;margin-left:10px">Uten svar – ingen spoilere</span>
-    <textarea id="share-text" hidden readonly rows="4" style="width:100%;margin-top:10px">${esc(shareText(r))}</textarea></div>
-   ${(()=>{const s=streakInfo(),m=meters(st.get('career',0));return `<div class="card rewards">${(r.got||[]).map(g=>`<p class="rw"><b>${esc(g.t)}</b><br><span class="small muted">${esc(g.s)}</span></p>`).join('')}
-     <p class="small" style="margin:0">Streak: <b>${s.n} ${s.n===1?'dag':'dager'}</b>${s.next?` · neste milepæl ${s.next}`:''} · Karrieredybde: <b>${m.toFixed(1).replace('.',',')} m</b> (${titleOf(m)}) · <a href="#journal">Feltjournal</a></p></div>`})()}
-   <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px"><button class="btn" id="again">${r.kind==='daily'?'Spill på nytt (teller ikke)':'Spill temaet på nytt'}</button><a class="btn" href="#utforsk">Velg ny utgravning</a><a class="btn" href="#venner">Sammenlign</a></div>
-   </div></div>
-   ${r.kind==='daily'&&r.key===today.d?'<div id="board" style="margin-top:28px"></div>':''}${r.kind==='theme'?`<div id="tboard" data-k="${r.key}" style="margin-top:28px"></div>`:''}
-   <h2 style="margin-top:34px">Feltnotater</h2>
-   <div class="legend">${Object.entries(TIER).map(([k,t])=>`<span>${sq(k)}${t.n}${t.p?` · ${t.p}`:''}</span>`).join('')}</div>
-   <div class="qlist">${def.qs.map((id,i)=>{const qo=Q[id],A=r.ans[i],a=qo.a.find(x=>x.name===A.id),g=gold(qo);return `<div class="card">${sq(A.tier)}<div>
-     <p class="small muted" style="margin:0">${i+1}. ${esc(qo.q)}</p><p style="margin:2px 0 6px;font-size:19px"><b>${A.text&&(a||!A.miss?.length)?esc(A.text):A.miss?.length?`<i>Tiden gikk ut</i></b> <span class="small muted">· prøvde ${A.miss.map(esc).join(', ')}</span><b>`:'<i>Ingen svar</i>'}</b>${a&&!A.exact?` → ${esc(a.name)}`:''}${A.find?` <span class="small muted">· funn: ${esc(A.find)}</span>`:''}</p>
-     ${a?`<p class="small" style="margin:0 0 6px">${esc(a.why)}. ${a.note?`<i>Omdiskutert: ${esc(a.note)}</i>`:''}</p>${ptsWhy(qo,a,A)}`:`<p class="small" style="margin:0 0 6px">${esc(qo.wrong)} Godkjente svar var blant annet ${qo.a.slice(0,3).map(x=>esc(x.name)).join(', ')}.</p>`}
-     <p class="small muted" style="margin:0">${r.kind==='daily'?'Dagens gullsvar':'Gullsvar'}: ${qo.bank?'<b style="color:var(--gold)">alle godkjente svar utenfor de 400 mest kjente</b>':`<b style="color:var(--gold)">${esc(g.name)}</b> (demo)`} · <a href="${snl(a?a.name:qo.src)}" target="_blank" rel="noopener">Les mer i Store norske leksikon</a>${a?.src?` · <a href="${wpurl(a.src)}" target="_blank" rel="noopener">${a.src.startsWith('wd:')?'Wikidata':'Wikipedia'}</a>`:''}</p>
-     <p class="small muted" style="margin:2px 0 0">Svarbank: ${qo.uniq} unike svar · ${qo.checked?`faktasjekket ${esc(qo.checked)}`:'demo – ikke redaksjonelt faktasjekket'}${A.text&&!a&&rejOf(qo,A.text)?` · <b>Avvist:</b> ${esc(rejOf(qo,A.text).why)}`:''}</p></div>
-     <span class="pts">${A.pts}</span></div>`}).join('')}</div>
-   <p class="small muted" style="margin-top:14px">Sjeldenhet betyr hvor få andre spillere som ga det samme svaret – ikke hvor viktig eller riktig svaret er historisk. Andeler og gullsvar er foreløpig demotall, ikke ekte spillerdata.</p>
-   <div class="card fbk"><h3 style="margin-top:0">Hva syntes du om runden?</h3>
-    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" data-vote="opp" aria-label="Tommel opp">👍 Bra runde</button><button class="btn" data-vote="ned" aria-label="Tommel ned">👎 Ikke helt</button></div>
-    <p class="small" style="margin:14px 0 6px"><b>Meld fra om et spørsmål</b></p>
-    <div class="rform"><select id="rp-q" aria-label="Spørsmål">${def.qs.map((id,i)=>`<option value="${id}">${i+1}. ${esc(Q[id].q)}</option>`).join('')}</select>
+   ${(r.got||[]).length?`<h2>Nytt i feltjournalen</h2><div class="card rewards">${r.got.map(g=>`<p class="rw"><b>${esc(g.t)}</b><br><span class="small muted">${esc(g.s)}</span></p>`).join('')}</div>`:''}
+   ${day?'<h2>Dagens dypeste gravinger</h2><div id="board"></div>':''}${r.kind==='theme'&&!r.notime?`<h2>Toppliste: ${esc(def.label)}</h2><div id="tboard" data-k="${r.key}"></div>`:''}
+   <h2>Dine svar</h2><div class="qlist" style="margin-top:0">${answersHTML(r)}</div>
+   ${fact?`<div class="card" style="margin-top:14px"><h3>Et funn fra dypet</h3><p style="margin:0"><b>${esc(top.a.name)}</b> – ${esc(fact)}</p></div>`:''}
+   <div class="rbtn"><button class="btn pri" id="share">Del resultat</button><button class="btn" id="copy">Kopier resultat</button><button class="btn" id="again">Spill på nytt${r.kind==='daily'?' (øving)':''}</button><a class="btn" href="#utforsk">Velg tema</a><a class="btn" href="#lag">Grav med venner</a></div>
+   <textarea id="share-text" hidden readonly rows="4" style="width:100%;margin-top:10px">${esc(shareText(r))}</textarea>
+   ${BACKEND&&!isUser()?'<div class="card" style="margin-top:18px"><p>Opprett konto for å lagre feltjournalen og streaken din.</p><button class="btn" id="mk">Opprett konto</button></div>':''}
+   <h2>Svararkiv</h2><p class="muted">Søk i svarbankene for spørsmålene du nettopp spilte.</p>
+   <div class="arch-f"><input type="search" id="aq" placeholder="Søk etter et svar" aria-label="Søk i svarene"><select id="as" aria-label="Spørsmål">${def.qs.map((id,i)=>`<option value="${id}">${i+1}. ${esc(Q[id].q)}</option>`).join('')}</select></div><ul class="archl" id="al"></ul>
+   <p class="small muted" style="margin-top:14px">Hvor sjelden et svar er, er foreløpig et redaksjonelt anslag – ikke hvor viktig svaret er historisk.</p>
+   <details class="fbk"><summary>Meld fra om et spørsmål</summary><div class="rform" style="margin-top:10px"><select id="rp-q" aria-label="Spørsmål">${def.qs.map((id,i)=>`<option value="${id}">${i+1}. ${esc(Q[id].q)}</option>`).join('')}</select>
      <select id="rp-t" aria-label="Hva gjelder det">${Object.entries(RTYPES).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select>
-     <input id="rp-x" placeholder="Svaret ditt eller en kort kommentar (valgfritt)" maxlength="200"><button class="btn" id="rp-go">Send til redaksjonen</button></div>
-    <p class="small muted" id="rp-ok" style="margin:8px 0 0">Rapportene legges i en redaksjonell kø. Én rapport endrer aldri fasiten automatisk.</p></div>`;
-  buildPit($('#rpit'),r.total,r.finds);matchPit($('#rpit'),r.total);if(r.kind==='daily'&&r.key===today.d)rBoard();if(r.kind==='theme')rTBoard();
+     <input id="rp-x" placeholder="Kort kommentar (valgfritt)" maxlength="200"><button class="btn" id="rp-go">Lagre merknaden</button></div>
+    <p class="small muted" id="rp-ok" style="margin:8px 0 0">Merknaden lagres på denne enheten. Vil du at vi skal se på den, bruk <a href="${CONTACT}" target="_blank" rel="noopener">Kontakt oss</a>.</p></details></div></div>`;
+  buildPit($('#rpit'),r.total,r.finds);matchPit($('#rpit'),r.total);if(day)rBoard();if(r.kind==='theme')rTBoard();bindAnswers($('#result'),r);
   const rid=r.kind+':'+r.key+':'+r.t0;if(!st.get('revealed',[]).includes(rid))reveal(r,rid);
-  $('#share').onclick=()=>copy(shareText(r));$('#again').onclick=()=>start(r.kind,r.key);
-  document.querySelectorAll('[data-vote]').forEach(b=>b.onclick=()=>{report({type:'tommel',q:def.label,x:b.dataset.vote});$('#rp-ok').textContent='Takk for stemmen!'});
-  $('#rp-go').onclick=()=>{report({type:$('#rp-t').value,q:$('#rp-q').value,x:$('#rp-x').value.trim()});$('#rp-x').value='';$('#rp-ok').textContent='Takk! Rapporten ligger nå i den redaksjonelle køen.'};
+  $('#share').onclick=()=>shareCard(r);$('#copy').onclick=()=>copy(shareText(r));$('#again').onclick=()=>start(r.kind,r.key,r.notime);
+  $('#inv')&&($('#inv').onclick=invite);$('#mk')&&($('#mk').onclick=()=>authOpen('signup'));
+  const al=()=>{const qo=Q[$('#as').value],t=norm($('#aq').value),hit=t?qo.a.filter(a=>a.keys.some(k=>k.includes(t))):qo.a;
+    $('#al').innerHTML=hit.slice(0,t?60:30).map(a=>`<li><b>${esc(a.name)}</b> ${tierB(tierOf(qo,a))}<br><span class="small muted">${esc(a.why)}</span></li>`).join('')+`<li class="small muted">${fmt(qo.a.length)} svar i banken${t?hit.length?'':' – ingen treff':hit.length>30?' – viser de 30 første':''}.</li>`};
+  $('#aq').oninput=al;$('#as').onchange=al;al();
+  $('#rp-go').onclick=()=>{report({type:$('#rp-t').value,q:$('#rp-q').value,x:$('#rp-x').value.trim()});$('#rp-x').value='';toast('Merknaden er lagret på denne enheten')};
 }
+// Resultatbilde uten svar og spørsmål: deles direkte der det går, ellers vises det i en dialog
+async function shareCard(r){
+  await document.fonts?.ready;const def=runDef(r),l=layerAt(r.total),c=document.createElement('canvas');c.width=1080;c.height=1350;const g=c.getContext('2d');
+  const T=(t,x,y,size,col='#fff6e2',w=900)=>{g.font=`${w} ${size}px Archivo, sans-serif`;g.fillStyle=col;g.fillText(t,x,y,900)};
+  LAYERS.forEach((x,i)=>{g.fillStyle=x.c;g.fillRect(0,250+i*138,1080,140)});g.fillStyle='rgba(11,15,38,.62)';g.fillRect(0,250,1080,1100);g.fillStyle='#17254a';g.fillRect(0,0,1080,250);
+  T('Tidsdykk',90,165,96);T(def.label,90,350,42,'#f3d27a',700);T(depthTxt(r.total),80,600,210);T('ned til '+l.n.toLowerCase(),90,700,62,'#f3d27a',800);T(`${fmt(r.total)} poeng · ${r.finds.length} funn`,90,785,46,'#fff6e2',600);
+  r.ans.forEach((a,i)=>{const x=90+i*184;g.fillStyle={vanlig:'#9c8b6e',mindre:'#c08a5a',sjelden:'#ff5c9a',gull:'#f4c64f',feil:'#4a4a55'}[a.tier];g.beginPath();g.roundRect(x,870,160,160,26);g.fill();g.textAlign='center';T(a.pts?'+'+a.pts:'0',x+80,966,46,'#17254a');g.textAlign='left'});
+  T('Fem spørsmål. Hvor dypt graver du?',90,1170,44,'#fff6e2',700);T('tidsdykk.no',90,1250,44,'#f3d27a',800);
+  const blob=await new Promise(ok=>c.toBlob(ok,'image/png')),file=new File([blob],'tidsdykk.png',{type:'image/png'});
+  try{if(navigator.canShare?.({files:[file]})){await navigator.share({files:[file],text:shareText(r)});return}}catch(e){if(e.name==='AbortError')return}
+  const url=URL.createObjectURL(blob),d=dlg(`<h2>Del resultat</h2><img src="${url}" alt="Resultatkort: ${depthTxt(r.total)}, ${esc(l.n)}" style="display:block;width:min(100%,420px);margin:14px auto;border-radius:16px"><p class="small muted">Hold inne eller høyreklikk på bildet for å lagre det, eller kopier teksten.</p><button class="btn" id="cp2">Kopier resultat</button>`,'Del resultat');
+  d.addEventListener('close',()=>URL.revokeObjectURL(url));$('#cp2').onclick=()=>copy(shareText(r))}
 
 /* ---------- FELTJOURNAL: streak, karrieredybde, funn, prestasjoner ---------- */
 const FINDTXT={
@@ -12933,7 +12989,7 @@ function rUtforsk(focus){
     return `<button class="mlvl${k===SEL.l?' sel':''}" role="radio" data-l="${k}" aria-checked="${k===SEL.l}" ${n<1?'disabled':''}><svg viewBox="0 0 30 44" aria-hidden="true"><rect x="0" y="12" width="30" height="32" rx="3" fill="#86664a"/><rect x="0" y="8" width="30" height="6" fill="var(--grass,#6f8a3a)"/><rect class="lst" x="12" y="${2+STICK[k]*22}" width="6" height="16" fill="#c81e63"/></svg>
       <span><b>${LV[k].n}</b><span>${LVD[k]}</span><span class="small muted">${n?`${n} spørsmål på nivået${n<ROUND?`, fylles opp til ${ROUND} fra nærliggende nivå eller tema`:''}`:'Under utvikling – ingen spørsmål på dette nivået ennå'}${p?` · første forsøk: ${depthTxt(p.total)}`:''}</span></span></button>`}).join('')}</div>
     <p class="small muted mnote">Nivået sier hvor krevende det er å finne et gyldig svar. Poengene avhenger bare av hvor sjeldent svaret ditt er.</p>
-    ${SEL.l?`<div class="mgo${UA==='l'?' fresh':''}" id="u-g"><div><span class="small">Klar til å grave</span><b>${esc(c.n)} › ${esc(t.n)} › ${LV[SEL.l].n}</b><span class="small muted">${ROUND} spørsmål · 25 sekunder per spørsmål · feil gjetning koster ingenting</span></div><button class="btn pri big" id="u-go">Start utgravningen</button></div><div id="tboard" data-k="${t.id}:${SEL.l}" style="margin-top:18px"></div>`:''}</section>`;
+    ${SEL.l?`<div class="mgo${UA==='l'?' fresh':''}" id="u-g"><div><span class="small">Klar til å grave</span><b>${esc(c.n)} › ${esc(t.n)} › ${LV[SEL.l].n}</b><span class="small muted">${ROUND} spørsmål · 25 sekunder per spørsmål · feil gjetning koster ingenting</span><label class="small" style="display:flex;gap:8px;align-items:center;min-height:44px"><input type="checkbox" id="u-nt" style="width:20px;height:20px"> Uten tidspress (teller ikke på topplisten)</label></div><button class="btn pri big" id="u-go">Start utgravningen</button></div><div id="tboard" data-k="${t.id}:${SEL.l}" style="margin-top:18px"></div>`:''}</section>`;
   {const a=activeRun();if(a&&a.kind!=='daily')h=`<div class="mresume"><span>Du har en runde i gang: <b>${esc(runDef(a).label)}</b> · spørsmål ${a.i+1} av ${runDef(a).qs.length}</span><button class="btn pri" id="u-res">Fortsett runden</button></div>`+h}
   const el=$('#utforsk-body');el.innerHTML=h;syncMap();$('#u-res')&&($('#u-res').onclick=resume);
   const lift=fn=>{if(RM)return fn();document.body.classList.add('lift');setTimeout(()=>{document.body.classList.remove('lift');fn()},260)};
@@ -12944,7 +13000,7 @@ function rUtforsk(focus){
   el.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{SEL={c:b.dataset.c,t:null,l:null};go('c','#u-t',`[data-c="${b.dataset.c}"]`)});
   el.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{SEL={...SEL,t:b.dataset.t,l:UF.l&&tLv(THEME[b.dataset.t]).includes(UF.l)?UF.l:null};go(SEL.l?'l':'t',SEL.l?'#u-g':'#u-l',`[data-t="${b.dataset.t}"]`)});
   el.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{SEL.l=b.dataset.l;go('l','#u-g',`[data-l="${b.dataset.l}"]`)});
-  if(t&&SEL.l){$('#u-go').onclick=()=>lift(()=>start('theme',`${t.id}:${SEL.l}`));rTBoard()}
+  if(t&&SEL.l){$('#u-go').onclick=()=>{const nt=$('#u-nt').checked;lift(()=>start('theme',`${t.id}:${SEL.l}`,nt))};rTBoard()}
   if(focus)el.querySelector(focus)?.focus({preventScroll:true});
 }
 /* ---------- VENNER ---------- */
@@ -12988,7 +13044,7 @@ function drawDist(rows,mine){const el=$('#b-dist');if(!el||mine==null)return;con
   const dots=others.slice(0,1500).map((t,i)=>{const cx=W*(.2+.72*((rnd(i)+rnd(i+.5))/2)),cy=y(t)+(rnd(i+.3)-.5)*6;return `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="3.4" class="dd"/>`}).join('');
   const stars=[...Array(14)].map((_,i)=>`<circle cx="${(rnd(i+9)*W).toFixed(0)}" cy="${(rnd(i+19)*(G-14)+4).toFixed(0)}" r="${rnd(i+29)<.3?1.4:.8}" fill="#fff" opacity=".7"/>`).join('');
   const my=y(mine),ay=avg!=null?y(avg):0;
-  el.innerHTML=`<h3 class="dh">${pct==null?'Du er den første som har gravd ferdig i dag':`Dypere enn ${pct} % i dag`}</h3>
+  el.innerHTML=`<h3 class="dh">Slik ligger du an i dag</h3>
    <svg class="dist" viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${pct==null?'Ingen andre har fullført ennå':`Du gravde ${depthTxt(mine)}, dypere enn ${pct} prosent av ${others.length} andre. Snittet er ${depthTxt(avg)}.`}">
     <rect width="${W}" height="${G}" fill="#1b2140"/>${stars}${bands}<rect x="0" y="${G-3}" width="${W}" height="4" fill="#e9eef7"/>
     <rect width="${W}" height="${H}" fill="#0b1024" opacity=".38"/>${dots}
@@ -13004,11 +13060,23 @@ function rBoard(){const el=$('#board');if(!el)return;const res=st.get('res',{})[
     :`Ditt resultat: <b>${fmt(res.total)} poeng</b> · ${depthTxt(res.total)}${p.hidden?' · du er skjult fra offentlige lister':''}.`;
   el.innerHTML=`<section class="wpanel lboard"><div class="thead"><div><span class="stlab">Dagens leaderboard</span><h3>Utgravning nr. ${today.n} · ${dlabel(today.d)}</h3></div>
     <p class="bact" id="b-act">${BACKEND?'Henter antall spillere …':'Antall spillere i dag vises når leaderboardet er koblet til.'}</p></div>
-    <p class="${s==='kontroll'?'rnote':'small'}">${you}</p>
-    <div id="b-dist"></div><div id="b-list">${BACKEND?'<p class="bempty">Henter lista …</p>':'<p class="bempty">Leaderboardet er ikke koblet til en server ennå, så det finnes ingen ekte resultater å vise. Eksempelspillere vises aldri her.</p>'}</div>
+    <p class="${s==='kontroll'?'rnote':'small you'}">${you}</p>
+    <div class="sumb" id="b-sum" hidden></div><div id="b-dist"></div><div id="b-list">${BACKEND?'<p class="bempty">Henter lista …</p>':'<p class="bempty">Leaderboardet er ikke koblet til en server ennå, så det finnes ingen ekte resultater å vise. Eksempelspillere vises aldri her.</p>'}</div>
     <p class="small muted">Regler: bare første fullførte forsøk på dagens runde teller. Lik poengsum gir delt plass. Et resultat på ${fmt(MAXSCORE)} poeng – maks på alle fem spørsmål – kvalifiserer ikke til lista og kontrolleres.</p></section>`;
   if(BACKEND){BACKEND.activity(today.d).then(a=>{$('#b-act').textContent=`${fmt(a.done)} har spilt i dag`+(a.started!=null?` · ${fmt(a.started)} har startet i dag`:'')}).catch(()=>{$('#b-act').textContent='Antall spillere er ikke tilgjengelig akkurat nå.'});
-    BACKEND.board(today.d).then(rows=>{$('#b-list').innerHTML=boardHTML(rows,'me')});BACKEND.rpc('depths',{p_day:today.d}).then(d=>drawDist(d,res?.total)).catch(()=>{}).catch(()=>{$('#b-list').innerHTML='<p class="bempty">Lista kunne ikke hentes akkurat nå.</p>'})}}
+    const bd=BACKEND.board(today.d),dp=BACKEND.rpc('depths',{p_day:today.d});
+    bd.then(rows=>{if(el.isConnected)$('#b-list').innerHTML=boardHTML(rows,'me')}).catch(()=>{if(el.isConnected)$('#b-list').innerHTML='<p class="bempty">Lista kunne ikke hentes akkurat nå.</p>'});
+    dp.then(d=>drawDist(d,res?.total)).catch(()=>{});
+    if(res)Promise.all([bd.catch(()=>[]),dp.catch(()=>[]),res.run?.ans?.length?answerCounts(res.run):0]).then(([b,d,solo])=>{if(!el.isConnected)return;
+      const L=sumLines(res.total,st.get('res',{})['daily:'+dayAdd(today.d,-1)]?.total,b,d.filter(x=>!x.me).map(x=>x.total),solo);if(L.length){$('#b-sum').hidden=false;$('#b-sum').innerHTML=L.map(x=>`<p>${x}</p>`).join('')}})}}
+function sumLines(mine,yest,board,others,solo){const L=[],R=rankBoard(board),me=R.find(x=>x.id==='me'),up=me&&R.filter(x=>x.total>me.total).pop();
+  L.push(others.length?`Du gravde dypere enn ${Math.round(100*others.filter(t=>t<mine).length/others.length)} % av de andre.`:'Du er den første som har gravd ferdig i dag.');
+  if(me)L.push(`${me.place}. plass av ${fmt(R.length)} på topplisten${up?` · ${fmt(up.total-me.total)} poeng til neste plassering`:''}`);
+  if(solo)L.push(`Bare du svarte slik på ${solo} av ${ROUND} spørsmål.`);
+  if(yest!=null)L.push(mine===yest?'Like dypt som i går':`${depthTxt(Math.abs(mine-yest))} ${mine>yest?'dypere':'grunnere'} enn i går`);
+  return L}
+{const t=sumLines(700,900,[{id:'a',total:900},{id:'me',total:700},{id:'b',total:300}],[900,300],1).join('|');
+ if(t!=='Du gravde dypere enn 50 % av de andre.|2. plass av 3 på topplisten · 200 poeng til neste plassering|Bare du svarte slik på 1 av 5 spørsmål.|24 cm grunnere enn i går')console.error('sumLines',t)}
 let TPER='dag';
 function rTBoard(){const el=$('#tboard');if(!el)return;const key=el.dataset.k,[tid,l]=key.split(':'),t=THEME[tid],mine=st.get('res',{})['theme:'+key],pend=st.get('tpend',{})[key];
   const you=!mine?`Spill temaet for å komme med. Bare første forsøk på ${esc(t.n)} · ${LV[l].n} teller.`
