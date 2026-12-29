@@ -96,11 +96,20 @@ function variants(s, person, surname) {
 }
 
 const save = (id, o) => fs.writeFileSync(ROOT + `banks/${id}.json`, JSON.stringify(o));
+// Wikidatas tjeneste får tidsavbrudd når underkategorier og svar slås opp i samme spørring. Hentes kategoriene først, går det fort
+async function flat(w) {
+  for (const [re, v, p] of [[/VALUES \?t \{([^}]*)\} \?i wdt:P31\/wdt:P279\* \?t\./, '?t', 'P31'], [/VALUES \?o0 \{([^}]*)\} \?i wdt:P106 \?o\. \?o wdt:P279\* \?o0\./, '?o', 'P106']]) {
+    const m = w.match(re); if (!m) continue;
+    const k = (await wdqs(`SELECT DISTINCT ?k WHERE { VALUES ?t {${m[1]}} ?k wdt:P279* ?t }`)).results.bindings.map(x => 'wd:' + x.k.value.split('/').pop());
+    w = w.replace(re, () => `VALUES ${v} { ${k.join(' ')} } ?i wdt:${p} ${v}.`);
+  }
+  return w;
+}
 async function build(id) {
   const til = id.startsWith('t-') && T[id.slice(2)], b = til || B[id], hum = !til && b.where.includes('?hum');
   if (til?.fra) { const d = JSON.parse(fs.readFileSync(ROOT + `banks/${til.fra}.json`, 'utf8')), a = d.a.filter(til.f);
     save(id, { id, def: '', made: d.made, kilde: d.kilde, query: 'utvalg fra ' + til.fra, n: a.length, amb: d.amb, a }); return console.log(id, a.length, 'fra', til.fra) }
-  if (til) { b.cap = 1500; b.def = '' }
+  if (til) { b.cap = 1500; b.def = ''; if (!process.env.QLEVER) b.where = await flat(b.where) }
   const q = til ? `SELECT ?i (MAX(?sl) AS ?s) (MIN(?y) AS ?yy) WHERE { ${b.where} ?i wikibase:sitelinks ?sl. FILTER(?sl>=${b.min}) } GROUP BY ?i ORDER BY DESC(?s) LIMIT ${b.cap}` : `SELECT ?i (MAX(?sl) AS ?s) (MIN(?y) AS ?yy) (GROUP_CONCAT(DISTINCT STRAFTER(STR(COALESCE(?c0,?c1,?c2)),'entity/');separator=' ') AS ?cs)${hum ? ' (MAX(?n0) AS ?no)' : ''} WHERE {
     ${b.where}${hum ? ' OPTIONAL{ ?i wdt:P27|wdt:P19/wdt:P17 wd:Q20. BIND(1 AS ?n0) }' : ''} ?i wikibase:sitelinks ?sl. FILTER(?sl>=${Math.max(3, Math.ceil(b.min / 3))}) } GROUP BY ?i ORDER BY DESC(?s) LIMIT ${b.cap * 4}`;
   // Tilleggene er små nok for Wikidatas egen tjeneste. Får den tidsavbrudd, tar QLever over (ikke med RASK=1, da hoppes settet over; QLEVER=1 går rett dit)
@@ -132,10 +141,11 @@ async function build(id) {
   const A = [];
   for (const r of rows) {
     const e = ent[r.q]; if (!e || !e.labels) continue;
-    const L = l => e.labels[l]?.value, name = L('nb') || L('nn') || L('en') || L('da') || L('sv'); if (!name || /^Q\d+$/.test(name) || /^list[ea]? (of|over)/i.test(name) || (b.tall && /\d/.test(name)) || b.no?.test(name)) continue;
+    const L = l => e.labels[l]?.value, name = L('nb') || L('nn') || L('en') || L('da') || L('sv'); if (!name || /^Q\d+$/.test(name) || /^list[ea]? (of|over)/i.test(name) || (b.tall && /\d/.test(name.replace(/^\(?\d+\)? /, ''))) || b.no?.test(name)) continue;
     const keys = new Set();
     for (const l of LANGS) if (L(l)) variants(L(l), person, ['nb', 'en'].includes(l)).forEach(k => keys.add(k));
     for (const l of ALANGS) for (const a of e.aliases?.[l] || []) variants(a.value, person).forEach(k => keys.add(k));
+    if (b.tall) for (const k of [...keys]) { const u = k.replace(/^\d+ /, ''); if (u.length > 2) keys.add(u) }   // «433 Eros» → «Eros»
     // Begrunnelsen skal være norsk: bokmåls- eller nynorskbeskrivelse fra Wikidata, ellers bankens egen betegnelse
     const desc = e.descriptions?.nb?.value || e.descriptions?.nn?.value || (til ? til.l : LBL[id]);
     // Wikidata bruker astronomisk årstall: 0 = 1 f.Kr., -479 = 480 f.Kr.
@@ -153,7 +163,7 @@ async function build(id) {
     for (const a of os) if (a !== keep) a.keys = a.keys.filter(x => x !== k);
     if (!keep) amb[k] = os.map(a => a.name) }
   const ok = A.filter(a => a.keys.length);
-  const out = { id, def: b.def, made: new Date().toISOString().slice(0, 10), kilde: 'Wikidata (CC0)', query: q.replace(/\s+/g, ' '),
+  const out = { id, def: b.def, made: new Date().toISOString().slice(0, 10), kilde: 'Wikidata (CC0)', query: q.replace(/\s+/g, ' ').slice(0, 3000),
     n: ok.length, dropped: A.length - ok.length, amb: Object.fromEntries(Object.entries(amb).slice(0, 4000)),
     a: ok.map(a => [a.q, a.name, a.keys.join(';'), a.why, a.s, a.y, a.c.join(' ')]) };
   fs.mkdirSync(ROOT + 'banks', { recursive: true });

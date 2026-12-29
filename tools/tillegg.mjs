@@ -118,7 +118,7 @@ export const T = {
   'ast-komet': { min: 12, y: '', l: 'Komet eller småplanet', tall: 1, where: t('Q3559', 'Q3863', 'Q2199') },
   'ast-stjerne': { min: 6, y: '', l: 'Stjerne', tall: 1, where: t('Q523') },
   'ast-bilde': { min: 20, y: '', l: 'Stjernebilde', where: t('Q8928') },
-  'ast-ferd': { min: 8, y: '', l: 'Romferd eller romfartøy', where: t('Q40218', 'Q25956', 'Q752783') },
+  'ast-ferd': { no: /conspiracy/i, min: 8, y: '', l: 'Romferd eller romfartøy', where: t('Q40218', 'Q25956', 'Q752783') },
   'ast-obs': { min: 3, y: '', l: 'Observatorium eller teleskop', where: t('Q62832', 'Q4213') },
   // --- idrett ---
   'sp-spiller': { no: /^O\.? ?J\.? Simpson/, min: 15, p: 1, y: 'født', l: 'Fotballspiller', where: `${occ('Q937857')} ${born(1850, 1976)}` },
