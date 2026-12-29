@@ -7,6 +7,8 @@ const occ = (...q) => `?i wdt:P31 wd:Q5. VALUES ?o { ${q.map(x => 'wd:' + x).joi
 const occT = (...q) => `?i wdt:P31 wd:Q5. VALUES ?o0 { ${q.map(x => 'wd:' + x).join(' ')} } ?i wdt:P106 ?o. ?o wdt:P279* ?o0.`;
 // Konkrete fag, ikke alt under «vitenskapsperson» (Q901), som også fanger journalister og politikere
 const FAG = ['Q169470', 'Q593644', 'Q864503', 'Q170790', 'Q11063', 'Q18805', 'Q2374149', 'Q350979', 'Q520549', 'Q205375', 'Q1650915'];
+// Wikidata regner lærere som en undergruppe av «forsker» (Q1650915). Derfor undergrupper bare for de rene fagene.
+const forsker = `?i wdt:P31 wd:Q5. { VALUES ?o0 { ${FAG.slice(0, -1).map(x => 'wd:' + x).join(' ')} } ?i wdt:P106 ?o. ?o wdt:P279* ?o0. } UNION { VALUES ?o { wd:Q1650915 wd:Q901 wd:Q3621491 wd:Q4773904 wd:Q212980 wd:Q188094 wd:Q2306091 } ?i wdt:P106 ?o. }`;
 const born = (a, b) => `?i wdt:P569 ?d. BIND(YEAR(?d) AS ?y) FILTER(?y>=${a} && ?y<${b})`;
 const died = (a, b) => `?i wdt:P570 ?d. BIND(YEAR(?d) AS ?y) FILTER(?y>=${a} && ?y<${b})`;
 const made = (a, b) => `OPTIONAL{?i wdt:P571 ?d1} OPTIONAL{?i wdt:P580 ?d2} OPTIONAL{?i wdt:P1619 ?d3} BIND(YEAR(COALESCE(?d1,?d3,?d2)) AS ?y) FILTER(BOUND(?y) && ?y>=${a} && ?y<${b})`;
@@ -78,11 +80,11 @@ export const T = {
   funn: { min: 15, y: '', l: 'Arkeologisk sted', where: t('Q839954') },
   // --- norrønt og Norge ---
   'v-rune': { min: 2, y: '', l: 'Runestein', where: t('Q815241') },
-  'g-norsk': { min: 3, p: 1, y: 'født', l: 'Norsk vitenskapsperson', where: `${occT(...FAG)} ${NOR} ${born(1500, 1930)}` },
+  'g-norsk': { min: 3, p: 1, y: 'født', l: 'Norsk vitenskapsperson', where: `${forsker} ${NOR} ${born(1500, 1930)}` },
   'ku-norskforf': { min: 3, p: 1, y: 'født', l: 'Norsk forfatter', where: `${occ('Q36180', 'Q49757', 'Q6625963', 'Q214917')} ${NOR} ${born(1500, 1900)}` },
   'n-pers': { min: 4, p: 1, y: 'født', l: 'Nordmann fra 1800-tallet', where: `?i wdt:P31 wd:Q5. ${NOR} ${born(1780, 1866)} ` },
   'et-politiker': { min: 2, p: 1, y: 'født', l: 'Norsk politiker', where: `?i wdt:P31 wd:Q5; wdt:P39 ?pos. { ?pos wdt:P279* wd:Q83307 } UNION { VALUES ?pos { wd:Q9045502 } } ${NOR} ${born(1890, 2010)} ${after45}` },
-  'et-idrett': { min: 4, p: 1, y: 'født', l: 'Norsk idrettsutøver', where: `${occT('Q2066131')} ${NOR} ${born(1922, 2015)}` },
+  'et-idrett': { no: /^(Éric Perrot|Brek Shea|Deniz Öncü|Sophia Laukli|Elías Már Ómarsson)$/, min: 4, p: 1, y: 'født', l: 'Norsk idrettsutøver', where: `${occT('Q2066131')} ${NOR} ${born(1922, 2015)}` },
   'et-kultur': { min: 3, p: 1, y: 'født', l: 'Norsk kunstner', where: `${occT('Q36180', 'Q639669', 'Q33999', 'Q1028181', 'Q1281618')} ${NOR} ${born(1890, 2010)} ${after45}` },
   'et-tv': { min: 1, y: '', l: 'Norsk TV-program', where: `${t('Q15416')} ?i wdt:P495 wd:Q20.` },
   'et-olje': { min: 1, y: '', l: 'Felt på norsk sokkel', where: `${t('Q211748', 'Q1349255')} ?i wdt:P17 wd:Q20.` },
@@ -112,7 +114,7 @@ export const T = {
   'me-person': { min: 12, p: 1, y: 'født', l: 'Lege', where: `${occ('Q39631')} ?i wdt:P106 ?o2. VALUES ?o2 { wd:Q864503 wd:Q593644 wd:Q774306 wd:Q1650915 wd:Q10872101 } ${born(-3000, 1930)}` },
   'me-epidemi': { min: 4, y: 'år', l: 'Epidemi', where: `${t('Q44512', 'Q12184')} ${time(-1000, 2027)}` },
   epidemi: { min: 4, y: 'år', l: 'Epidemi', where: `${t('Q44512', 'Q12184')} ${time(-1000, 2000)}` },
-  'g-kvinne': { min: 8, p: 1, y: 'født', l: 'Kvinnelig forsker', where: `${occT(...FAG)} ?i wdt:P21 wd:Q6581072. ${born(-3000, 1920)}` },
+  'g-kvinne': { min: 8, p: 1, y: 'født', l: 'Kvinnelig forsker', where: `${forsker} ?i wdt:P21 wd:Q6581072. ${born(-3000, 1920)}` },
   'ast-person': { min: 6, p: 1, y: 'født', l: 'Astronom eller romfarer', where: `${occ('Q11063', 'Q11631')} ${born(-3000, 2010)}` },
   'ast-maane': { min: 5, y: '', l: 'Måne', tall: 1, where: t('Q2537') },
   'ast-komet': { min: 12, y: '', l: 'Komet eller småplanet', tall: 1, where: t('Q3559', 'Q3863', 'Q2199') },
