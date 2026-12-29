@@ -13293,14 +13293,24 @@ const viaGoogle=s=>{try{return s.user.app_metadata.providers.includes('google')&
 const whereIn=g=>`<span class="ginn">${g?GLOGO+'Logget inn med Google':'Logget inn'} på både Dypdykk og Tidsdykk</span>`;
 const googleOn=()=>googleOn.p||=fetch(SB_URL+'/auth/v1/settings',{headers:{apikey:SB_KEY}}).then(r=>r.json()).then(x=>!!x.external?.google).catch(()=>false);
 const gsi=()=>gsi.p||=new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://accounts.google.com/gsi/client?hl=no';s.onload=()=>window.google?.accounts?.id?ok(google.accounts.id):no(Error('Google mangler'));s.onerror=no;document.head.append(s)}).catch(e=>{gsi.p=null;throw e});
-async function googleBtn(){const box=$('#a-goob');if(!box||!BACKEND||!await googleOn()||!box.isConnected)return;const sb=BACKEND.sb,say=t=>{const m=$('#a-msg');if(m)m.textContent=t};
+// supabase-js 2.49 kan ikke koble et Google-bevis til en konto som finnes, så det kallet gjøres direkte
+async function googleLink(sb,token,nonce){const{data}=await sb.auth.getSession();if(!data.session)throw Error('Økten mangler');
+  const r=await fetch(SB_URL+'/auth/v1/token?grant_type=id_token',{method:'POST',headers:{apikey:SB_KEY,authorization:'Bearer '+data.session.access_token,'content-type':'application/json'},body:JSON.stringify({provider:'google',id_token:token,nonce,link_identity:true})}),x=await r.json();
+  if(!r.ok)throw Object.assign(Error(x.msg||x.error_description||''),{code:x.error_code});
+  const{error}=await sb.auth.setSession(x);if(error)throw error}
+const hasGoogle=()=>!!BACKEND?.user()?.app_metadata?.providers?.includes('google');
+const GOPPTATT='Denne Google-kontoen har allerede en egen konto i spillene. Velg en annen Google-konto, eller kontakt oss for å få slettet den andre kontoen.';
+// kobl: spilleren er innlogget og vil ha Google som ekstra innlogging på samme konto
+async function googleBtn(kobl=false){const box=$('#a-goob');if(!box||!BACKEND||!await googleOn()||!box.isConnected)return;const sb=BACKEND.sb,say=t=>{const m=$(kobl?'#ac-ok':'#a-msg');if(m)m.textContent=t};
+  if(kobl)$('#ac-kobl').hidden=false;const feil=e=>e?.code==='identity_already_exists'?GOPPTATT:AUTHMSG(e);
   // Gjestens resultater følger med på samme måte som ved vanlig innlogging: engangsbillett først
-  const before=async()=>{const nm=($('#a-name')?.value||'').trim().replace(/\s+/g,' ');if(nm.length>=2){st.set('profile',{...profile(),name:nm});st.set('pname',1)}await guestTicket()};
-  $('#a-goo').onclick=async()=>{await before();const{error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});if(error)say(AUTHMSG(error))};
+  const before=async()=>{if(kobl)return;const nm=($('#a-name')?.value||'').trim().replace(/\s+/g,' ');if(nm.length>=2){st.set('profile',{...profile(),name:nm});st.set('pname',1)}await guestTicket()};
+  $('#a-goo').onclick=async()=>{await before();const o={provider:'google',options:{redirectTo:location.origin+location.pathname}},{error}=await(kobl?sb.auth.linkIdentity(o):sb.auth.signInWithOAuth(o));if(error)say(feil(error))};
   try{const g=await gsi(),nonce=crypto.randomUUID(),h=new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(nonce)));if(!box.isConnected)return;
-    g.initialize({client_id:GOOGLE_ID,nonce:[...h].map(b=>b.toString(16).padStart(2,'0')).join(''),callback:async r=>{if(!box.isConnected)return;say('Logger inn …');
-      try{await before();const{error}=await sb.auth.signInWithIdToken({provider:'google',token:r.credential,nonce});if(error)throw error;$('#auth').close();toast('Du er logget inn')}catch(e){say(AUTHMSG(e))}}});
-    box.textContent='';box.hidden=false;g.renderButton(box,{theme:'filled_blue',size:'large',shape:'pill',text:'continue_with',locale:'no',width:Math.min(400,$('#a-form').offsetWidth)})}
+    g.initialize({client_id:GOOGLE_ID,nonce:[...h].map(b=>b.toString(16).padStart(2,'0')).join(''),callback:async r=>{if(!box.isConnected)return;say(kobl?'Kobler til …':'Logger inn …');
+      try{if(kobl){await googleLink(sb,r.credential,nonce);rProfile();toast('Google er koblet til. Du kan logge inn med både e-post og Google.');return}
+        await before();const{error}=await sb.auth.signInWithIdToken({provider:'google',token:r.credential,nonce});if(error)throw error;$('#auth').close();toast('Du er logget inn')}catch(e){say(feil(e))}}});
+    box.textContent='';box.hidden=false;g.renderButton(box,{theme:'filled_blue',size:'large',shape:'pill',text:'continue_with',locale:'no',width:Math.min(400,kobl?box.offsetWidth:$('#a-form').offsetWidth)})}
   catch(e){console.warn('Googles knapp ble ikke lastet',e);box.hidden=false}}
 
 function authOpen(view='login',msg=''){let d=$('#auth');
@@ -13419,10 +13429,10 @@ async function logOut(){try{await BACKEND.sb.auth.signOut()}catch{}
 function accountHTML(){if(!BACKEND)return `<p class="small">Innlogging er ikke tilgjengelig ${/claude/.test(location.hostname)?'her – bruk <a href="https://tidsdykk.no/#konto">tidsdykk.no</a>':'akkurat nå'}. Du kan spille uten konto – progresjonen ligger i denne nettleseren.</p>`;
   const u=BACKEND.user();
   if(isUser())return `<p class="small">Innlogget som <b>${esc(u.email||'')}</b> (vises aldri for andre).<br>${whereIn(BACKEND.google())}</p><p class="small">Streak, karrieredybde, rekorder, funn, feltjournal, grupper og resultater fra Graveteam og Graveduell lagres på kontoen.</p>
-    <div class="field"><button class="btn" id="ac-pw" type="button">Bytt passord</button><button class="btn" id="ac-out" type="button">Logg ut</button></div>`;
+    <div class="field"><button class="btn" id="ac-pw" type="button">Bytt passord</button><button class="btn" id="ac-out" type="button">Logg ut</button></div>${hasGoogle()?'':`<div id="ac-kobl" hidden><h4>Koble til Google</h4><p class="small">Da kan du logge inn med både e-post og Google. Det er samme konto, og du beholder alt.</p><div id="a-goob"><button type="button" class="btn big" id="a-goo">${GLOGO}Fortsett med Google</button></div></div>`}`;
   return `<p class="small">Du spiller som gjest. Med konto tar du med deg streak, feltjournal og funn mellom mobil og Mac. Progresjonen du har nå, blir med.</p>
     <div class="field"><button class="btn pri" id="ac-new" type="button">Opprett konto</button><button class="btn" id="ac-in" type="button">Logg inn</button></div>`}
-function bindAccount(){if(!BACKEND)return;
+function bindAccount(){if(!BACKEND)return;if($('#ac-kobl'))googleBtn(true);
   $('#ac-new')&&($('#ac-new').onclick=()=>authOpen('signup'));$('#ac-in')&&($('#ac-in').onclick=()=>authOpen('login'));
   $('#ac-pw')&&($('#ac-pw').onclick=()=>authOpen('newpw'));$('#ac-out')&&($('#ac-out').onclick=logOut)}
 
