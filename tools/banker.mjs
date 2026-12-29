@@ -3,6 +3,7 @@
 // Hvert svar lagres med Wikidata-ID som kilde, navnevarianter, årstall, verdensdel og en kort begrunnelse.
 // Navnevarianter som peker på flere forskjellige svar i samme bank fjernes og lagres som «uklare».
 import fs from 'node:fs';
+import { T, EKTE } from './tillegg.mjs';
 const ROOT = new URL('..', import.meta.url).pathname;
 const html = fs.readFileSync(ROOT + 'index.html', 'utf8');
 // Samme normalisering som i spillet, hentet fra index.html så de aldri kan skille lag
@@ -13,50 +14,50 @@ const CONT = { Q15: 'af', Q48: 'as', Q46: 'eu', Q49: 'am', Q18: 'am', Q538: 'oc'
 // Verdensdel fra land/jurisdiksjon: ?c er kontinentet
 const contOf = v => `OPTIONAL{ ${v} wdt:P30 ?c0 } OPTIONAL{ ${v} wdt:P17/wdt:P30 ?c1 }`;
 const B = {
-  hersker: { cap: 2000, min: 12, y: 'død',
+  hersker: { cap: 4000, min: 6, y: 'død',
     def: 'Monarker og andre statsoverhoder (konger, dronninger, keisere, sultaner, faraoer, khaner, diktatorer, presidenter o.l.) som døde før 1900.',
     where: `VALUES ?hum {wd:Q5 wd:Q21070568} ?i wdt:P31 ?hum; wdt:P570 ?d. { ?i wdt:P39 ?pos. ?pos wdt:P279* wd:Q116 } UNION { ?i wdt:P39 ?pos. ?pos wdt:P279* wd:Q48352 } UNION { ?i wdt:P106 ?pos. VALUES ?pos { wd:Q116 wd:Q1097498 wd:Q2304859 } }
-      BIND(YEAR(?d) AS ?y) FILTER(?y<1900)
+      BIND(YEAR(?d) AS ?y) ${EKTE} FILTER(?y<1900)
       OPTIONAL{ ?pos wdt:P1001 ?j. ${contOf('?j')} } OPTIONAL{ ?i wdt:P27/wdt:P30 ?c2 }` },
-  slag: { cap: 2000, min: 6, y: 'år',
+  slag: { cap: 4000, min: 3, y: 'år',
     def: 'Slag (væpnede kamper) med kjent dato før 1900.',
     // Slag over flere dager har startdato (P580) i stedet for tidspunkt (P585)
     where: `?i wdt:P31/wdt:P279* wd:Q178561. OPTIONAL{?i wdt:P585 ?d1} OPTIONAL{?i wdt:P580 ?d2} BIND(YEAR(COALESCE(?d1,?d2)) AS ?y) FILTER(BOUND(?y) && ?y<1900)
       OPTIONAL{ ?i wdt:P17/wdt:P30 ?c0 } OPTIONAL{ ?i wdt:P276/wdt:P17/wdt:P30 ?c1 } OPTIONAL{ ?i wdt:P30 ?c2 }` },
-  forfatter: { cap: 1800, min: 35, y: 'født',
+  forfatter: { cap: 3600, min: 18, y: 'født',
     def: 'Forfattere, poeter og dramatikere født før 1900.',
     where: `?i wdt:P31 ?hum. VALUES ?hum {wd:Q5 wd:Q21070568}. VALUES ?o { wd:Q36180 wd:Q49757 wd:Q6625963 wd:Q214917 } ?i wdt:P106 ?o. OPTIONAL{ ?i wdt:P569 ?d0 } OPTIONAL{ ?i wdt:P570 ?d1 } OPTIONAL{ ?i wdt:P1317 ?d2 } BIND(COALESCE(?d0, ?d1, ?d2) AS ?d) FILTER(BOUND(?d))
       BIND(YEAR(?d) AS ?y) FILTER(?y<1900) OPTIONAL{ ?i wdt:P27/wdt:P30 ?c0 }` },
   // Konkrete vitenskapsyrker, ikke alt under «vitenskapsperson» (Q901): det treet fanget Jesus, Gandhi og Stalin
-  vitenskap: { cap: 1800, min: 30, y: 'født',
+  vitenskap: { cap: 3600, min: 15, y: 'født',
     def: 'Vitenskapspersoner (naturvitere, matematikere, leger som forsket o.l.) født før 1900, altså aktive før 1950.',
     where: `VALUES ?hum {wd:Q5 wd:Q21070568} ?i wdt:P31 ?hum; wdt:P569 ?d; wdt:P106 ?o. ?o wdt:P279* ?vr. VALUES ?vr { wd:Q169470 wd:Q593644 wd:Q864503 wd:Q170790 wd:Q11063 wd:Q18805 wd:Q2374149 wd:Q350979 wd:Q520549 wd:Q39631 wd:Q205375 wd:Q901402 wd:Q2055046 wd:Q10872101 wd:Q2310145 wd:Q1225716 wd:Q3055126 }
       BIND(YEAR(?d) AS ?y) FILTER(?y<1900) OPTIONAL{ ?i wdt:P27/wdt:P30 ?c0 }` },
-  kunstner: { cap: 1800, min: 30, y: 'født',
+  kunstner: { cap: 3600, min: 15, y: 'født',
     def: 'Malere og billedhuggere født før 1900.',
     where: `VALUES ?hum {wd:Q5 wd:Q21070568} ?i wdt:P31 ?hum; wdt:P569 ?d. VALUES ?o { wd:Q1028181 wd:Q1281618 } ?i wdt:P106 ?o.
       BIND(YEAR(?d) AS ?y) FILTER(?y<1900) OPTIONAL{ ?i wdt:P27/wdt:P30 ?c0 }` },
-  traktat: { cap: 1500, min: 6, y: 'år',
+  traktat: { cap: 3000, min: 3, y: 'år',
     def: 'Traktater og fredsavtaler inngått før 1950.',
     where: `?i wdt:P31/wdt:P279* wd:Q131569. OPTIONAL{?i wdt:P585 ?d1} OPTIONAL{?i wdt:P571 ?d2} BIND(YEAR(COALESCE(?d1,?d2)) AS ?y)
       FILTER(BOUND(?y) && ?y<1950) OPTIONAL{ ?i wdt:P17/wdt:P30 ?c0 } OPTIONAL{ ?i wdt:P276/wdt:P17/wdt:P30 ?c1 }` },
-  rike: { cap: 1800, min: 12, y: 'opphørte',
+  rike: { cap: 3600, min: 6, y: 'opphørte',
     def: 'Historiske stater, riker og imperier som opphørte før 1950.',
     where: `?i wdt:P31/wdt:P279* wd:Q3024240; wdt:P576 ?d. BIND(YEAR(?d) AS ?y) FILTER(?y<1950)
       OPTIONAL{ ?i wdt:P30 ?c0 } OPTIONAL{ ?i wdt:P36/wdt:P17/wdt:P30 ?c1 }` },
-  filosof: { cap: 1200, min: 30, y: 'født',
+  filosof: { cap: 2400, min: 15, y: 'født',
     def: 'Filosofer født før 1900.',
     where: `VALUES ?hum {wd:Q5 wd:Q21070568} ?i wdt:P31 ?hum; wdt:P106 wd:Q4964182; wdt:P569 ?d. BIND(YEAR(?d) AS ?y) FILTER(?y<1900) OPTIONAL{ ?i wdt:P27/wdt:P30 ?c0 }` },
-  komponist: { cap: 1500, min: 25, y: 'født',
+  komponist: { cap: 3000, min: 12, y: 'født',
     def: 'Komponister født før 1900.',
     where: `VALUES ?hum {wd:Q5 wd:Q21070568} ?i wdt:P31 ?hum; wdt:P106 wd:Q36834; wdt:P569 ?d. BIND(YEAR(?d) AS ?y) FILTER(?y<1900) OPTIONAL{ ?i wdt:P27/wdt:P30 ?c0 }` },
-  person: { cap: 2000, min: 60, y: 'død',
+  person: { cap: 4000, min: 30, y: 'død',
     def: 'Virkelige personer som døde før 1800. Nålevende og nyere personer teller ikke.',
     where: `VALUES ?hum {wd:Q5 wd:Q21070568} ?i wdt:P31 ?hum; wdt:P570 ?d. BIND(YEAR(?d) AS ?y) FILTER(?y<1800) OPTIONAL{ ?i wdt:P27/wdt:P30 ?c0 } OPTIONAL{ ?i wdt:P19/wdt:P17/wdt:P30 ?c1 }` },
-  by: { cap: 1500, min: 40, y: 'grunnlagt',
+  by: { cap: 3000, min: 20, y: 'grunnlagt',
     def: 'Byer som er dokumentert grunnlagt før 1500 (kan også være byer som ikke finnes lenger).',
     where: `?i wdt:P31/wdt:P279* wd:Q515; wdt:P571 ?d. BIND(YEAR(?d) AS ?y) FILTER(?y<1500) OPTIONAL{ ?i wdt:P17/wdt:P30 ?c0 }` },
-  kultur: { cap: 1500, min: 8, y: '',
+  kultur: { cap: 3000, min: 4, y: '',
     def: 'Arkeologiske kulturer og historiske sivilisasjoner.',
     where: `VALUES ?t { wd:Q465299 wd:Q8432 wd:Q28171280 } ?i wdt:P31 ?t. OPTIONAL{ ?i wdt:P571 ?d } BIND(YEAR(?d) AS ?y)
       OPTIONAL{ ?i wdt:P30 ?c0 } OPTIONAL{ ?i wdt:P17/wdt:P30 ?c1 }` },
@@ -94,15 +95,21 @@ function variants(s, person, surname) {
   return [...out];
 }
 
+const save = (id, o) => fs.writeFileSync(ROOT + `banks/${id}.json`, JSON.stringify(o));
 async function build(id) {
-  const b = B[id], hum = b.where.includes('?hum');
-  const q = `SELECT ?i (MAX(?sl) AS ?s) (MIN(?y) AS ?yy) (GROUP_CONCAT(DISTINCT STRAFTER(STR(COALESCE(?c0,?c1,?c2)),'entity/');separator=' ') AS ?cs)${hum ? ' (MAX(?n0) AS ?no)' : ''} WHERE {
+  const til = id.startsWith('t-') && T[id.slice(2)], b = til || B[id], hum = !til && b.where.includes('?hum');
+  if (til?.fra) { const d = JSON.parse(fs.readFileSync(ROOT + `banks/${til.fra}.json`, 'utf8')), a = d.a.filter(til.f);
+    save(id, { id, def: '', made: d.made, kilde: d.kilde, query: 'utvalg fra ' + til.fra, n: a.length, amb: d.amb, a }); return console.log(id, a.length, 'fra', til.fra) }
+  if (til) { b.cap = 1500; b.def = '' }
+  const q = til ? `SELECT ?i (MAX(?sl) AS ?s) (MIN(?y) AS ?yy) WHERE { ${b.where} ?i wikibase:sitelinks ?sl. FILTER(?sl>=${b.min}) } GROUP BY ?i ORDER BY DESC(?s) LIMIT ${b.cap}` : `SELECT ?i (MAX(?sl) AS ?s) (MIN(?y) AS ?yy) (GROUP_CONCAT(DISTINCT STRAFTER(STR(COALESCE(?c0,?c1,?c2)),'entity/');separator=' ') AS ?cs)${hum ? ' (MAX(?n0) AS ?no)' : ''} WHERE {
     ${b.where}${hum ? ' OPTIONAL{ ?i wdt:P27|wdt:P19/wdt:P17 wd:Q20. BIND(1 AS ?n0) }' : ''} ?i wikibase:sitelinks ?sl. FILTER(?sl>=${Math.max(3, Math.ceil(b.min / 3))}) } GROUP BY ?i ORDER BY DESC(?s) LIMIT ${b.cap * 4}`;
-  let rows = (await sparql(q)).results.bindings.map(r => ({ q: r.i.value.split('/').pop(), s: +r.s.value, y: r.yy ? +r.yy.value : null, c: [...new Set((r.cs?.value || '').split(' ').map(x => CONT[x]).filter(Boolean))], no: !!r.no }));
+  // Tilleggene er små nok for Wikidatas egen tjeneste. Får den tidsavbrudd, tar QLever over (ikke med RASK=1, da hoppes settet over; QLEVER=1 går rett dit)
+  const res = til && !process.env.QLEVER ? await fetch('https://query.wikidata.org/sparql', { method: 'POST', body: new URLSearchParams({ query: q }), headers: { Accept: 'application/sparql-results+json', 'User-Agent': UA } }).then(r => { if (!r.ok) throw new Error(r.status); return r.json() }).catch(e => { if (process.env.RASK) throw e; return sparql(q) }) : await sparql(q);
+  let rows = res.results.bindings.map(r => ({ q: r.i.value.split('/').pop(), s: +r.s.value, y: r.yy ? +r.yy.value : null, c: [...new Set((r.cs?.value || '').split(' ').map(x => CONT[x]).filter(Boolean))], no: !!r.no }));
   // Verdensbalanse: Europa og resten konkurrerer ikke om de samme plassene. Europeiske svar må nå bankens vanlige
   // kjenthetsgrense; for Afrika, Asia, Amerika og Oseania holder en tredjedel, ellers ville europeiske navn dominert.
-  const EUCAP = Math.round(b.cap * .6), OTHER = 700, n = {};
-  const keep = rows.filter(r => { const out = r.c.filter(c => c !== 'eu');
+  const EUCAP = Math.round(b.cap * .6), OTHER = 1400, n = {};
+  const keep = til ? [...rows] : rows.filter(r => { const out = r.c.filter(c => c !== 'eu');
     if (!out.length) { // Spillet er norsk: personer med tilknytning til Norge trenger bare en tredjedel av kjenthetsgrensen (f.eks. Olav den hellige)
     if ((r.s < b.min && !(r.no && r.s >= b.min / 3)) || (n.eu = (n.eu || 0) + 1) > EUCAP) return false; return true }
     return out.some(c => (n[c] = (n[c] || 0) + 1) <= OTHER) });
@@ -121,16 +128,16 @@ async function build(id) {
     }
     await sleep(200);
   }
-  const person = ['hersker', 'forfatter', 'vitenskap', 'kunstner', 'person'].includes(id);
+  const person = til ? !!til.p : ['hersker', 'forfatter', 'vitenskap', 'kunstner', 'person'].includes(id);
   const A = [];
   for (const r of rows) {
     const e = ent[r.q]; if (!e || !e.labels) continue;
-    const L = l => e.labels[l]?.value, name = L('nb') || L('nn') || L('en') || L('da') || L('sv'); if (!name || /^Q\d+$/.test(name)) continue;
+    const L = l => e.labels[l]?.value, name = L('nb') || L('nn') || L('en') || L('da') || L('sv'); if (!name || /^Q\d+$/.test(name) || /^list[ea]? (of|over)/i.test(name) || (b.tall && /\d/.test(name)) || b.no?.test(name)) continue;
     const keys = new Set();
     for (const l of LANGS) if (L(l)) variants(L(l), person, ['nb', 'en'].includes(l)).forEach(k => keys.add(k));
     for (const l of ALANGS) for (const a of e.aliases?.[l] || []) variants(a.value, person).forEach(k => keys.add(k));
     // Begrunnelsen skal være norsk: bokmåls- eller nynorskbeskrivelse fra Wikidata, ellers bankens egen betegnelse
-    const desc = e.descriptions?.nb?.value || e.descriptions?.nn?.value || LBL[id];
+    const desc = e.descriptions?.nb?.value || e.descriptions?.nn?.value || (til ? til.l : LBL[id]);
     // Wikidata bruker astronomisk årstall: 0 = 1 f.Kr., -479 = 480 f.Kr.
     const yr = r.y == null ? '' : r.y <= 0 ? `${1 - r.y} f.Kr.` : String(r.y);
     const cap = s => s[0].toUpperCase() + s.slice(1);
@@ -150,8 +157,8 @@ async function build(id) {
     n: ok.length, dropped: A.length - ok.length, amb: Object.fromEntries(Object.entries(amb).slice(0, 4000)),
     a: ok.map(a => [a.q, a.name, a.keys.join(';'), a.why, a.s, a.y, a.c.join(' ')]) };
   fs.mkdirSync(ROOT + 'banks', { recursive: true });
-  fs.writeFileSync(ROOT + `banks/${id}.json`, JSON.stringify(out));
+  save(id, out);
   console.log(id, 'lagret', ok.length, 'svar,', Object.keys(amb).length, 'uklare nøkler,', A.length - ok.length, 'uten entydig navn');
 }
-const which = process.argv.slice(2).length ? process.argv.slice(2) : Object.keys(B);
+const which = process.argv.slice(2).length ? process.argv.slice(2) : [...Object.keys(B), ...Object.keys(T).map(x => 't-' + x)];
 for (const id of which) { try { await build(id) } catch (e) { console.error(id, 'feilet:', e.message) } }

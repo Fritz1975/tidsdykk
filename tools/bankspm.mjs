@@ -32,5 +32,8 @@ for (const [bank, tag, type, era, qAll, qReg] of D) {
 const block = `/* BANKSPØRSMÅL-START (generert av tools/bankspm.mjs) */\n${lines.join('\n')}\n/* BANKSPØRSMÅL-SLUTT */`;
 const p = ROOT + 'index.html'; let h = fs.readFileSync(p, 'utf8');
 h = /\/\* BANKSPØRSMÅL-START[\s\S]*?BANKSPØRSMÅL-SLUTT \*\//.test(h) ? h.replace(/\/\* BANKSPØRSMÅL-START[\s\S]*?BANKSPØRSMÅL-SLUTT \*\//, block) : h.replace('/* SVARBANK-SLUTT */', '/* SVARBANK-SLUTT */\n' + block);
+// Spørsmål som har et tillegg med minst 10 svar
+const til = fs.readdirSync(ROOT + 'banks').filter(f => f.startsWith('t-') && JSON.parse(fs.readFileSync(ROOT + 'banks/' + f, 'utf8')).a.length >= 10).map(f => f.slice(2, -5));
+h = h.replace(/(\/\* TILLEGG-START.*\n)[\s\S]*?(\n\/\* TILLEGG-SLUTT)/, (_, a, b) => a + `const TIL=new Set(${JSON.stringify(til)});` + b);
 fs.writeFileSync(p, h);
 console.log(lines.length, 'bankspørsmål'); console.log(JSON.stringify(ids));

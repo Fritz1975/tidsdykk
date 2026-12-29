@@ -11870,16 +11870,34 @@ function audit(){
    (antall språk det har Wikipedia-artikkel på). Anslaget er fast, så poengverdiene endres aldri midt i en runde. */
 const BANKRANK=[[25,20,'blant de 25 mest kjente'],[100,10,'blant de 100 mest kjente'],[400,3,'blant de 400 mest kjente'],[Infinity,.5,'utenfor de 400 mest kjente']];
 function qb(id,bank,cont,n,o){q(id,{...o,a:[]});Object.assign(Q[id],{bank,cont,bankN:n,status:'publisert',checked:'mot Wikidata-kriterier'})}
-let BANKS_OK=0;const BANKP={};
-function loadBank(b){return BANKP[b]||=fetch('banks/'+b+'.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{
+let BANKS_OK=0;const BANKP={},HAVE=new Set();   // HAVE: hentede banker og tillegg
+/* TILLEGG-START (generert av tools/bankspm.mjs) */
+const TIL=new Set(["ad-dyn","ad-japan","ad-keiser","ad-osman","as-afrikageo","ast-bilde","ast-maane","ast-person","by-hansa","by-uni","eg-farao","eg-forsker","eg-gud","eg-sted","et-kultur","et-olje","et-politiker","et-tv","f-antarktis","f-arktis","funn","g-islam","g-person","h-afr","h-asia","h-dyn","h-hrr","he-bygg","he-dikter","he-filosof","he-gud","he-myte","he-person","he-sted","hs-kompani","hs-skip","hs-skipstype","hv-arkitekt","hv-design","imperium","k-antikk","k-mid","k-napo","k-norge","k-sjo","k-usa","k-ww1","k-ww2","ks-slag","ku-dramatiker","ku-komponist","ku-kunstner","ku-maleri","ku-norskforf","ku-slott","ku-utlforf","le-admiral","le-antikk","le-asia","le-general","le-middel","le-ww1","le-ww2","me-nobel","me-person","mo-dissident","mo-opprør","mo-redder","n-pers","na-vulkan","oe-keiser","oldtidsrike","oppdager","p-person","r-bygg","r-gud","r-keiser","r-person","r-provins","r-sen","r-vei","re-kirkesamf","re-misjonar","re-person","re-tro","slag","sp-arena","sp-spiller","sv-kart","sv-person","traktat","v-gud","v-rune"]);
+/* TILLEGG-SLUTT */
+/* Tillegg (banks/t-<spørsmål>.json, tools/tillegg.mjs): flere gyldige svar til de redaksjonelle spørsmålene. Gullsvaret er fortsatt redaksjonelt.
+   Står svaret alt på lista, får det bare flere skrivemåter og kilde, og en kandidat blir godkjent fordi den oppfyller kravet i spørringen. */
+function addTil(qo,d){
+  const own=new Map(),rej=new Set((qo.rej||[]).flatMap(x=>[x.key]));for(const a of qo.a)for(const k of a.keys)own.set(k,a);
+  const add=[],known=[],lim=Math.max(3,gold(qo).pct+.1);
+  for(const[wd,name,ks,why,sl,y]of d.a){const n=norm(name),keys=ks.split(';');if(rej.has(n)||keys.some(k=>rej.has(k)&&k.includes(' ')))continue;
+    const same=own.get(n)||qo.a.find(a=>keys.includes(norm(a.name)));
+    if(same){for(const k of keys)if(!own.has(k)){own.set(k,same);same.keys.push(k)}
+      if(same.st==='kandidat')Object.assign(same,{st:'godkjent',src:'wd:'+wd,why});known.push(sl);continue}
+    add.push({name,keys,why,pct:lim,note:'',src:'wd:'+wd,st:'godkjent',s:sl,y,til:1})}
+  // Like kjent som midten av de redaksjonelle svarene, eller artikkel på minst 60 språk: «mindre vanlig», ellers «sjeldent». Et fast anslag, som for de store bankene
+  known.sort((a,b)=>b-a);const mid=Math.min(60,known[known.length>>1]??60);
+  for(const a of add){a.keys=a.keys.filter(k=>!own.has(k));if(!a.keys.length)continue;if(a.s>=mid)a.pct=Math.max(10,lim);qo.a.push(a)}
+  qo.amb=Object.fromEntries(Object.entries(d.amb||{}).filter(([k])=>!own.has(k)));qo.big=1;
+  qo.uniq=qo.a.length;qo.variants=qo.a.reduce((s,a)=>s+a.keys.length,0)}
+function loadBank(b){return BANKP[b]||=fetch('banks/'+b+'.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{HAVE.add(b);if(b.startsWith('t-'))addTil(Q[b.slice(2)],d);
   for(const qo of Object.values(Q)){if(qo.bank!==b)continue;
     const rows=d.a.filter(x=>!qo.cont||(x[6]||'').split(' ').includes(qo.cont));
     qo.a=rows.map((x,i)=>{const R=BANKRANK.find(t=>i<t[0]);return{name:x[1],keys:x[2].split(';'),why:x[3],pct:R[1],rank:i+1,rankTxt:R[2],src:'wd:'+x[0],st:'godkjent',y:x[5],s:x[4]}});
     qo.amb=d.amb;qo.def=d.def;qo.made=d.made;qo.uniq=qo.a.length;qo.variants=qo.a.reduce((s,a)=>s+a.keys.length,0);qo.loaded=1}
-  if(S.view==='resultat'&&S.run)show('resultat')}).catch(e=>{delete BANKP[b];throw e})}
-const bankIds=ids=>[...new Set(ids.map(id=>Q[id]?.bank).filter(Boolean))];
+  if(S.view==='resultat'&&S.run)show('resultat')}).catch(e=>{delete BANKP[b];if(!b.startsWith('t-'))throw e;HAVE.add(b)})}   // uten tillegget virker spørsmålet som før
+const bankIds=ids=>[...new Set(ids.flatMap(id=>[Q[id]?.bank,TIL.has(id)&&'t-'+id]).filter(Boolean))],missing=ids=>bankIds(ids).some(b=>!HAVE.has(b));
 const needQs=ids=>Promise.all(bankIds(ids).map(loadBank));
-const allBanks=()=>needQs(Object.keys(Q));
+const allBanks=()=>Promise.all([...new Set(Object.values(Q).map(q=>q.bank).filter(Boolean))].map(loadBank));   // tilleggene hentes først når spørsmålet brukes
 
 const WDCHK={n:6362,funnet:6338,avvist:9,dato:'2026-12-18'},WDREJ=[["slag","2. divisjon","avvist","En militær avdeling, ikke et slag – automatisk typekontroll mot Wikidata"],["slag","4. divisjon","avvist","En militær avdeling, ikke et slag – automatisk typekontroll mot Wikidata"],["slag","5. divisjon","avvist","En militær avdeling, ikke et slag – automatisk typekontroll mot Wikidata"],["slag","Den spanske armada","omstridt","En flåte og et felttog i 1588 – ikke ett enkelt slag, men brukes ofte om sjøslagene mot England"],["k-ww2","2. divisjon","avvist","En militær avdeling, ikke et slag – automatisk typekontroll mot Wikidata"],["k-ww2","4. divisjon","avvist","En militær avdeling, ikke et slag – automatisk typekontroll mot Wikidata"],["k-ww2","5. divisjon","avvist","En militær avdeling, ikke et slag – automatisk typekontroll mot Wikidata"],["k-norge","2. divisjon","avvist","En militær avdeling, ikke et slag – automatisk typekontroll mot Wikidata"],["k-norge","4. divisjon","avvist","En militær avdeling, ikke et slag – automatisk typekontroll mot Wikidata"],["k-norge","5. divisjon","avvist","En militær avdeling, ikke et slag – automatisk typekontroll mot Wikidata"]];
 REVIEW.push(...WDREJ);
@@ -11913,30 +11931,30 @@ function importPreview(q,lines){const own=new Map();for(const a of q.a)for(const
 
 /* SVARBANK-SLUTT */
 /* BANKSPØRSMÅL-START (generert av tools/bankspm.mjs) */
-qb("b-hersker","hersker","",3002,{q:"Nevn en historisk hersker",tag:"Herskere",era:"før 1900",region:"Hele verden",type:"Navn, gjerne med nummer eller land",src:"herskere",wrong:"Monarker og andre statsoverhoder (konger, dronninger, keisere, sultaner, faraoer, khaner, diktatorer, presidenter o.l.) som døde før 1900. Vi bruker Wikidata til å avgjøre om svaret oppfyller kravet."});
-qb("b-hersker-af","hersker","af",826,{q:"Nevn en historisk hersker fra Afrika",tag:"Herskere",era:"før 1900",region:"Afrika",type:"Navn, gjerne med nummer eller land",src:"herskere",wrong:"Monarker og andre statsoverhoder (konger, dronninger, keisere, sultaner, faraoer, khaner, diktatorer, presidenter o.l.) som døde før 1900. Vi bruker Wikidata til å avgjøre om svaret oppfyller kravet. Verdensdel avgjøres ut fra landet personen, stedet eller hendelsen er knyttet til i Wikidata."});
-qb("b-hersker-as","hersker","as",938,{q:"Nevn en historisk hersker fra Asia",tag:"Herskere",era:"før 1900",region:"Asia",type:"Navn, gjerne med nummer eller land",src:"herskere",wrong:"Monarker og andre statsoverhoder (konger, dronninger, keisere, sultaner, faraoer, khaner, diktatorer, presidenter o.l.) som døde før 1900. Vi bruker Wikidata til å avgjøre om svaret oppfyller kravet. Verdensdel avgjøres ut fra landet personen, stedet eller hendelsen er knyttet til i Wikidata."});
-qb("b-hersker-am","hersker","am",379,{q:"Nevn en historisk hersker fra Amerika",tag:"Herskere",era:"før 1900",region:"Amerika",type:"Navn, gjerne med nummer eller land",src:"herskere",wrong:"Monarker og andre statsoverhoder (konger, dronninger, keisere, sultaner, faraoer, khaner, diktatorer, presidenter o.l.) som døde før 1900. Vi bruker Wikidata til å avgjøre om svaret oppfyller kravet. Verdensdel avgjøres ut fra landet personen, stedet eller hendelsen er knyttet til i Wikidata."});
-qb("b-slag","slag","",2860,{q:"Nevn et slag som fant sted før 1900",tag:"Slag",era:"før 1900",region:"Hele verden",type:"Slagets navn eller sted",src:"slag",wrong:"Slag (væpnede kamper) med kjent dato før 1900. Vi bruker Wikidata til å avgjøre om svaret oppfyller kravet."});
+qb("b-hersker","hersker","",5326,{q:"Nevn en historisk hersker",tag:"Herskere",era:"før 1900",region:"Hele verden",type:"Navn, gjerne med nummer eller land",src:"herskere",wrong:"Monarker og andre statsoverhoder (konger, dronninger, keisere, sultaner, faraoer, khaner, diktatorer, presidenter o.l.) som døde før 1900. Vi bruker Wikidata til å avgjøre om svaret oppfyller kravet."});
+qb("b-hersker-af","hersker","af",1048,{q:"Nevn en historisk hersker fra Afrika",tag:"Herskere",era:"før 1900",region:"Afrika",type:"Navn, gjerne med nummer eller land",src:"herskere",wrong:"Monarker og andre statsoverhoder (konger, dronninger, keisere, sultaner, faraoer, khaner, diktatorer, presidenter o.l.) som døde før 1900. Vi bruker Wikidata til å avgjøre om svaret oppfyller kravet. Verdensdel avgjøres ut fra landet personen, stedet eller hendelsen er knyttet til i Wikidata."});
+qb("b-hersker-as","hersker","as",1589,{q:"Nevn en historisk hersker fra Asia",tag:"Herskere",era:"før 1900",region:"Asia",type:"Navn, gjerne med nummer eller land",src:"herskere",wrong:"Monarker og andre statsoverhoder (konger, dronninger, keisere, sultaner, faraoer, khaner, diktatorer, presidenter o.l.) som døde før 1900. Vi bruker Wikidata til å avgjøre om svaret oppfyller kravet. Verdensdel avgjøres ut fra landet personen, stedet eller hendelsen er knyttet til i Wikidata."});
+qb("b-hersker-am","hersker","am",642,{q:"Nevn en historisk hersker fra Amerika",tag:"Herskere",era:"før 1900",region:"Amerika",type:"Navn, gjerne med nummer eller land",src:"herskere",wrong:"Monarker og andre statsoverhoder (konger, dronninger, keisere, sultaner, faraoer, khaner, diktatorer, presidenter o.l.) som døde før 1900. Vi bruker Wikidata til å avgjøre om svaret oppfyller kravet. Verdensdel avgjøres ut fra landet personen, stedet eller hendelsen er knyttet til i Wikidata."});
+qb("b-slag","slag","",4986,{q:"Nevn et slag som fant sted før 1900",tag:"Slag",era:"før 1900",region:"Hele verden",type:"Slagets navn eller sted",src:"slag",wrong:"Slag (væpnede kamper) med kjent dato før 1900. Vi bruker Wikidata til å avgjøre om svaret oppfyller kravet."});
 qb("b-slag-af","slag","af",347,{q:"Nevn et slag i Afrika før 1900",tag:"Slag",era:"før 1900",region:"Afrika",type:"Slagets navn eller sted",src:"slag",wrong:"Slag (væpnede kamper) med kjent dato før 1900. Vi bruker Wikidata til å avgjøre om svaret oppfyller kravet. Verdensdel avgjøres ut fra landet personen, stedet eller hendelsen er knyttet til i Wikidata."});
-qb("b-slag-as","slag","as",715,{q:"Nevn et slag i Asia før 1900",tag:"Slag",era:"før 1900",region:"Asia",type:"Slagets navn eller sted",src:"slag",wrong:"Slag (væpnede kamper) med kjent dato før 1900. Vi bruker Wikidata til å avgjøre om svaret oppfyller kravet. Verdensdel avgjøres ut fra landet personen, stedet eller hendelsen er knyttet til i Wikidata."});
-qb("b-slag-am","slag","am",706,{q:"Nevn et slag i Amerika før 1900",tag:"Slag",era:"før 1900",region:"Amerika",type:"Slagets navn eller sted",src:"slag",wrong:"Slag (væpnede kamper) med kjent dato før 1900. Vi bruker Wikidata til å avgjøre om svaret oppfyller kravet. Verdensdel avgjøres ut fra landet personen, stedet eller hendelsen er knyttet til i Wikidata."});
-qb("b-forfatter","forfatter","",2687,{q:"Nevn en forfatter født før 1900",tag:"Forfattere",era:"født før 1900",region:"Hele verden",type:"Personnavn",src:"forfattere",wrong:"Forfattere, poeter og dramatikere født før 1900. Vi bruker Wikidata til å avgjøre om svaret oppfyller kravet."});
-qb("b-forfatter-af","forfatter","af",298,{q:"Nevn en forfatter fra Afrika født før 1900",tag:"Forfattere",era:"født før 1900",region:"Afrika",type:"Personnavn",src:"forfattere",wrong:"Forfattere, poeter og dramatikere født før 1900. Vi bruker Wikidata til å avgjøre om svaret oppfyller kravet. Verdensdel avgjøres ut fra landet personen, stedet eller hendelsen er knyttet til i Wikidata."});
-qb("b-forfatter-as","forfatter","as",877,{q:"Nevn en forfatter fra Asia født før 1900",tag:"Forfattere",era:"født før 1900",region:"Asia",type:"Personnavn",src:"forfattere",wrong:"Forfattere, poeter og dramatikere født før 1900. Vi bruker Wikidata til å avgjøre om svaret oppfyller kravet. Verdensdel avgjøres ut fra landet personen, stedet eller hendelsen er knyttet til i Wikidata."});
-qb("b-forfatter-am","forfatter","am",832,{q:"Nevn en forfatter fra Amerika født før 1900",tag:"Forfattere",era:"født før 1900",region:"Amerika",type:"Personnavn",src:"forfattere",wrong:"Forfattere, poeter og dramatikere født før 1900. Vi bruker Wikidata til å avgjøre om svaret oppfyller kravet. Verdensdel avgjøres ut fra landet personen, stedet eller hendelsen er knyttet til i Wikidata."});
+qb("b-slag-as","slag","as",1223,{q:"Nevn et slag i Asia før 1900",tag:"Slag",era:"før 1900",region:"Asia",type:"Slagets navn eller sted",src:"slag",wrong:"Slag (væpnede kamper) med kjent dato før 1900. Vi bruker Wikidata til å avgjøre om svaret oppfyller kravet. Verdensdel avgjøres ut fra landet personen, stedet eller hendelsen er knyttet til i Wikidata."});
+qb("b-slag-am","slag","am",1192,{q:"Nevn et slag i Amerika før 1900",tag:"Slag",era:"før 1900",region:"Amerika",type:"Slagets navn eller sted",src:"slag",wrong:"Slag (væpnede kamper) med kjent dato før 1900. Vi bruker Wikidata til å avgjøre om svaret oppfyller kravet. Verdensdel avgjøres ut fra landet personen, stedet eller hendelsen er knyttet til i Wikidata."});
+qb("b-forfatter","forfatter","",5380,{q:"Nevn en forfatter født før 1900",tag:"Forfattere",era:"født før 1900",region:"Hele verden",type:"Personnavn",src:"forfattere",wrong:"Forfattere, poeter og dramatikere født før 1900. Vi bruker Wikidata til å avgjøre om svaret oppfyller kravet."});
+qb("b-forfatter-af","forfatter","af",606,{q:"Nevn en forfatter fra Afrika født før 1900",tag:"Forfattere",era:"født før 1900",region:"Afrika",type:"Personnavn",src:"forfattere",wrong:"Forfattere, poeter og dramatikere født før 1900. Vi bruker Wikidata til å avgjøre om svaret oppfyller kravet. Verdensdel avgjøres ut fra landet personen, stedet eller hendelsen er knyttet til i Wikidata."});
+qb("b-forfatter-as","forfatter","as",1810,{q:"Nevn en forfatter fra Asia født før 1900",tag:"Forfattere",era:"født før 1900",region:"Asia",type:"Personnavn",src:"forfattere",wrong:"Forfattere, poeter og dramatikere født før 1900. Vi bruker Wikidata til å avgjøre om svaret oppfyller kravet. Verdensdel avgjøres ut fra landet personen, stedet eller hendelsen er knyttet til i Wikidata."});
+qb("b-forfatter-am","forfatter","am",1611,{q:"Nevn en forfatter fra Amerika født før 1900",tag:"Forfattere",era:"født før 1900",region:"Amerika",type:"Personnavn",src:"forfattere",wrong:"Forfattere, poeter og dramatikere født før 1900. Vi bruker Wikidata til å avgjøre om svaret oppfyller kravet. Verdensdel avgjøres ut fra landet personen, stedet eller hendelsen er knyttet til i Wikidata."});
 qb("b-vitenskap","vitenskap","",2554,{q:"Nevn en vitenskapsperson født før 1900",tag:"Vitenskap",era:"født før 1900",region:"Hele verden",type:"Personnavn",src:"vitenskap",wrong:"Vitenskapspersoner (naturvitere, matematikere, leger som forsket o.l.) født før 1900, altså aktive før 1950. Vi bruker Wikidata til å avgjøre om svaret oppfyller kravet."});
 qb("b-vitenskap-af","vitenskap","af",163,{q:"Nevn en vitenskapsperson fra Afrika født før 1900",tag:"Vitenskap",era:"født før 1900",region:"Afrika",type:"Personnavn",src:"vitenskap",wrong:"Vitenskapspersoner (naturvitere, matematikere, leger som forsket o.l.) født før 1900, altså aktive før 1950. Vi bruker Wikidata til å avgjøre om svaret oppfyller kravet. Verdensdel avgjøres ut fra landet personen, stedet eller hendelsen er knyttet til i Wikidata."});
 qb("b-vitenskap-as","vitenskap","as",775,{q:"Nevn en vitenskapsperson fra Asia født før 1900",tag:"Vitenskap",era:"født før 1900",region:"Asia",type:"Personnavn",src:"vitenskap",wrong:"Vitenskapspersoner (naturvitere, matematikere, leger som forsket o.l.) født før 1900, altså aktive før 1950. Vi bruker Wikidata til å avgjøre om svaret oppfyller kravet. Verdensdel avgjøres ut fra landet personen, stedet eller hendelsen er knyttet til i Wikidata."});
 qb("b-vitenskap-am","vitenskap","am",869,{q:"Nevn en vitenskapsperson fra Amerika født før 1900",tag:"Vitenskap",era:"født før 1900",region:"Amerika",type:"Personnavn",src:"vitenskap",wrong:"Vitenskapspersoner (naturvitere, matematikere, leger som forsket o.l.) født før 1900, altså aktive før 1950. Vi bruker Wikidata til å avgjøre om svaret oppfyller kravet. Verdensdel avgjøres ut fra landet personen, stedet eller hendelsen er knyttet til i Wikidata."});
-qb("b-kunstner","kunstner","",1934,{q:"Nevn en maler eller billedhugger født før 1900",tag:"Kunstnere",era:"født før 1900",region:"Hele verden",type:"Personnavn",src:"kunstnere",wrong:"Malere og billedhuggere født før 1900. Vi bruker Wikidata til å avgjøre om svaret oppfyller kravet."});
+qb("b-kunstner","kunstner","",2009,{q:"Nevn en maler eller billedhugger født før 1900",tag:"Kunstnere",era:"født før 1900",region:"Hele verden",type:"Personnavn",src:"kunstnere",wrong:"Malere og billedhuggere født før 1900. Vi bruker Wikidata til å avgjøre om svaret oppfyller kravet."});
 qb("b-kunstner-as","kunstner","as",557,{q:"Nevn en maler eller billedhugger fra Asia født før 1900",tag:"Kunstnere",era:"født før 1900",region:"Asia",type:"Personnavn",src:"kunstnere",wrong:"Malere og billedhuggere født før 1900. Vi bruker Wikidata til å avgjøre om svaret oppfyller kravet. Verdensdel avgjøres ut fra landet personen, stedet eller hendelsen er knyttet til i Wikidata."});
-qb("b-kunstner-am","kunstner","am",785,{q:"Nevn en maler eller billedhugger fra Amerika født før 1900",tag:"Kunstnere",era:"født før 1900",region:"Amerika",type:"Personnavn",src:"kunstnere",wrong:"Malere og billedhuggere født før 1900. Vi bruker Wikidata til å avgjøre om svaret oppfyller kravet. Verdensdel avgjøres ut fra landet personen, stedet eller hendelsen er knyttet til i Wikidata."});
-qb("b-filosof","filosof","",1584,{q:"Nevn en filosof født før 1900",tag:"Filosofer",era:"født før 1900",region:"Hele verden",type:"Personnavn",src:"filosofer",wrong:"Filosofer født før 1900. Vi bruker Wikidata til å avgjøre om svaret oppfyller kravet."});
+qb("b-kunstner-am","kunstner","am",781,{q:"Nevn en maler eller billedhugger fra Amerika født før 1900",tag:"Kunstnere",era:"født før 1900",region:"Amerika",type:"Personnavn",src:"kunstnere",wrong:"Malere og billedhuggere født før 1900. Vi bruker Wikidata til å avgjøre om svaret oppfyller kravet. Verdensdel avgjøres ut fra landet personen, stedet eller hendelsen er knyttet til i Wikidata."});
+qb("b-filosof","filosof","",1586,{q:"Nevn en filosof født før 1900",tag:"Filosofer",era:"født før 1900",region:"Hele verden",type:"Personnavn",src:"filosofer",wrong:"Filosofer født før 1900. Vi bruker Wikidata til å avgjøre om svaret oppfyller kravet."});
 qb("b-filosof-af","filosof","af",73,{q:"Nevn en filosof fra Afrika født før 1900",tag:"Filosofer",era:"født før 1900",region:"Afrika",type:"Personnavn",src:"filosofer",wrong:"Filosofer født før 1900. Vi bruker Wikidata til å avgjøre om svaret oppfyller kravet. Verdensdel avgjøres ut fra landet personen, stedet eller hendelsen er knyttet til i Wikidata."});
-qb("b-filosof-as","filosof","as",519,{q:"Nevn en filosof fra Asia født før 1900",tag:"Filosofer",era:"født før 1900",region:"Asia",type:"Personnavn",src:"filosofer",wrong:"Filosofer født før 1900. Vi bruker Wikidata til å avgjøre om svaret oppfyller kravet. Verdensdel avgjøres ut fra landet personen, stedet eller hendelsen er knyttet til i Wikidata."});
+qb("b-filosof-as","filosof","as",521,{q:"Nevn en filosof fra Asia født før 1900",tag:"Filosofer",era:"født før 1900",region:"Asia",type:"Personnavn",src:"filosofer",wrong:"Filosofer født før 1900. Vi bruker Wikidata til å avgjøre om svaret oppfyller kravet. Verdensdel avgjøres ut fra landet personen, stedet eller hendelsen er knyttet til i Wikidata."});
 qb("b-filosof-am","filosof","am",390,{q:"Nevn en filosof fra Amerika født før 1900",tag:"Filosofer",era:"født før 1900",region:"Amerika",type:"Personnavn",src:"filosofer",wrong:"Filosofer født før 1900. Vi bruker Wikidata til å avgjøre om svaret oppfyller kravet. Verdensdel avgjøres ut fra landet personen, stedet eller hendelsen er knyttet til i Wikidata."});
-qb("b-komponist","komponist","",1443,{q:"Nevn en komponist født før 1900",tag:"Komponister",era:"født før 1900",region:"Hele verden",type:"Personnavn",src:"komponister",wrong:"Komponister født før 1900. Vi bruker Wikidata til å avgjøre om svaret oppfyller kravet."});
+qb("b-komponist","komponist","",1482,{q:"Nevn en komponist født før 1900",tag:"Komponister",era:"født før 1900",region:"Hele verden",type:"Personnavn",src:"komponister",wrong:"Komponister født før 1900. Vi bruker Wikidata til å avgjøre om svaret oppfyller kravet."});
 qb("b-komponist-as","komponist","as",197,{q:"Nevn en komponist fra Asia født før 1900",tag:"Komponister",era:"født før 1900",region:"Asia",type:"Personnavn",src:"komponister",wrong:"Komponister født før 1900. Vi bruker Wikidata til å avgjøre om svaret oppfyller kravet. Verdensdel avgjøres ut fra landet personen, stedet eller hendelsen er knyttet til i Wikidata."});
 qb("b-komponist-am","komponist","am",725,{q:"Nevn en komponist fra Amerika født før 1900",tag:"Komponister",era:"født før 1900",region:"Amerika",type:"Personnavn",src:"komponister",wrong:"Komponister født før 1900. Vi bruker Wikidata til å avgjøre om svaret oppfyller kravet. Verdensdel avgjøres ut fra landet personen, stedet eller hendelsen er knyttet til i Wikidata."});
 qb("b-traktat","traktat","",1002,{q:"Nevn en traktat eller fredsavtale fra før 1950",tag:"Traktater",era:"før 1950",region:"Hele verden",type:"Navnet på avtalen",src:"traktater",wrong:"Traktater og fredsavtaler inngått før 1950. Vi bruker Wikidata til å avgjøre om svaret oppfyller kravet."});
@@ -11946,10 +11964,10 @@ qb("b-rike","rike","",1864,{q:"Nevn et historisk rike eller en stat som ikke fin
 qb("b-rike-af","rike","af",179,{q:"Nevn et historisk rike i Afrika",tag:"Riker",era:"opphørt før 1950",region:"Afrika",type:"Rike, stat eller imperium",src:"riker",wrong:"Historiske stater, riker og imperier som opphørte før 1950. Vi bruker Wikidata til å avgjøre om svaret oppfyller kravet. Verdensdel avgjøres ut fra landet personen, stedet eller hendelsen er knyttet til i Wikidata."});
 qb("b-rike-as","rike","as",711,{q:"Nevn et historisk rike i Asia",tag:"Riker",era:"opphørt før 1950",region:"Asia",type:"Rike, stat eller imperium",src:"riker",wrong:"Historiske stater, riker og imperier som opphørte før 1950. Vi bruker Wikidata til å avgjøre om svaret oppfyller kravet. Verdensdel avgjøres ut fra landet personen, stedet eller hendelsen er knyttet til i Wikidata."});
 qb("b-rike-am","rike","am",80,{q:"Nevn et historisk rike i Amerika",tag:"Riker",era:"opphørt før 1950",region:"Amerika",type:"Rike, stat eller imperium",src:"riker",wrong:"Historiske stater, riker og imperier som opphørte før 1950. Vi bruker Wikidata til å avgjøre om svaret oppfyller kravet. Verdensdel avgjøres ut fra landet personen, stedet eller hendelsen er knyttet til i Wikidata."});
-qb("b-person","person","",2456,{q:"Nevn en historisk person som døde før 1800",tag:"Historiske personer",era:"død før 1800",region:"Hele verden",type:"Personnavn",src:"historiske personer",wrong:"Virkelige personer som døde før 1800. Nålevende og nyere personer teller ikke. Vi bruker Wikidata til å avgjøre om svaret oppfyller kravet."});
+qb("b-person","person","",2516,{q:"Nevn en historisk person som døde før 1800",tag:"Historiske personer",era:"død før 1800",region:"Hele verden",type:"Personnavn",src:"historiske personer",wrong:"Virkelige personer som døde før 1800. Nålevende og nyere personer teller ikke. Vi bruker Wikidata til å avgjøre om svaret oppfyller kravet."});
 qb("b-person-af","person","af",696,{q:"Nevn en historisk person fra Afrika som døde før 1800",tag:"Historiske personer",era:"død før 1800",region:"Afrika",type:"Personnavn",src:"historiske personer",wrong:"Virkelige personer som døde før 1800. Nålevende og nyere personer teller ikke. Vi bruker Wikidata til å avgjøre om svaret oppfyller kravet. Verdensdel avgjøres ut fra landet personen, stedet eller hendelsen er knyttet til i Wikidata."});
-qb("b-person-as","person","as",944,{q:"Nevn en historisk person fra Asia som døde før 1800",tag:"Historiske personer",era:"død før 1800",region:"Asia",type:"Personnavn",src:"historiske personer",wrong:"Virkelige personer som døde før 1800. Nålevende og nyere personer teller ikke. Vi bruker Wikidata til å avgjøre om svaret oppfyller kravet. Verdensdel avgjøres ut fra landet personen, stedet eller hendelsen er knyttet til i Wikidata."});
-qb("b-person-am","person","am",112,{q:"Nevn en historisk person fra Amerika som døde før 1800",tag:"Historiske personer",era:"død før 1800",region:"Amerika",type:"Personnavn",src:"historiske personer",wrong:"Virkelige personer som døde før 1800. Nålevende og nyere personer teller ikke. Vi bruker Wikidata til å avgjøre om svaret oppfyller kravet. Verdensdel avgjøres ut fra landet personen, stedet eller hendelsen er knyttet til i Wikidata."});
+qb("b-person-as","person","as",943,{q:"Nevn en historisk person fra Asia som døde før 1800",tag:"Historiske personer",era:"død før 1800",region:"Asia",type:"Personnavn",src:"historiske personer",wrong:"Virkelige personer som døde før 1800. Nålevende og nyere personer teller ikke. Vi bruker Wikidata til å avgjøre om svaret oppfyller kravet. Verdensdel avgjøres ut fra landet personen, stedet eller hendelsen er knyttet til i Wikidata."});
+qb("b-person-am","person","am",110,{q:"Nevn en historisk person fra Amerika som døde før 1800",tag:"Historiske personer",era:"død før 1800",region:"Amerika",type:"Personnavn",src:"historiske personer",wrong:"Virkelige personer som døde før 1800. Nålevende og nyere personer teller ikke. Vi bruker Wikidata til å avgjøre om svaret oppfyller kravet. Verdensdel avgjøres ut fra landet personen, stedet eller hendelsen er knyttet til i Wikidata."});
 qb("b-by","by","",828,{q:"Nevn en by som ble grunnlagt før 1500",tag:"Byer",era:"grunnlagt før 1500",region:"Hele verden",type:"Bynavn",src:"byer",wrong:"Byer som er dokumentert grunnlagt før 1500 (kan også være byer som ikke finnes lenger). Vi bruker Wikidata til å avgjøre om svaret oppfyller kravet."});
 qb("b-by-as","by","as",195,{q:"Nevn en by i Asia som ble grunnlagt før 1500",tag:"Byer",era:"grunnlagt før 1500",region:"Asia",type:"Bynavn",src:"byer",wrong:"Byer som er dokumentert grunnlagt før 1500 (kan også være byer som ikke finnes lenger). Vi bruker Wikidata til å avgjøre om svaret oppfyller kravet. Verdensdel avgjøres ut fra landet personen, stedet eller hendelsen er knyttet til i Wikidata."});
 qb("b-kultur","kultur","",482,{q:"Nevn en arkeologisk kultur eller sivilisasjon",tag:"Kulturer",era:"oldtid og forhistorie",region:"Hele verden",type:"Kultur eller sivilisasjon",src:"kulturer",wrong:"Arkeologiske kulturer og historiske sivilisasjoner. Vi bruker Wikidata til å avgjøre om svaret oppfyller kravet."});
@@ -12116,26 +12134,26 @@ function lev(a,b){const m=a.length,n=b.length;let p=[...Array(n+1).keys()];for(l
 const numTok=s=>{const t=s.split(' ').pop();return /^(i|ii|iii|iv|v|vi|vii|viii|ix|x|\d{1,2})$/.test(t)&&s.includes(' ')?t:''};
 // Navn uten nummer («Nebukadnesar») i en stor bank: svarene som bare skiller seg ved et nummer bak navnet
 const REGNAL=/^(i|ii|iii|iv|v|vi|vii|viii|ix|x|xi|xii|xiii|xiv|xv|xvi|xvii|xviii|xix|\d{1,2})$/;
-function regnal(qo,n){const hits=new Set();if(!qo.bank||numTok(n)||n.length<3)return[];
+function regnal(qo,n){const hits=new Set();if(!(qo.bank||qo.big)||numTok(n)||n.length<3)return[];
   for(const a of qo.a)for(const k of a.keys)if(k.length>n.length+1&&k.startsWith(n+' ')&&REGNAL.test(k.slice(n.length+1)))hits.add(a);return[...hits]}
 function judge(qo,input,strict){
-  const n=norm(input);if(!n)return null;
+  const n=norm(input),big=qo.bank||qo.big;if(!n)return null;
   const c=[];
   for(const a of qo.a){let bd=99;for(const k of a.keys){
     let d;
     if(/^\d{3,4}$/.test(k)){if(!n.split(' ').includes(k))continue;d=0}
     else{if(k!==n&&Math.abs(k.length-n.length)>(strict?0:3))continue;const x=numTok(n),y=numTok(k);if(x&&y&&x!==y)continue;
       // Store banker har mange navn som ligner hverandre: strengere stavehjelp, og første bokstav må stemme
-      if(qo.bank&&k!==n&&k[0]!==n[0])continue;
-      d=k===n?0:lev(n,k);const lim=strict?0:qo.bank?(k.length<6?0:k.length<10?1:2):k.length<4?0:k.length<7?1:k.length<12?2:3;if(d>lim)continue}
+      if(big&&k!==n&&k[0]!==n[0])continue;
+      d=k===n?0:lev(n,k);const lim=strict?0:big?(k.length<6?0:k.length<10?1:2):k.length<4?0:k.length<7?1:k.length<12?2:3;if(d>lim)continue}
     bd=Math.min(bd,d)}if(bd<99)c.push({a,d:bd})}
   c.sort((x,y)=>x.d-y.d);
   // Et nakent navn («Ludvig») godtas bare når det er minst dobbelt så kjent som svarene med samme navn og nummer
-  if(qo.bank&&c[0]?.d===0&&regnal(qo,n).some(h=>h!==c[0].a&&h.s*2>c[0].a.s))return null;
+  if(big&&c[0]?.d===0&&regnal(qo,n).some(h=>h!==c[0].a&&h.s*2>c[0].a.s))return null;
   /* et stavetreff må være entydig: neste kandidat må ligge minst 2 tegn lenger unna */
   if(c[0]&&(c[0].d===0||!c[1]||c[1].d>c[0].d+1))return{a:c[0].a,exact:c[0].d===0,fuzzy:c[0].d>0};
   const rg=regnal(qo,n);if(rg.length===1)return{a:rg[0],exact:false,fuzzy:false};
-  if(!numTok(n)&&!qo.bank)for(const a of qo.a)for(const k of a.keys)if(k.length>=5&&!/^\d+$/.test(k)&&(' '+n+' ').includes(' '+k+' '))return{a,exact:false,fuzzy:false};
+  if(!numTok(n)&&!qo.bank)for(const a of qo.a)if(!a.til)for(const k of a.keys)if(k.length>=5&&!/^\d+$/.test(k)&&(' '+n+' ').includes(' '+k+' '))return{a,exact:false,fuzzy:false};
   return null}
 
 /* selvtest av vurderingen */
@@ -12495,7 +12513,7 @@ function activeRun(){const a=S.run&&!S.run.done?S.run:st.get('active',null);if(!
   try{if(!runDef(a).qs.every(id=>Q[id]))return null}catch{return null}
   if(a.kind==='daily'&&(a.key!==today.d||st.get('res',{})['daily:'+a.key]))return null;return a}
 function resume(){const a=activeRun();if(!a)return false;const back=S.view!=='spill';S.run=a;show('spill');if(back&&a.phase==='q'&&!a.notime)toast(`Velkommen tilbake – klokka sto stille på ${Math.ceil(a.left)} s mens du var borte`);return true}
-function start(kind,key,notime){const ids=runDef({kind,key}).qs;if(bankIds(ids).some(b=>!Object.values(Q).find(q=>q.bank===b)?.loaded)){toast('Henter svarbanken …');return needQs(ids).then(()=>start(kind,key,notime)).catch(()=>toast('Fikk ikke hentet svarbanken. Sjekk nettet og prøv igjen.'))}if(kind==='daily'){const a=activeRun();if(a&&a.kind==='daily'&&a.key===key&&resume())return}S.run={kind,key,t0:Date.now(),i:0,ans:[],pts:0,finds:[],phase:'q',left:SECS,notime:!!notime};S.run.qs=runDef(S.run).qs;saveRun();if(kind==='daily')BACKEND?.started(key).catch(()=>{});show('spill')}
+function start(kind,key,notime){const ids=runDef({kind,key}).qs;if(missing(ids)){toast('Henter svarbanken …');return needQs(ids).then(()=>start(kind,key,notime)).catch(()=>toast('Fikk ikke hentet svarbanken. Sjekk nettet og prøv igjen.'))}if(kind==='daily'){const a=activeRun();if(a&&a.kind==='daily'&&a.key===key&&resume())return}S.run={kind,key,t0:Date.now(),i:0,ans:[],pts:0,finds:[],phase:'q',left:SECS,notime:!!notime};S.run.qs=runDef(S.run).qs;saveRun();if(kind==='daily')BACKEND?.started(key).catch(()=>{});show('spill')}
 function stopTimer(){clearInterval(timer);timer=null}
 const scaleHTML=()=>`<div class="scale">${['vanlig','mindre','sjelden','gull'].map(k=>`<div>${sq(k)}<span><b>${TIER[k].n}</b><br><span class="small muted">${{vanlig:'15 % eller flere svarte det samme',mindre:'5–14 % svarte det samme',sjelden:'Under 5 % svarte det samme',gull:'Det sjeldneste godkjente svaret på spørsmålet'}[k]} · ${DIGTXT[k].toLowerCase()}</span></span><b>${TIER[k].p} p</b></div>`).join('')}</div>`;
 function gauge(){const r=S.run,l=layerAt(r.pts);$('#gauge').innerHTML=`<span><span class="small muted">Dybde</span><br><b>${depthTxt(r.pts)}</b></span><span style="text-align:center"><span class="small muted">Lag</span><br><b>${l.n}</b> <span class="small muted">${l.p}</span></span><span style="text-align:right"><span class="small muted">Funn</span><br><b>${r.finds.length}</b></span>`}
@@ -12540,7 +12558,7 @@ function drawSg(){
   $('#sg-undo').onclick=()=>{r.sg=null;r.draft=inp.value=sg.orig;drawSg();el.innerHTML='<p class="misst" role="status">Rettingen er angret. Klokka går.</p>';inp.select()};
 }
 function lockIn(timeout){
-  if(curQ().bank&&!curQ().loaded){toast('Henter svarbanken …');return loadBank(curQ().bank).then(()=>lockIn(timeout)).catch(()=>toast('Fikk ikke hentet svarbanken. Sjekk nettet og prøv igjen.'))}
+  if(missing([S.run.qs[S.run.i]])){toast('Henter svarbanken …');return needQs([S.run.qs[S.run.i]]).then(()=>lockIn(timeout)).catch(()=>toast('Fikk ikke hentet svarbanken. Sjekk nettet og prøv igjen.'))}
   const r=S.run,qo=curQ(),sg=r.sg;r.sg=null;
   if(sg)return submit(sg.orig,timeout,{a:qo.a.find(x=>x.name===sg.name),exact:false},true);
   const text=$('#answer')?.value||'';submit(text,timeout,judge(qo,text,true));
@@ -12669,7 +12687,7 @@ async function answerCounts(r){const n=await Promise.all(r.ans.map((A,i)=>A.id?B
   n.forEach((c,i)=>{if(c!=null)document.querySelectorAll(`[data-ac="${i}"]`).forEach(e=>{e.hidden=false;e.textContent=c?`${fmt(c)} ${c===1?'annen':'andre'} svarte det samme i dag.`:'Bare du har svart dette i dag.'})});
   return n.filter(c=>c===0).length}
 function rResult(){
-  const r=S.run;if(!r?.done)return show('hjem');const def=runDef(r),l=layerAt(r.total),N=def.qs.length,pr=practice(r),day=r.kind==='daily'&&r.key===today.d&&!pr,s=streakInfo();
+  const r=S.run;if(!r?.done)return show('hjem');const def=runDef(r);if(missing(def.qs))needQs(def.qs).catch(()=>{});const l=layerAt(r.total),N=def.qs.length,pr=practice(r),day=r.kind==='daily'&&r.key===today.d&&!pr,s=streakInfo();
   const slots=[...Array(N)].map((_,i)=>{const f=r.finds[i];return f?`<div title="${esc(f.n)}">${ico(f)}</div>`:'<div class="empty"></div>'}).join('');
   const top=r.ans.map((A,i)=>({A,a:Q[def.qs[i]].a.find(x=>x.name===A.id)})).filter(x=>x.a).sort((x,y)=>y.A.pts-x.A.pts)[0];
   const fact=top&&!/^(Kandidat fra|\d+$)/.test(top.a.why)&&top.a.why;
@@ -13507,7 +13525,8 @@ function gtNum(el,to,fmtF,delay=0,ms=1400){if(!el)return;if(RM||!to){el.textCont
   const step=()=>{if(!el.isConnected)return;const k=Math.min(1,Math.max(0,(Date.now()-t0)/ms));el.textContent=fmtF(Math.round(to*(1-Math.pow(1-k,3))));if(k<1)setTimeout(step,30)};step()}
 const gtCm=c=>c<100?c+' cm':(c/100).toLocaleString('nb-NO',{maximumFractionDigits:2})+' m';
 
-function gtRender(){const s=GT.s,el=$('#lag'),host=gtHost(s),shut=gtShut(s),sc=gtScore(s);
+function gtRender(){if(missing(GT.s.qids||[]))needQs(GT.s.qids).then(()=>S.view==='lag'&&GT.s&&gtRender());
+  const s=GT.s,el=$('#lag'),host=gtHost(s),shut=gtShut(s),sc=gtScore(s);
   if(s.state==='done'&&sc.R[s.me]){const P=[...s.players].sort((a,b)=>sc.R[b.id].pts-sc.R[a.id].pts);mpRecord({id:'lag:'+s.code+':'+s.round,t:'lag',label:s.label,pts:sc.R[s.me].pts,place:P.findIndex(p=>p.id===s.me)+1,of:P.length})}
   if(!$('#gt-main')){el.innerHTML=`${gtScene()}<div class="gtwrap"><div id="gt-away"></div><p class="rnote" id="gt-net" hidden role="status">Mistet forbindelsen – prøver igjen. Svaret du allerede har sendt er lagret.</p><div id="gt-main"></div></div><div id="gt-flash" class="gtflash" role="status"></div>`;GT.key='';GT.shown={}}
   const sent=s.answers.some(a=>a.u===s.me&&a.i===s.idx)||!!GT.sent[s.round+':'+s.idx];
@@ -13692,7 +13711,7 @@ async function duPoll(){clearTimeout(DU.poll);if(S.view!=='lag'||!DU.code)return
   try{const s=await BACKEND.rpc('du_state',{p_code:DU.code});if(S.view!=='lag'||!DU.code)return;
     if(s.gone||s.state==='closed')return duEnd('Duellen er avsluttet eller finnes ikke lenger.');
     if(s.notin)return s.full?duEnd('Duellen har allerede to spillere.'):duStart($('#lag'),DU.code);
-    DU.off=Date.parse(s.now)-Date.now();DU.s=s;$('#du-net')&&($('#du-net').hidden=true);duRender()}
+    DU.off=Date.parse(s.now)-Date.now();DU.s=s;duNeed(s);$('#du-net')&&($('#du-net').hidden=true);duRender()}
   catch(e){err=1;const n=$('#du-net');if(n)n.hidden=false}
   DU.poll=setTimeout(duPoll,err?2000:/play|pause/.test(DU.s?.state)?350:1200)}
 function duEnd(msg){DU.code=null;clearInterval(DU.tick);$('#lag').innerHTML=`${gtScene()}<section class="qcard gtin" style="margin-top:30px"><h2>${esc(msg)}</h2><p><a class="btn pri" href="#duell">Ny duell</a> <a class="btn" href="#hjem">Til forsiden</a></p></section>`;gtEmpty()}
@@ -13725,6 +13744,7 @@ function duLobby(s){const me=s.me===s.a?'a':'b',ready=s['ready_'+me],both=!!s.b;
       :'<button class="btn pri big" id="du-ready">Godta – jeg er klar</button>'}
     <p class="small" style="margin-top:14px"><button class="lnk" id="du-leave">${s.me===s.a?'Avslutt duellen':'Forlat duellen'}</button></p></section></div>${duRules()}`}
 
+const duNeed=s=>{if(missing(s?.qids||[]))needQs(s.qids)};
 const duQid=s=>s.qids?.[(s.rq||1)-1],duQ=s=>Q[duQid(s)];
 function duPlay(s){const sc=duScore(s),P=[s.a,s.b],q=duQ(s);
   return `<div class="duhud" id="du-hud">${P.map(id=>`<div class="duplate${id===s.me?' me':''}" data-u="${id}"><span class="dunm">${duNm(s,id)}${id===s.me?' (deg)':''}</span>
@@ -13819,7 +13839,7 @@ function gtQR(el,url){const draw=()=>{try{const q=qrcode(0,'M');q.addData(url);q
 
 initBackend().catch(e=>{BACKEND=null;console.warn('Supabase utilgjengelig',e)});
 // De store svarbankene hentes i bakgrunnen etter at siden er tegnet
-setTimeout(()=>allBanks().then(()=>BANKS_OK=1).catch(e=>console.warn('Svarbank',e)),2500);
+setTimeout(()=>needQs(runDef({kind:'daily',key:today.d}).qs).catch(e=>console.warn('Svarbank',e)),2500);   // dagens runde; resten hentes ved behov
 $('#nav-new').addEventListener('click',e=>{e.preventDefault();if(!BACKEND)return toast('Innloggingstjenesten er ikke tilgjengelig akkurat nå');authOpen('signup')});
 $('#nav-acc').addEventListener('click',e=>{e.preventDefault();if(!BACKEND)return toast('Innloggingstjenesten er ikke tilgjengelig akkurat nå');isUser()?accMenu(e.currentTarget):authOpen('login')});
 
