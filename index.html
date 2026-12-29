@@ -13292,8 +13292,7 @@ const GLOGO='<svg class="glogo" viewBox="0 0 48 48" width="20" height="20" aria-
 const viaGoogle=s=>{try{return s.user.app_metadata.providers.includes('google')&&!JSON.parse(atob(s.access_token.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))).amr?.some(a=>a.method==='password')}catch{return false}};
 const whereIn=g=>`<span class="ginn">${g?GLOGO+'Logget inn med Google':'Logget inn'} på både Dypdykk og Tidsdykk</span>`;
 const googleOn=()=>googleOn.p||=fetch(SB_URL+'/auth/v1/settings',{headers:{apikey:SB_KEY}}).then(r=>r.json()).then(x=>!!x.external?.google).catch(()=>false);
-const GSI_KLAR=false; // settes til true når Google har tatt nettadressene i bruk (accounts.google.com/gsi/status svarer 200)
-const gsi=()=>!GSI_KLAR?Promise.reject('ikke tatt i bruk'):gsi.p||=new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://accounts.google.com/gsi/client?hl=no';s.onload=()=>window.google?.accounts?.id?ok(google.accounts.id):no(Error('Google mangler'));s.onerror=no;document.head.append(s)}).catch(e=>{gsi.p=null;throw e});
+const gsi=()=>gsi.p||=new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://accounts.google.com/gsi/client?hl=no';s.onload=()=>window.google?.accounts?.id?ok(google.accounts.id):no(Error('Google mangler'));s.onerror=no;document.head.append(s)}).catch(e=>{gsi.p=null;throw e});
 async function googleBtn(){const box=$('#a-goob');if(!box||!BACKEND||!await googleOn()||!box.isConnected)return;const sb=BACKEND.sb,say=t=>{const m=$('#a-msg');if(m)m.textContent=t};
   // Gjestens resultater følger med på samme måte som ved vanlig innlogging: engangsbillett først
   const before=async()=>{const nm=($('#a-name')?.value||'').trim().replace(/\s+/g,' ');if(nm.length>=2){st.set('profile',{...profile(),name:nm});st.set('pname',1)}await guestTicket()};
