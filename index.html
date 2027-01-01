@@ -764,6 +764,7 @@ document.getElementById('tgrav').onclick=e=>{e.preventDefault();document.getElem
 </main>
 
 <footer><div class="wrap">
+  <p><a class="btn" href="https://dypdykk.no/#foresla-tidsdykk" target="_blank" rel="noopener">Foreslå et spørsmål</a></p>
   Tidsdykk · førsteversjon. Andeler, gullsvar og venner er <b>demodata</b>; <span id="ft-store">resultatene dine lagres bare i denne nettleseren</span>. Jordlagene viser omtrentlige perioder, ikke en nøyaktig tidsmåling. · <a href="#regler">Slik spiller du</a> · <a href="#venner">Venner</a> · <a href="#redaktor">Redaktørverktøy</a>
   <p class="small">Vi teller besøk og omtrentlig sted (by eller land) ut fra nettadressen din. IP-adressen lagres ikke i tellingen, og tallene kobles ikke til deg.</p>
   <p class="sisterline">Prøv også <a href="https://dypdykk.no/"><b>Dypdykk</b></a> – fem spørsmål om alt mulig. Hvor dypt kommer du?</p>
@@ -12597,7 +12598,7 @@ function showToday(){
   const d=dlg(`<div class="dhead"><h2>Dagens utgravning</h2><a class="btn" href="${CONTACT}" target="_blank" rel="noopener">Kontakt oss</a></div><p class="muted" style="margin:6px 0 0">${esc(today.theme)} · ${dlabel(today.d)}</p>
    <div class="bigscore" style="font-size:56px;margin-top:14px">${depthTxt(res.total)}</div><p class="muted">${layerAt(res.total).n} · ${fmt(res.total)} poeng</p>
    <div id="board"></div>${r?.ans?.length?`<h3 style="margin-top:24px">Dine svar</h3><div class="qlist">${answersHTML(r)}</div>`:''}
-   <button class="btn pri big" id="t-again" style="width:100%;margin-top:18px">Spill på nytt (øving)</button><p class="small muted" style="text-align:center;margin:8px auto 0">Et nytt forsøk teller ikke – resultatet ditt over står.</p>`,'Dagens utgravning');
+   <a class="btn" href="https://dypdykk.no/#foresla-tidsdykk" target="_blank" rel="noopener">Foreslå et spørsmål</a><button class="btn pri big" id="t-again" style="width:100%;margin-top:18px">Spill på nytt (øving)</button><p class="small muted" style="text-align:center;margin:8px auto 0">Et nytt forsøk teller ikke – resultatet ditt over står.</p>`,'Dagens utgravning');
   rBoard();bindAnswers(d,r);$('#t-again').onclick=()=>{d.close();start('daily',today.d)}}
 // Samme kontaktskjema som Dypdykk: meldingene havner i samme innboks
 const CONTACT='https://dypdykk.no/#kontakt';
@@ -12800,7 +12801,7 @@ function rResult(){
    ${day?'<h2>Dagens dypeste gravinger</h2><div id="board"></div>':''}${r.kind==='theme'&&!r.notime?`<h2>Toppliste: ${esc(def.label)}</h2><div id="tboard" data-k="${r.key}"></div>`:''}
    <h2>Dine svar</h2><div class="qlist" style="margin-top:0">${answersHTML(r)}</div>
    ${fact?`<div class="card" style="margin-top:14px"><h3>Et funn fra dypet</h3><p style="margin:0"><b>${esc(top.a.name)}</b> – ${esc(fact)}</p></div>`:''}
-   <div class="rbtn"><button class="btn pri" id="share">Del resultat</button><button class="btn" id="copy">Kopier resultat</button><button class="btn" id="again">Spill på nytt${r.kind==='daily'?' (øving)':''}</button><a class="btn" href="#utforsk">Velg tema</a><a class="btn" href="#lag">Grav med venner</a></div>
+   <div class="rbtn"><button class="btn pri" id="share">Del resultat</button><button class="btn" id="copy">Kopier resultat</button><button class="btn" id="again">Spill på nytt${r.kind==='daily'?' (øving)':''}</button><a class="btn" href="#utforsk">Velg tema</a><a class="btn" href="#lag">Grav med venner</a><a class="btn" href="https://dypdykk.no/#foresla-tidsdykk" target="_blank" rel="noopener">Foreslå et spørsmål</a></div>
    <textarea id="share-text" hidden readonly rows="4" style="width:100%;margin-top:10px">${esc(shareText(r))}</textarea>
    ${BACKEND&&!isUser()?'<div class="card" style="margin-top:18px"><p>Opprett konto for å lagre feltjournalen og streaken din.</p><button class="btn" id="mk">Opprett konto</button></div>':''}
    <h2>Svararkiv</h2><p class="muted">Søk i svarbankene for spørsmålene du nettopp spilte.</p>
