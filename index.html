@@ -644,7 +644,26 @@ dialog.dlg.welcome{width:min(460px,calc(100% - 24px));padding:0 24px 20px;text-a
  #v-hjem .hact{justify-content:center;margin-top:20px!important}
  #v-hjem .xhero:before{background:linear-gradient(#121731b0,#1217319c 50%,transparent 77%)}
 }
-</style></head>
+</style><style>
+dialog.idea-pop{box-sizing:border-box;position:fixed;inset:0;margin:auto;width:min(420px,calc(100vw - 32px));max-height:90dvh;overflow:auto;padding:30px 25px 24px;border:1px solid #ffffff26;border-radius:24px;background:#25223c;color:#f5fcff;box-shadow:0 20px 90px #02091855;text-align:left;--accent:#ffd477}
+dialog.idea-pop::backdrop{background:#03102066;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+body:has(.idea-pop[open]){overflow:hidden}
+.idea-pop h2{font-size:22px;line-height:1.3;margin:0 30px 18px 0;color:inherit}
+.idea-pop p{font-size:16px;line-height:1.5;margin:0 0 20px;color:inherit;opacity:.86}
+.idea-pop button{cursor:pointer;background:transparent;border:0;font:inherit;font-weight:700;color:inherit;padding:10px}
+.idea-pop .exit{position:absolute;right:12px;top:15px;width:40px;height:40px;font:24px/20px system-ui}
+.idea-pop .primary{background:var(--accent);color:#081c30;width:100%;min-height:48px;border-radius:14px}
+.idea-pop .secondary{display:block;margin:6px auto 0;color:var(--accent)}
+.idea-pop label{display:block;margin:0 0 16px;font-size:15px;font-weight:700}
+.idea-pop :is(input,textarea){display:block;box-sizing:border-box;width:100%;margin-top:6px;border:1px solid #ffffff40;background:#0003;color:inherit;border-radius:12px;padding:12px;font:400 16px/1.4 system-ui;resize:vertical}
+.idea-pop :is(input,textarea)::placeholder{color:#fff9}
+.idea-pop :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.idea-pop small{display:block;opacity:.78;margin:12px 0 0;font-size:13px}
+.idea-pop [role=status]:empty{display:none}
+@media(prefers-reduced-motion:no-preference){body:not(.nofx) .idea-pop[open]{animation:idea-in .2s ease-out}}
+@keyframes idea-in{from{opacity:0;transform:translateY(6px) scale(.98)}}
+</style>
+</head>
 <body>
 <div id="mapbg" aria-hidden="true"></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gbeam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe680" stop-opacity="0"/><stop offset=".55" stop-color="#ffe680" stop-opacity=".45"/><stop offset="1" stop-color="#fff2a8" stop-opacity=".95"/></linearGradient><linearGradient id="lsweep" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff2c8" stop-opacity="0"/><stop offset=".5" stop-color="#fff2c8" stop-opacity=".35"/><stop offset="1" stop-color="#fff2c8" stop-opacity="0"/></linearGradient>
@@ -764,7 +783,7 @@ document.getElementById('tgrav').onclick=e=>{e.preventDefault();document.getElem
 </main>
 
 <footer><div class="wrap">
-  <p><a class="btn" href="https://dypdykk.no/#foresla-tidsdykk" target="_blank" rel="noopener">Foreslå et spørsmål</a></p>
+  <p><button class="btn" data-question-idea type="button">Foreslå et spørsmål</button></p>
   Tidsdykk · førsteversjon. Andeler, gullsvar og venner er <b>demodata</b>; <span id="ft-store">resultatene dine lagres bare i denne nettleseren</span>. Jordlagene viser omtrentlige perioder, ikke en nøyaktig tidsmåling. · <a href="#regler">Slik spiller du</a> · <a href="#venner">Venner</a> · <a href="#redaktor">Redaktørverktøy</a>
   <p class="small">Vi teller besøk og omtrentlig sted (by eller land) ut fra nettadressen din. IP-adressen lagres ikke i tellingen, og tallene kobles ikke til deg.</p>
   <p class="sisterline">Prøv også <a href="https://dypdykk.no/"><b>Dypdykk</b></a> – fem spørsmål om alt mulig. Hvor dypt kommer du?</p>
@@ -12598,7 +12617,7 @@ function showToday(){
   const d=dlg(`<div class="dhead"><h2>Dagens utgravning</h2><a class="btn" href="${CONTACT}" target="_blank" rel="noopener">Kontakt oss</a></div><p class="muted" style="margin:6px 0 0">${esc(today.theme)} · ${dlabel(today.d)}</p>
    <div class="bigscore" style="font-size:56px;margin-top:14px">${depthTxt(res.total)}</div><p class="muted">${layerAt(res.total).n} · ${fmt(res.total)} poeng</p>
    <div id="board"></div>${r?.ans?.length?`<h3 style="margin-top:24px">Dine svar</h3><div class="qlist">${answersHTML(r)}</div>`:''}
-   <a class="btn" href="https://dypdykk.no/#foresla-tidsdykk" target="_blank" rel="noopener">Foreslå et spørsmål</a><button class="btn pri big" id="t-again" style="width:100%;margin-top:18px">Spill på nytt (øving)</button><p class="small muted" style="text-align:center;margin:8px auto 0">Et nytt forsøk teller ikke – resultatet ditt over står.</p>`,'Dagens utgravning');
+   <button class="btn" data-question-idea type="button">Foreslå et spørsmål</button><button class="btn pri big" id="t-again" style="width:100%;margin-top:18px">Spill på nytt (øving)</button><p class="small muted" style="text-align:center;margin:8px auto 0">Et nytt forsøk teller ikke – resultatet ditt over står.</p>`,'Dagens utgravning');
   rBoard();bindAnswers(d,r);$('#t-again').onclick=()=>{d.close();start('daily',today.d)}}
 // Samme kontaktskjema som Dypdykk: meldingene havner i samme innboks
 const CONTACT='https://dypdykk.no/#kontakt';
@@ -12801,7 +12820,7 @@ function rResult(){
    ${day?'<h2>Dagens dypeste gravinger</h2><div id="board"></div>':''}${r.kind==='theme'&&!r.notime?`<h2>Toppliste: ${esc(def.label)}</h2><div id="tboard" data-k="${r.key}"></div>`:''}
    <h2>Dine svar</h2><div class="qlist" style="margin-top:0">${answersHTML(r)}</div>
    ${fact?`<div class="card" style="margin-top:14px"><h3>Et funn fra dypet</h3><p style="margin:0"><b>${esc(top.a.name)}</b> – ${esc(fact)}</p></div>`:''}
-   <div class="rbtn"><button class="btn pri" id="share">Del resultat</button><button class="btn" id="copy">Kopier resultat</button><button class="btn" id="again">Spill på nytt${r.kind==='daily'?' (øving)':''}</button><a class="btn" href="#utforsk">Velg tema</a><a class="btn" href="#lag">Grav med venner</a><a class="btn" href="https://dypdykk.no/#foresla-tidsdykk" target="_blank" rel="noopener">Foreslå et spørsmål</a></div>
+   <div class="rbtn"><button class="btn pri" id="share">Del resultat</button><button class="btn" id="copy">Kopier resultat</button><button class="btn" id="again">Spill på nytt${r.kind==='daily'?' (øving)':''}</button><a class="btn" href="#utforsk">Velg tema</a><a class="btn" href="#lag">Grav med venner</a><button class="btn" data-question-idea type="button">Foreslå et spørsmål</button></div>
    <textarea id="share-text" hidden readonly rows="4" style="width:100%;margin-top:10px">${esc(shareText(r))}</textarea>
    ${BACKEND&&!isUser()?'<div class="card" style="margin-top:18px"><p>Opprett konto for å lagre feltjournalen og streaken din.</p><button class="btn" id="mk">Opprett konto</button></div>':''}
    <h2>Svararkiv</h2><p class="muted">Søk i svarbankene for spørsmålene du nettopp spilte.</p>
@@ -13980,7 +13999,66 @@ function duDone(s){const R=duScore(s).R,w=s.winner,l=w&&duOther(s,w),won=w===s.m
 function gtQR(el,url){const draw=()=>{try{const q=qrcode(0,'M');q.addData(url);q.make();el.innerHTML=q.createSvgTag({cellSize:4,margin:2,scalable:true});el.querySelector('svg').setAttribute('aria-label','QR-kode til rommet')}catch{el.hidden=true}};
   if(window.qrcode)return draw();const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js';sc.onload=draw;sc.onerror=()=>el.hidden=true;document.head.append(sc)}
 
-initBackend().catch(e=>{BACKEND=null;console.warn('Supabase utilgjengelig',e)});
+function ideaPopup(game){
+ if(document.querySelector('.idea-pop[open]'))return;
+ const d=document.createElement('dialog');
+ d.className='idea-pop';d.setAttribute('aria-labelledby','idea-heading');
+ d.innerHTML='<button type="button" class="exit" aria-label="Lukk">×</button><h2 id="idea-heading">Foreslå et spørsmål</h2><div class="idea-content"></div>';
+ const box=d.lastElementChild;
+ document.body.append(d);
+ const close=()=>d.close();
+ d.firstElementChild.onclick=close;
+ d.onkeydown=e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();close()}};
+ d.onclick=e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)close()}};
+ window.addEventListener('hashchange',close);
+ d.onclose=()=>{window.removeEventListener('hashchange',close);d.remove()};
+ d.showModal();
+ function show(){
+  if(!d.open)return;
+  const client=BACKEND?.sb;
+  if(!client){box.innerHTML='<p>Kunne ikke hente kontoen din.</p><button class="primary">Prøv igjen</button>';box.lastChild.onclick=show;return}
+  const account=()=>isUser()?BACKEND.user().id:null;
+  const owner=account();
+  if(!owner){
+   box.innerHTML='<p>Logg inn eller opprett en konto for å sende inn et spørsmål.</p><button class="primary">Logg inn</button><button class="secondary">Opprett konto</button>';
+   box.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{
+    close();
+    authOpen(i?'signup':'login');
+    const {data:{subscription}}=client.auth.onAuthStateChange((ev,s)=>{
+     if(s?.user&&!s.user.is_anonymous){
+      setTimeout(()=>{stop();if(!document.querySelector('.panel,dialog[open]'))ideaPopup(game)},350)
+     }
+    });
+    function stop(){subscription.unsubscribe();clearTimeout(timer);window.removeEventListener('hashchange',stop)}
+    const timer=setTimeout(stop,120000);window.addEventListener('hashchange',stop);
+   });
+   box.querySelector('button').focus();return
+  }
+  box.innerHTML=`<form><label>Spørsmål til ${game}<input name="question" required minlength="3" maxlength="140" placeholder="${game==='Dypdykk'?'Nevn en norsk spillefilm':'Nevn en oppfinnelse fra 1800-tallet'}"></label><label>Eksempler på svar (valgfritt)<textarea name="examples" rows="2" maxlength="2000"></textarea></label><p role="status"></p><button class="primary">Send forslag</button><small>Lagres med bruker-ID og tidspunkt for vurdering.</small></form>`;
+  const form=box.firstElementChild,btn=form.querySelector('button'),note=form.querySelector('p');
+  form.elements.question.focus();
+  form.onsubmit=async e=>{
+   e.preventDefault();if(btn.disabled)return;
+   const q=form.elements.question.value.trim();
+   if(q.length<3){note.textContent='Skriv minst tre tegn.';return}
+   if(account()!==owner)return show();
+   btn.disabled=true;btn.textContent='Sender …';
+   try{
+    const {data,error}=await client.schema('dyp').rpc('send_idea',{site:game,q,answers:form.elements.examples.value.trim()});
+    if(error)throw error;
+    if(data!==true){note.textContent='Du kan sende ti forslag i timen. Prøv igjen senere.';return}
+    d.querySelector('h2').textContent='Takk for forslaget!';
+    box.innerHTML='<p role="status">Spørsmålet ditt er sendt til vurdering.</p><button class="primary">Ferdig</button>';
+    box.lastChild.onclick=close;box.lastChild.focus()
+   }catch{note.textContent='Kunne ikke sende forslaget. Prøv igjen.'}
+   finally{btn.disabled=false;btn.textContent='Send forslag'}
+  }
+ }
+ box.textContent='Sjekker innlogging …';
+ ideaReady.then(show,show)
+}
+document.addEventListener('click',e=>{if(e.target.closest('[data-question-idea]'))ideaPopup('Tidsdykk')});
+const ideaReady=initBackend().catch(e=>{BACKEND=null;console.warn('Supabase utilgjengelig',e)});
 // De store svarbankene hentes i bakgrunnen etter at siden er tegnet
 setTimeout(()=>needQs(runDef({kind:'daily',key:today.d}).qs).catch(e=>console.warn('Svarbank',e)),2500);   // dagens runde; resten hentes ved behov
 $('#nav-new').addEventListener('click',e=>{e.preventDefault();if(!BACKEND)return toast('Innloggingstjenesten er ikke tilgjengelig akkurat nå');authOpen('signup')});
